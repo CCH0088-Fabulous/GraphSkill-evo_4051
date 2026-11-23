@@ -35,14 +35,16 @@ conda activate graphskill
 python -m pip install --upgrade pip
 python -m pip install -c requirements/lock.linux.txt setuptools wheel packaging ninja
 python -m pip install -c requirements/lock.linux.txt torch --index-url https://download.pytorch.org/whl/cu128
-python scripts/fetch_sources.py
 python -m pip install --no-build-isolation -r requirements.txt
+python scripts/fetch_sources.py
 python -m pip check
 ```
 
-已有独立 Python 3.12 环境可直接激活并从 pip 步骤开始。`requirements.txt` 读取 [Linux 依赖锁](../requirements/lock.linux.txt)，安装项目、固定上游源码、数据工具、Transformers 服务和开发依赖；`fetch_sources.py` 只恢复锁定源码，不下载模型权重。
+已有独立 Python 3.12 环境可直接激活并从 pip 步骤开始。`requirements.txt` 读取 [Linux 依赖锁](../requirements/lock.linux.txt)，安装项目、上游包、数据工具、Transformers 服务和开发依赖。上游包通过 `graphskillevo @ git+https://...@提交哈希` 安装，提交与 `third_party/upstream.lock.json` 一致；pip 安装不再依赖预先存在的本地上游目录，语法见 [pip 的 Git 安装说明](https://pip.pypa.io/en/stable/topics/vcs-support/)。
 
-先安装锁定的 PyTorch，再安装 CUDA 扩展；`--no-build-isolation` 使扩展使用该环境的 PyTorch 和编译工具。CUDA wheel 来源参照 [PyTorch 安装命令](https://pytorch.org/get-started/previous-versions/#v2-11-0)，扩展构建在配置阶段需要导入 PyTorch，见 [causal-conv1d 构建脚本](https://github.com/Dao-AILab/causal-conv1d/blob/main/setup.py)。
+安装后执行 `fetch_sources.py`，恢复源码锁规定的同版 checkout，供固定数据 ID、初始技能及运行时来源校验使用；实验前仍需完成这一步。上述步骤只下载 Python 包和源码，不下载模型权重。
+
+`pip install -r requirements.txt` 的语法本身有效，但新环境中 CUDA 扩展的构建可能先于 PyTorch 安装，而且默认的隔离构建环境看不到当前环境的 PyTorch。因此先安装锁定的 PyTorch，再使用 `--no-build-isolation`，让扩展使用该环境的 PyTorch 和编译工具。参见 [pip 构建隔离说明](https://pip.pypa.io/en/stable/reference/build-system/#build-isolation)、[causal-conv1d 构建脚本](https://github.com/Dao-AILab/causal-conv1d/blob/v1.7.0/setup.py)及 [PyTorch CUDA wheel 安装命令](https://pytorch.org/get-started/previous-versions/#v2-11-0)。
 
 安装后检查 GPU 和两个加速包：
 

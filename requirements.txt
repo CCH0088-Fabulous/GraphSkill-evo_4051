@@ -4,4 +4,5 @@
 --extra-index-url https://download.pytorch.org/whl/cu128
 -r requirements/lock.linux.txt
 -e .[data,dev,server]
--e ./third_party/GraphSkillEvo
+# Keep the Git revision identical to third_party/upstream.lock.json.
+graphskillevo @ git+https://github.com/ruisun7/GraphSkillEvo.git@722a8a913b05dc9d1b4078f0bec604cde4dc7529

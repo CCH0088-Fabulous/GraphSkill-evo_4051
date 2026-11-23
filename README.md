@@ -14,12 +14,12 @@ conda activate graphskill
 python -m pip install --upgrade pip
 python -m pip install -c requirements/lock.linux.txt setuptools wheel packaging ninja
 python -m pip install -c requirements/lock.linux.txt torch --index-url https://download.pytorch.org/whl/cu128
-python scripts/fetch_sources.py
 python -m pip install --no-build-isolation -r requirements.txt
+python scripts/fetch_sources.py
 python -m pip check
 ```
 
-`requirements.txt` 使用 Linux 依赖锁。先安装 PyTorch 再安装 CUDA 扩展；安装不会下载模型权重。已有独立环境可直接激活，名称不必为 `graphskill`。
+`requirements.txt` 使用 Linux 依赖锁，上游包从 GitHub 的锁定提交安装，无需预先存在本地 `third_party/GraphSkillEvo`。随后 `fetch_sources.py` 恢复同版源码，供实验读取固定 ID、初始技能及校验来源。CUDA 扩展需先安装 PyTorch，并使用上面的 `--no-build-isolation`；安装不会下载模型权重。环境名可自行更换。
 
 ## 模型与数据设置
 

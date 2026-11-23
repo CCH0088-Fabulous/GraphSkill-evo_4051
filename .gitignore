@@ -42,6 +42,12 @@ data/pilot/
 outputs/
 *.log
 
+# Dataset/result handoff archives are distributed separately from Git.
+/data.zip
+/results-dev.zip
+/results-test.zip
+SHA256SUMS
+/DATA_HANDOFF.md
 # Local model weights; keep the setup instructions
 models/*
 !models/README.md
