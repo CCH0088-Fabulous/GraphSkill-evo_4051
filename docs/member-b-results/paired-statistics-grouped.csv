@@ -1,0 +1,6 @@
+round,dataset,method,unique_questions,p_question_signflip,p_holm_first_round
+1,hotpotqa,ablation,1000,0.26414252136449295,0.7924275640934788
+1,hotpotqa,improved,1000,0.5333059106084981,1
+1,searchqa,ablation,50,0.03125,0.125
+1,searchqa,improved,50,1.0,1
+2,searchqa,ablation,50,1.0,

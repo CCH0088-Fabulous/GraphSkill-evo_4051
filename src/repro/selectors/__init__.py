@@ -1,13 +1,18 @@
-"""Registry for B's failure-case policy; no innovation is fabricated here."""
+"""Training-failure selection policies used by the evolution bridge."""
 
 from __future__ import annotations
 
 import re
 
 from repro.selectors.base import FailureSelector
+from repro.selectors.coverage import CoverageSelector
 from repro.selectors.original import OriginalFailureSelector
 
-_REGISTRY: dict[str, FailureSelector] = {"original": OriginalFailureSelector()}
+_REGISTRY: dict[str, FailureSelector] = {
+    "original": OriginalFailureSelector(),
+    "improved": CoverageSelector(diversify_questions=True),
+    "ablation": CoverageSelector(diversify_questions=False),
+}
 
 
 def register_selector(name: str, selector: FailureSelector) -> None:
@@ -21,8 +26,6 @@ def register_selector(name: str, selector: FailureSelector) -> None:
 
 
 def get_selector(name: str) -> FailureSelector:
-    if name in {"improved", "ablation"} and name not in _REGISTRY:
-        raise NotImplementedError(f"Failure selector '{name}' is reserved for member B and not implemented")
     try:
         return _REGISTRY[name]
     except KeyError as exc:

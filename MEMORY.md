@@ -148,3 +148,7 @@ Keep configuration values in `config.yaml`; keep measurements in their original 
 - `.gitattributes` uses LF for ordinary text and PowerShell, CRLF for batch scripts, and preserves exact bytes for archived manifests, split manifests, locks and binary PDFs.
 - `.gitignore` excludes environments, secrets, caches, datasets, weights, restorable upstream checkouts and experiment outputs. Raw results are not included in a normal Git push; copy a complete batch directory separately for B/C.
 - Keep this memory concise as the project progresses: update current status and point to detailed reports instead of copying logs or storing secrets.
+
+## Member B · 2026-12-02
+
+B 已完成独立 pilot、双数据集主实验、新种子复验和独立 200 题评估。主实验的四个初始化失败保留缺失成绩，成本照计。结果、适用范围及可下载证据见 [B 的结果入口](docs/member-b-results/README.md)；课程主结果和新题补充分析单列。

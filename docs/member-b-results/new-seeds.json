@@ -1,0 +1,43 @@
+{
+  "test": {
+    "seed-1-original": {
+      "path": "outputs/searchqa-seed-replication-1130/seed-1-original/test/20261130T084415906545Z-aad8e5",
+      "n": 50,
+      "em": 0.7,
+      "f1": 0.7938095238095237
+    },
+    "seed-1-ablation": {
+      "path": "outputs/searchqa-seed-replication-1130/seed-1-ablation/test/20261130T084510647393Z-f5385a",
+      "n": 50,
+      "em": 0.66,
+      "f1": 0.7244102564102565
+    },
+    "seed-2-original": {
+      "path": "outputs/searchqa-seed-replication-1130/seed-2-original/test/20261130T085023597055Z-9f2e97",
+      "n": 50,
+      "em": 0.64,
+      "f1": 0.69
+    },
+    "seed-2-ablation": {
+      "path": "outputs/searchqa-seed-replication-1130/seed-2-ablation/test/20261130T085310945864Z-4efa87",
+      "n": 50,
+      "em": 0.68,
+      "f1": 0.7413333333333334
+    }
+  },
+  "paired": {
+    "1": {
+      "delta_em": -0.039999999999999925,
+      "delta_f1": -0.06939926739926727,
+      "gained": 1,
+      "lost": 3
+    },
+    "2": {
+      "delta_em": 0.040000000000000036,
+      "delta_f1": 0.05133333333333345,
+      "gained": 2,
+      "lost": 0
+    }
+  },
+  "failed": {}
+}

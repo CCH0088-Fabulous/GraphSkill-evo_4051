@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import threading
+import time
 from collections.abc import Iterator
 from typing import Any
 from unittest.mock import patch
@@ -161,12 +162,16 @@ def scoped_upstream(bridge: OptimizerBridge, *, selector_name: str, dataset: str
     def sample_failures(rows, *, failure_k, seed):
         if failure_k > 0 and any(row.get("split") != "train" for row in rows):
             raise ValueError("Only training failures may be selected for optimizer feedback")
+        started = time.perf_counter()
         selected = selector.select(rows, k=failure_k, seed=seed)
+        elapsed = time.perf_counter() - started
         if failure_k > 0:
             bridge.store.record_event(
                 "training_failure_batch",
                 selector=selector_name,
                 seed=seed,
+                selection_elapsed_s=elapsed,
+                evaluation_id=rows[0]["evaluation_id"] if rows else None,
                 source_ids=[row["id"] for row in rows],
                 selected_ids=[row["id"] for row in selected],
             )

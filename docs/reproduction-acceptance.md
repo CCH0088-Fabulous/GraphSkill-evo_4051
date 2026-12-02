@@ -53,12 +53,26 @@ python -m repro summarize --run "outputs/pilot-check/<batch>/runs/hotpotqa/selec
 
 ## 执行人记录
 
-截至本次文档更新，两位成员的独立验收均待本人执行；下表不是通过凭证。
+B 的独立环境已完成两套 pilot，A 的人工复核待记录。
 
 | 成员 | 执行日期 | 本次 pilot 批次目录 | A 的复核记录 | 状态 |
 |---|---|---|---|---|
-| B | 待填写 | 待填写 | 待填写 | 待独立执行 |
+| B | 2026-11-27 | `outputs/pilot-check/20261127T101046496827Z-1571dc` | 待 A 复核 | 已代 B 在独立 HPC 环境执行，8/8 子运行完成 |
 | C | 待填写 | 待填写 | 待填写 | 待独立执行 |
+
+### B 的运行记录
+
+两个数据集均为 10 train / 5 val / 0 test，各运行两轮原方法。批次摘要标记 completed，临时服务已停止，总耗时 1,466.81 秒。八个子运行的预测只含 train/val。以下路径相对于批次目录。
+
+| 独立加载并验证选定技能 | 题数 | EM | F1 | 每题平均秒数 | 子运行 |
+|---|---:|---:|---:|---:|---|
+| SearchQA | 5 | 80% | 80% | 2.596 | `runs/searchqa/selected_val/20261127T102752185543Z-73ef70` |
+| HotpotQA | 5 | 100% | 100% | 0.696 | `runs/hotpotqa/selected_val/20261127T103509370664Z-ac7a7d` |
+
+- 运行入口为 `python scripts/run_pilots.py --set evolution.generations=2`。这些小样本结果只用于核对流程。
+- 模型指纹为 `4ad832a15dda3d813ae76cf3c35204f0c8a358594c2858677752ddb3e49b0f69`。HPC 的模型目录为 `~/graphskill-b-1127/model`，GPU 为 A800 MIG 3g.40gb，PyTorch 2.11.0+cu128，Transformers 5.17.0，Python 为 3.12.12。每个子运行的 environment.json 和 source.json 保存了详细版本与源码哈希。项目基于 0743b73 与未提交的 B 选择器修改，requirements.txt 应用了 cc48884 的依赖修正。
+- 实际发出 149 次调用，输入 279,072 token，输出 33,575 token。失败、未结算、未知用量及 HTTP 重试均为零。按算子阶段与类型计，有 9 次请求使用第二次或更高的尝试序号，包含同阶段再次调用。SearchQA 原方法有一条截断预测，核对原文后 EM/F1 均为零。
+- SearchQA 选定技能验证内，`evaluations/1c4cda1d90334adb9e2a60f80b4d7204/predictions/5463f1d3fc124cadb2ad016076a699f5/` 保存原始提示、响应、result.json；两组原方法的 `graphs/lineage.mmd`、`history.jsonl` 与 `upstream/best_skill.md` 可复查父子关系、保留的候选与选定技能。
 
 每位执行人复制并填写以下记录：
 
