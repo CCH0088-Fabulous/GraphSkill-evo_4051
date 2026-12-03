@@ -11,3 +11,5 @@
 **报告与海报**应分别展示主实验、同硬件复验及独立新题补充。新题结果为正，尚不足以证明显著且稳定的提升。首轮原方法使用 RTX 5090，B 使用 A800 MIG；后两轮均在同一 A800 MIG 上比较。各轮的题目、种子和配对结构见[两轮显著性分析](two-rounds.md)、[主实验逐种子成绩](round1-by-seed.csv)、[复验成绩](new-seeds.json)及[新题成绩](fresh-200.json)。
 
 **原始结果和代码**见 [GitHub Release](https://github.com/CCH0088-Fabulous/GraphSkill-evo_4051/releases/tag/member-b-results-20261202)。前两轮下载 `GraphSkill_B-to-C_Rounds1-2.zip`，解压后从 `00-从这里开始.md` 开始，运行 `python3 audit.py` 可重建逐题成绩、成本与统计。新增 200 题附件收录实际运行器、抽样清单、统计设计、四组逐题预测和摘要。两个补充实验的运行器应分别放在源码仓库的 `outputs/searchqa-seed-replication-1130/` 和 `outputs/searchqa-fresh200-dec01/`，其中历史绝对路径对应原 HPC，跨机复用时应重新定位并核对原文件哈希。主实验的运行入口见[方法说明](../member-b-method.md)。
+
+另见 [SearchQA 开发集四策略消融](searchqa-dev-ablation/README.md)。组合策略在两个种子上各多答对 2/30 道验证题，平均 EM 提高 6.67 个百分点。

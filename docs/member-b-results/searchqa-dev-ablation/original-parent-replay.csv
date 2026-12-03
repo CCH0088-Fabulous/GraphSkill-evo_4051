@@ -1,0 +1,7 @@
+seed,selector,batches,changed_members,only_reordered,changed_members_on_mutation_parent
+1,ablation,6,0,3,0
+1,lexical_only,6,3,0,1
+1,improved,6,3,1,1
+2,ablation,6,0,2,0
+2,lexical_only,6,4,0,1
+2,improved,6,3,2,1

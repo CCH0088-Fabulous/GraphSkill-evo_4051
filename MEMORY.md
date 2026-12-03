@@ -152,3 +152,9 @@ Keep configuration values in `config.yaml`; keep measurements in their original 
 ## Member B · 2026-12-02
 
 B 已完成独立 pilot、双数据集主实验、新种子复验和独立 200 题评估。主实验的四个初始化失败保留缺失成绩，成本照计。结果、适用范围及可下载证据见 [B 的结果入口](docs/member-b-results/README.md)；课程主结果和新题补充分析单列。
+
+2026-12-02 16:40，另启 SearchQA 剩余分区复验。排除原 50 题及独立 200 题，锁定余下 1,150 个唯一官方测试 ID，沿用 seed 1、2 的原方法与仅类型覆盖四份冻结技能。主指标为这两种子在新分区上的平均配对 EM 差，双侧按题检验一次；报告 95% 按题 bootstrap 区间。HPC 和本地入口为 `outputs/searchqa-reserve-dec02/design.json`；只有完整 `results.json` 生成后才能报告新结果。
+
+用户随后要求暂停 1,150 题复验，转做开发集消融。16:44 已停止该任务及其服务，保留 72 条未完成基线预测（不形成对照），没有自动恢复。SearchQA 开发消融在 `outputs/searchqa-dev-ablation-dec02`：seed 1、2，复用原方法与仅覆盖，补跑仅词集差异及完整方法；只评 train/val。各条件以 evolution.selector 标识，按条件核对初始技能哈希后解释验证差异。
+
+2026-12-03 已核对 SearchQA 开发消融全部八组成绩与同种子初始技能哈希。组内报告和逐组数值见 [开发集四策略消融](docs/member-b-results/searchqa-dev-ablation/README.md)。
