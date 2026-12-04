@@ -84,6 +84,7 @@ python -m repro summarize --run "本次 selected_val 子运行的实际目录"
 
 ## 文档入口
 
+- [后续工作与课程交付](NEXT_STEPS.md)：取回材料后的验收顺序、分工及 PDF 要求对照。
 - [成员 A 初稿与演示](docs/member-a-report.md)：设置、实现、结果、限制、技能图及演示讲稿。
 - [Linux 配置指南](docs/environment.md)：系统依赖、环境安装、模型与数据准备、服务管理及排错。
 - [实验与交接](docs/reproduction-plan.md)：正式入口、当前批次、B/C 分工及固定证据。
