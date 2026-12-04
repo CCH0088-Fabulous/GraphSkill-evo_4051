@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from repro.selectors import OriginalFailureSelector, get_selector
+from repro.selectors import OriginalFailureSelector, get_selector, register_selector
 
 
 def test_original_policy_matches_seeded_upstream_sampling():
@@ -15,59 +15,55 @@ def test_original_policy_matches_seeded_upstream_sampling():
     assert get_selector("original").select(rows, k=0, seed=42) == []
 
 
-def test_failure_policy_requires_scores_and_does_not_fake_innovation():
+def test_failure_policy_requires_scores_and_unknown_policies_fail():
     with pytest.raises(ValueError, match="score"):
         OriginalFailureSelector().select([{"id": "a"}], k=1, seed=42)
-    for name in ("improved", "ablation"):
-        with pytest.raises(NotImplementedError, match="member B"):
-            get_selector(name)
+    with pytest.raises(ValueError, match="Unknown failure selector"):
+        get_selector("missing_policy")
 
 
-# ---- placeholder selectors for verifying the improved/ablation switch (not B's method) ----
-
-class _FirstKFailures:
-    """Deterministic stand-in for B's selector: the first k EM=0 rows. Records every call."""
-
-    def __init__(self):
-        self.calls = []
-
-    def select(self, rows, *, k, seed):
-        self.calls.append({"n_rows": len(rows), "k": k, "seed": seed})
-        return [row for row in rows if float(row.get("em", row.get("hard", 1))) < 1e-9][:k]
+def failures():
+    repeated = "Which team won the cup?"
+    questions = [repeated] * 5 + ["Where was the poet born?", repeated]
+    return [
+        dict(id=str(i), em=0, split="train", question=q, status="ok", predicted_answer="x", f1=0)
+        for i, q in enumerate(questions)
+    ]
 
 
-@pytest.fixture
-def registered(monkeypatch):
-    """Register placeholder selectors under B's reserved names; always restore the registry."""
-    from repro import selectors
+def test_recovered_two_by_two_policies_isolate_both_components():
+    rows = failures()
+    rows[6]["f1"] = 0.4
+    rows.append(dict(rows[0], id="correct", em=1))
 
-    monkeypatch.setattr(selectors, "_REGISTRY", dict(selectors._REGISTRY))
-    placeholders = {name: _FirstKFailures() for name in ("improved", "ablation")}
-    for name, selector in placeholders.items():
-        selectors.register_selector(name, selector)
-    return placeholders
+    def pick(name):
+        return [r["id"] for r in get_selector(name).select(rows, k=3, seed=4)]
 
-
-def test_registered_names_replace_the_reserved_error_and_original_is_untouched(registered):
-    rows = [{"id": str(i), "hard": int(i % 2 == 0)} for i in range(10)]
-    for name, selector in registered.items():
-        assert get_selector(name) is selector
-        assert [row["id"] for row in get_selector(name).select(rows, k=2, seed=1)] == ["1", "3"]
-    assert isinstance(get_selector("original"), OriginalFailureSelector)
+    assert pick("original") == ["1", "2", "0"]
+    # Cover the new signal even though its question duplicates the first one.
+    assert pick("ablation") == ["1", "6", "2"]
+    # With type coverage disabled, choose the different question first.
+    assert pick("lexical_only") == ["1", "5", "2"]
+    assert pick("improved") == ["1", "6", "5"]
+    assert pick("improved") == pick("improved")
 
 
-def test_registry_is_restored_between_tests():
-    for name in ("improved", "ablation"):
-        with pytest.raises(NotImplementedError, match="member B"):
-            get_selector(name)
+@pytest.mark.parametrize("name", ["improved", "ablation", "lexical_only"])
+def test_sparse_pool_preserves_original_order_and_rejects_nontraining(name):
+    selector = get_selector(name)
+    rows = failures()[:2]
+    assert selector.select(rows, k=3, seed=20) == get_selector("original").select(rows, k=3, seed=20)
+    assert selector.select([], k=3, seed=0) == []
+    assert selector.select([{"split": "val"}], k=0, seed=0) == []
+    with pytest.raises(ValueError, match="training"):
+        selector.select([dict(rows[0], split="test")], k=1, seed=0)
 
 
-def test_registering_twice_or_with_a_bad_name_is_rejected(registered):
-    from repro.selectors import register_selector
+def test_registering_twice_or_with_a_bad_name_is_rejected():
 
     with pytest.raises(ValueError, match="already registered"):
-        register_selector("improved", _FirstKFailures())
+        register_selector("improved", get_selector("ablation"))
     with pytest.raises(ValueError, match="lowercase"):
-        register_selector("Bad-Name", _FirstKFailures())
+        register_selector("Bad-Name", get_selector("original"))
     with pytest.raises(TypeError, match="select"):
         register_selector("no_select", object())

@@ -36,7 +36,7 @@
 ## 选择器与评分边界
 
 B 的失败案例选择器只选择训练失败池中的样例，不改写优化提示词，不承担父代、幸存者或最终技能选择。
-父代与幸存者的验证选择使用共同逻辑。尚未实现的 improved / ablation 应明确拒绝运行，不能偷偷回退到原选择器。
+父代与幸存者的验证选择使用共同逻辑。已恢复 original、improved、ablation、lexical_only 四种选择器；未知名称明确报错，不回退到原选择器。历史 lexical_only 运行使用 condition=ablation、evolution.selector=lexical_only，分析时必须按选择器区分。源码与实验原始证据的恢复状态见[恢复记录](searchqa-dev-ablation-recovery.md)。
 C 拥有评分及分析代码，A 的编排层调用统一接口，避免每个实验重新实现 EM/F1。
 
 ## 数据和运行隔离

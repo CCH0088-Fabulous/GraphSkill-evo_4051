@@ -1,6 +1,8 @@
 # GraphSkillEvo 课程复现
 
-固定 Qwen3.5-9B，比较 SearchQA、HotpotQA 的无技能、初始技能和原始 GraphSkillEvo。两个数据集均已完成 seed 0、42、127 的开发与冻结测试，审计通过；B 的改进与消融尚未包含。
+固定 Qwen3.5-9B，比较 SearchQA、HotpotQA 的无技能、初始技能和原始 GraphSkillEvo。两个数据集均已完成 seed 0、42、127 的 A 条件开发与冻结测试，审计通过。
+
+B 的 SearchQA 四策略实现及部分开发材料已恢复；新增四组仍缺原始运行目录，23/30、22/30 待逐题核验。见[恢复记录与缺件清单](docs/searchqa-dev-ablation-recovery.md)。
 
 SearchQA 固定 100/30/50；HotpotQA 按 [hotpot_split.md](hotpot_split.md) 使用 300/150/1000，测试取自官方 distractor dev。
 

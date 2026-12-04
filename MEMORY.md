@@ -1,6 +1,6 @@
 # Repository memory
 
-Last updated: 2026-11-23 (Asia/Shanghai).
+Last updated: 2026-12-04 (Asia/Shanghai).
 
 This file preserves context for future work. Read it together with `AGENTS.md`.
 Current user instructions and verified repository state take precedence over stale notes.
@@ -17,7 +17,7 @@ Keep configuration values in `config.yaml`; keep measurements in their original 
 - Do not download model weights without an explicit request. Bootstrap and serving must use existing local weights; non-weight assets require an explicit allowlist.
 - During long GPU experiments, waiting is acceptable. Use GPT-6 luna for model-run monitoring when delegation is available; keep monitoring read-only and avoid frequent empty progress updates.
 - (Superseded 2026-11-06: the user later authorized and completed Linux development and held-out runs; see the Linux sections below. New experiments still need explicit authorization.) HotpotQA experiments were explicitly stopped. The latest authorized local change is fixing the sampling-instruction rename; do not restart services/tests, install Linux dependencies or implement batching as part of that change. Preserve test outputs and do not feed cases/results back to evolution, selectors, prompts, tuning or skill selection. Root config stays test-disabled.
-- After modifying code, configuration or documentation, finish the user-facing response with a suggested Git commit message. This preference does not request an automatic commit or push. For a purely analytical answer, omit the commit suggestion.
+- Standing authorization from 2026-12-04: after meaningful code, configuration or documentation changes are complete and verified, create an appropriate local Git commit without asking again. Review and stage only the intended task files, and report the resulting commit. Push when requested; this standing authorization covers local commits. Pure analysis needs no commit.
 
 ## Project and source of truth
 
@@ -148,3 +148,12 @@ Keep configuration values in `config.yaml`; keep measurements in their original 
 - `.gitattributes` uses LF for ordinary text and PowerShell, CRLF for batch scripts, and preserves exact bytes for archived manifests, split manifests, locks and binary PDFs.
 - `.gitignore` excludes environments, secrets, caches, datasets, weights, restorable upstream checkouts and experiment outputs. Raw results are not included in a normal Git push; copy a complete batch directory separately for B/C.
 - Keep this memory concise as the project progresses: update current status and point to detailed reports instead of copying logs or storing secrets.
+
+## SearchQA member-B partial recovery · 2026-12-04
+
+- The fetched B branch is `origin/member-b/failure-selection` at `be88c07`; local main remains based on `cc48884`. This recovery selectively restores code and evidence, without merging the whole B branch.
+- User supplied `GraphSkill_B_SearchQA_DevAblation_Partial.zip`; moved unchanged into `outputs/handoffs/member-b-searchqa-dev-ablation-partial-20261204/`. All 102 payload checksums match. Original notes, launch commands and reconstructed source snapshot remain under `package/`; experiment metadata and both historical runners are restored at their original `outputs/` paths. See [recovery report](docs/searchqa-dev-ablation-recovery.md).
+- Recovered `selectors/coverage.py`, selector registry and `scripts/replay_failure_selection.py` exactly from that snapshot. Four policies are original, ablation (coverage only), lexical_only (question diversity only), improved (both). Historical lexical_only uses condition=ablation with evolution.selector=lexical_only; group by selector. Unknown names still fail before model calls. Root config, dependency files and upstream lock are unchanged.
+- Restored 259 legacy development files from the verified Rounds1-2 release: seed 1/2 original/ablation evolution and validation, plus selection receipts. Recomputed all 120 validation predictions and checked skill/model identities and request/token ledgers. Eight derived training traces (48 batches) are self-consistent; old four traces also match raw predictions/events.
+- New four raw evolution/validation directories are STILL MISSING. Improved 23/30 and 22/30 remain reported values, not independently recomputed results. The source snapshot was reconstructed; new raw source.json and actual skills/predictions are needed to establish the historical code/result link. Never substitute old ablation predictions merely because a selected skill hash is equal.
+- Audit outputs, immutable restoration receipts, exact missing paths and a no-model audit script are linked from the recovery report. 71 focused tests and relevant Ruff checks passed. No model inference, dataset/manifest changes or experiment rerun occurred; the 1,150-question test remains paused. Commit the validated recovery code, tests and documentation under the user's standing authorization; keep raw artifacts in ignored outputs/.
