@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "scope": "A selected_val development predictions, seeds 0/42/127",
+  "datasets": {
+    "searchqa": {
+      "denominator": 90,
+      "em_zero": 33,
+      "unique_failure_ids": 14,
+      "unique_validation_ids": 30,
+      "by_seed": {
+        "0": {
+          "denominator": 30,
+          "em_zero": 10,
+          "truncated_predictions": 0
+        },
+        "42": {
+          "denominator": 30,
+          "em_zero": 10,
+          "truncated_predictions": 0
+        },
+        "127": {
+          "denominator": 30,
+          "em_zero": 13,
+          "truncated_predictions": 0
+        }
+      },
+      "review_status": "pending_member_c_review"
+    },
+    "hotpotqa": {
+      "denominator": 450,
+      "em_zero": 126,
+      "unique_failure_ids": 51,
+      "unique_validation_ids": 150,
+      "by_seed": {
+        "0": {
+          "denominator": 150,
+          "em_zero": 41,
+          "truncated_predictions": 1
+        },
+        "42": {
+          "denominator": 150,
+          "em_zero": 41,
+          "truncated_predictions": 0
+        },
+        "127": {
+          "denominator": 150,
+          "em_zero": 44,
+          "truncated_predictions": 0
+        }
+      },
+      "review_status": "pending_member_c_review"
+    }
+  },
+  "prediction_sources": [
+    {
+      "dataset": "searchqa",
+      "seed": 0,
+      "run": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/selected_val/20261106T064230866151Z-e78842",
+      "predictions_sha256": "8e97e27f29fd48070dc54c64548ec2c672a7d9db397561308a1924f53453411d",
+      "run_summary_sha256": "711d220cf8cb990913d0ed09e9a3b2f11263a65dd6ec38271e3deaa17cdbd52a",
+      "data_manifest_sha256": "864a48e4cd00d4f614ac28a67a0341404fbc70247458cfca7b0cae8ab51bb7ac",
+      "source_json_sha256": "56d11cacbfb7b11d34655e945d3fbffe8ee47318482ed81e48f0e90c42fbf109",
+      "recorded_metrics_sha256": "691aa114749970710c51d689a31a958df37a6a7edbff0ae796da9aa921107c48"
+    },
+    {
+      "dataset": "searchqa",
+      "seed": 42,
+      "run": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/selected_val/20261106T065821369670Z-21dba9",
+      "predictions_sha256": "576661c6eef6cd156c3eb04286c9020c73e7271357dcf5a78d613ce5b5b415c6",
+      "run_summary_sha256": "9f44bb26be249eab25d735d03b7ad47c62ecd913e031e01749e8ec77b5ac4089",
+      "data_manifest_sha256": "864a48e4cd00d4f614ac28a67a0341404fbc70247458cfca7b0cae8ab51bb7ac",
+      "source_json_sha256": "56d11cacbfb7b11d34655e945d3fbffe8ee47318482ed81e48f0e90c42fbf109",
+      "recorded_metrics_sha256": "691aa114749970710c51d689a31a958df37a6a7edbff0ae796da9aa921107c48"
+    },
+    {
+      "dataset": "searchqa",
+      "seed": 127,
+      "run": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/selected_val/20261106T071245266854Z-171a5f",
+      "predictions_sha256": "496c626fffe1f2985eb7f9fd60c23dbf3d7452eeb022887a40d88c08dd5ad76d",
+      "run_summary_sha256": "39de288485b3a7c59cb4beb0992455a6617853ff6f81ba9db1dd031f30b54480",
+      "data_manifest_sha256": "864a48e4cd00d4f614ac28a67a0341404fbc70247458cfca7b0cae8ab51bb7ac",
+      "source_json_sha256": "56d11cacbfb7b11d34655e945d3fbffe8ee47318482ed81e48f0e90c42fbf109",
+      "recorded_metrics_sha256": "691aa114749970710c51d689a31a958df37a6a7edbff0ae796da9aa921107c48"
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": 0,
+      "run": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-0/hotpotqa/selected_val/20261105T083824685683Z-83916f",
+      "predictions_sha256": "981323cb637289bc67ea68abb1bbcaf56cf87ab5adb58b6fdf19ab0ad17c0d38",
+      "run_summary_sha256": "5667652ff8e27a6e0f853babe2c866763a2c593a440bb1e25645e5f756ca3835",
+      "data_manifest_sha256": "7cc3da0097be2328cd01a557c62474b6386b1cb65bd7b2edb8b42c9e41f87aed",
+      "source_json_sha256": "ad79b3e1d0b1f0a08b82ad5d6c97cf25faad36dbabc5ca941e50267b68b15604",
+      "recorded_metrics_sha256": "691aa114749970710c51d689a31a958df37a6a7edbff0ae796da9aa921107c48"
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": 42,
+      "run": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-42/hotpotqa/selected_val/20261105T094958311547Z-6d48fe",
+      "predictions_sha256": "f06dedad224838a9f2143956081523b41d45fbe68d4112c0027da2b6a70b1194",
+      "run_summary_sha256": "488b3b6da88cf094b0203b17488112de24a8f3d67b3774b2627a5b2ab096c8cc",
+      "data_manifest_sha256": "7cc3da0097be2328cd01a557c62474b6386b1cb65bd7b2edb8b42c9e41f87aed",
+      "source_json_sha256": "ad79b3e1d0b1f0a08b82ad5d6c97cf25faad36dbabc5ca941e50267b68b15604",
+      "recorded_metrics_sha256": "691aa114749970710c51d689a31a958df37a6a7edbff0ae796da9aa921107c48"
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": 127,
+      "run": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-127/hotpotqa/selected_val/20261105T105001115051Z-8b7e97",
+      "predictions_sha256": "90a1007f8eb9aac740f43f72684bb17c5478952b2f982d658c0d87563ecae199",
+      "run_summary_sha256": "56190d17926eda89315314d4d0ed280c8108256c2e9b915851ee10626b76585f",
+      "data_manifest_sha256": "7cc3da0097be2328cd01a557c62474b6386b1cb65bd7b2edb8b42c9e41f87aed",
+      "source_json_sha256": "ad79b3e1d0b1f0a08b82ad5d6c97cf25faad36dbabc5ca941e50267b68b15604",
+      "recorded_metrics_sha256": "691aa114749970710c51d689a31a958df37a6a7edbff0ae796da9aa921107c48"
+    }
+  ],
+  "legacy_searchqa_crosscheck": {
+    "source": "outputs/reproduction/reports/searchqa-linux/20261106T074952Z/development-failures.csv",
+    "sha256": "d7fc7d8cbd043d0c1f49079cb574e97bca3613324674374fac33ffe5f9852d32",
+    "rows": 33,
+    "unique_ids": 14,
+    "failure_keys_and_predictions_equal": true
+  },
+  "score_verification": {
+    "all_records_recomputed": true,
+    "saved_per_record_scores_equal": true,
+    "run_summary_means_equal": true,
+    "fixed_validation_id_sets_equal": true,
+    "per_question_result_records_equal": true,
+    "question_and_gold_evidence_equal": true,
+    "metrics_source": "src/repro/evaluation/metrics.py",
+    "metrics_sha256": "691aa114749970710c51d689a31a958df37a6a7edbff0ae796da9aa921107c48"
+  },
+  "source_preservation": {
+    "files": 3874,
+    "scope": "six selected_val run directories, two development summaries, prior SearchQA failure CSV, metrics implementation",
+    "before_after_sha256_equal": true,
+    "manifest": "source-sha256.json",
+    "manifest_sha256": "22787e102071167e7eea3bb22447b9274d80db8593b1be85463e49368cfb0ace"
+  },
+  "output_files": {
+    "searchqa-development-failures.csv": {
+      "bytes": 53704,
+      "sha256": "37cc789f217fc718b6b5958af73d98f7a650129398216caf485142855d414771"
+    },
+    "hotpotqa-development-failures.csv": {
+      "bytes": 288183,
+      "sha256": "1c45ec197ee72bbd5df1c98a53b7f3a88f00133f2327eb5fee4b3d7797b03346"
+    }
+  },
+  "generator": {
+    "path": "generate.py",
+    "sha256": "4fa2edd3cadc456eb977a33d0eed84b2a20613ac162d99dafe0e388dc6e0de8c"
+  },
+  "classification_owner": "member C",
+  "classification_and_diagnosis": "empty, pending_member_c_review"
+}

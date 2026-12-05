@@ -2,7 +2,7 @@
 
 固定 Qwen3.5-9B，比较 SearchQA、HotpotQA 的无技能、初始技能和原始 GraphSkillEvo。两个数据集均已完成 seed 0、42、127 的 A 条件开发与冻结测试，审计通过。
 
-B 的 SearchQA 四策略实现及原始开发目录已找到，新增四组指标待 C 逐题复核。见[初步探索结果](outputs/exploration/README.md)及[历史恢复记录](docs/searchqa-dev-ablation-recovery.md)。
+B 的 SearchQA 四策略实现及原始开发目录已找到，八组开发证据已完成离线验收，C 接续开发失败分类。见[初步探索结果](outputs/exploration/README.md)及[历史恢复记录](docs/searchqa-dev-ablation-recovery.md)。
 
 SearchQA 固定 100/30/50；HotpotQA 按 [hotpot_split.md](hotpot_split.md) 使用 300/150/1000，测试取自官方 distractor dev。
 

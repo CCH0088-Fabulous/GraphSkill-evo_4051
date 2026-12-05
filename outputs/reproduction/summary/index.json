@@ -434,8 +434,25 @@
         "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
       },
       "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/development-failures/inventory.json",
+      "raw_path": "outputs/reproduction/reports/development-failures/20261205T151133+0800-dee232/inventory.json",
+      "owner": "member_a_and_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "validation"
+      ],
+      "stage": "development_failure_inventory",
+      "bytes": 7233,
+      "sha256": "82ff535ede2ff4baf56b971bd6b2cca9dfab3477989891bfcd17de4baa19b5e8",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/reproduction/reports/development-failures/20261205T151133+0800-dee232/inventory.json"
+      },
+      "verification_scope": "540 development predictions rescored; 159 failures exported; classification and diagnosis pending member C review."
     }
   ],
-  "selected_source_file_count": 18,
-  "selected_source_bytes": 278811
+  "selected_source_file_count": 19,
+  "selected_source_bytes": 286044
 }

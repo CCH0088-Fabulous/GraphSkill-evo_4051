@@ -99,18 +99,16 @@
       "split_scope": [
         "validation"
       ],
-      "stage": "four_policy_development",
+      "stage": "audited_development_evidence",
       "bytes": 5860,
       "sha256": "7c15f134d92a9f983de13de1e6d612ebb52fef8797bd9aa144e303fe4098b317",
       "source": {
         "kind": "old_snapshot_file",
         "original_path": "/home/user01/graphskill-b-1127/repo/outputs/searchqa-dev-ablation-dec02/results.json"
       },
-      "verification_scope": {
-        "copy_integrity": "source_sha256_and_byte_exact_copy",
-        "metrics": "old_original_ablation_previously_audited_new_lexical_improved_pending_reaudit"
-      },
-      "heldout_feedback_to_method_development_allowed": false
+      "verification_scope": "P1 raw metric, source, skill, ledger and feedback replay audit passed for all eight development groups.",
+      "heldout_feedback_to_method_development_allowed": false,
+      "verification_report": "outputs/exploration/summary/development-audit/audit-results.json"
     },
     {
       "summary_path": "outputs/exploration/summary/searchqa-dev-ablation-dec02/seed-1-improved-validation.json",
@@ -120,18 +118,16 @@
       "split_scope": [
         "validation"
       ],
-      "stage": "pending_metric_reaudit",
+      "stage": "audited_development_evidence",
       "bytes": 658,
       "sha256": "1fb691e7d9a38c9a1cee2db6f068bdd9b14a88abce0f2b53d33cf8d30d64c514",
       "source": {
         "kind": "old_snapshot_file",
         "original_path": "/home/user01/graphskill-b-1127/repo/outputs/searchqa-dev-ablation-dec02/seed-1-improved-validation.json"
       },
-      "verification_scope": {
-        "copy_integrity": "source_sha256_and_byte_exact_copy",
-        "metrics": "old_original_ablation_previously_audited_new_lexical_improved_pending_reaudit"
-      },
-      "heldout_feedback_to_method_development_allowed": false
+      "verification_scope": "P1 raw metric, source, skill, ledger and feedback replay audit passed for all eight development groups.",
+      "heldout_feedback_to_method_development_allowed": false,
+      "verification_report": "outputs/exploration/summary/development-audit/audit-results.json"
     },
     {
       "summary_path": "outputs/exploration/summary/searchqa-dev-ablation-dec02/seed-1-lexical_only-validation.json",
@@ -141,18 +137,16 @@
       "split_scope": [
         "validation"
       ],
-      "stage": "pending_metric_reaudit",
+      "stage": "audited_development_evidence",
       "bytes": 666,
       "sha256": "fc86784340ed19929f9dc4bd5017995a78decdacc06acc7464802fa01533ab39",
       "source": {
         "kind": "old_snapshot_file",
         "original_path": "/home/user01/graphskill-b-1127/repo/outputs/searchqa-dev-ablation-dec02/seed-1-lexical_only-validation.json"
       },
-      "verification_scope": {
-        "copy_integrity": "source_sha256_and_byte_exact_copy",
-        "metrics": "old_original_ablation_previously_audited_new_lexical_improved_pending_reaudit"
-      },
-      "heldout_feedback_to_method_development_allowed": false
+      "verification_scope": "P1 raw metric, source, skill, ledger and feedback replay audit passed for all eight development groups.",
+      "heldout_feedback_to_method_development_allowed": false,
+      "verification_report": "outputs/exploration/summary/development-audit/audit-results.json"
     },
     {
       "summary_path": "outputs/exploration/summary/searchqa-dev-ablation-dec02/seed-2-improved-validation.json",
@@ -162,18 +156,16 @@
       "split_scope": [
         "validation"
       ],
-      "stage": "pending_metric_reaudit",
+      "stage": "audited_development_evidence",
       "bytes": 658,
       "sha256": "4a314611998139fc29fa6c9637a8aaf02a8f85ebb8bf90ea714d0a1cbed339dd",
       "source": {
         "kind": "old_snapshot_file",
         "original_path": "/home/user01/graphskill-b-1127/repo/outputs/searchqa-dev-ablation-dec02/seed-2-improved-validation.json"
       },
-      "verification_scope": {
-        "copy_integrity": "source_sha256_and_byte_exact_copy",
-        "metrics": "old_original_ablation_previously_audited_new_lexical_improved_pending_reaudit"
-      },
-      "heldout_feedback_to_method_development_allowed": false
+      "verification_scope": "P1 raw metric, source, skill, ledger and feedback replay audit passed for all eight development groups.",
+      "heldout_feedback_to_method_development_allowed": false,
+      "verification_report": "outputs/exploration/summary/development-audit/audit-results.json"
     },
     {
       "summary_path": "outputs/exploration/summary/searchqa-dev-ablation-dec02/seed-2-lexical_only-validation.json",
@@ -183,94 +175,56 @@
       "split_scope": [
         "validation"
       ],
-      "stage": "pending_metric_reaudit",
+      "stage": "audited_development_evidence",
       "bytes": 666,
       "sha256": "0bc86ba2477c0b4b41bd0d2bef27bf904bc2f0b9fa31d896e913979a5e346f37",
       "source": {
         "kind": "old_snapshot_file",
         "original_path": "/home/user01/graphskill-b-1127/repo/outputs/searchqa-dev-ablation-dec02/seed-2-lexical_only-validation.json"
       },
-      "verification_scope": {
-        "copy_integrity": "source_sha256_and_byte_exact_copy",
-        "metrics": "old_original_ablation_previously_audited_new_lexical_improved_pending_reaudit"
+      "verification_scope": "P1 raw metric, source, skill, ledger and feedback replay audit passed for all eight development groups.",
+      "heldout_feedback_to_method_development_allowed": false,
+      "verification_report": "outputs/exploration/summary/development-audit/audit-results.json"
+    },
+    {
+      "summary_path": "outputs/exploration/summary/development-audit/audit-results.json",
+      "raw_path": "outputs/exploration/reports/development-audit/20261205T071431132324Z-432866/audit-results.json",
+      "owner": "member_a_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "audited_development_evidence",
+      "bytes": 308572,
+      "sha256": "82feb6ec6b2d0c3a460fd87d724f02c1960423cda4b728a1e3c5d96aba75d91a",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/development-audit/20261205T071431132324Z-432866/audit-results.json"
       },
-      "heldout_feedback_to_method_development_allowed": false
+      "verification_scope": "Eight groups passed metric, identity, skill, ledger and feedback-replay checks; original source hashes preserved."
+    },
+    {
+      "summary_path": "outputs/exploration/summary/development-audit/summary.csv",
+      "raw_path": "outputs/exploration/reports/development-audit/20261205T071431132324Z-432866/summary.csv",
+      "owner": "member_a_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "audited_development_evidence",
+      "bytes": 606,
+      "sha256": "87215c16cb5cb0724e34aff8981850194e63417033b9a733a442b6a9d9a59214",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/development-audit/20261205T071431132324Z-432866/summary.csv"
+      },
+      "verification_scope": "Eight groups passed metric, identity, skill, ledger and feedback-replay checks; original source hashes preserved."
     }
   ],
-  "selected_source_file_count": 9,
-  "selected_source_bytes": 39796,
-  "pending_member_c_reviews": [
-    {
-      "group": "seed-1-lexical_only",
-      "metric_reaudit_status": "pending_member_c_review",
-      "runs": [
-        {
-          "phase": "evolution",
-          "raw_path": "outputs/exploration/searchqa-dev-ablation-dec02/seed-1-lexical_only/evolution/20261202T084617991617Z-0989ec",
-          "source_run_summary_status": "completed",
-          "source_json_present": true
-        },
-        {
-          "phase": "validation",
-          "raw_path": "outputs/exploration/searchqa-dev-ablation-dec02/seed-1-lexical_only/validation/20261202T090648983187Z-d9874b",
-          "source_run_summary_status": "completed",
-          "source_json_present": true
-        }
-      ]
-    },
-    {
-      "group": "seed-1-improved",
-      "metric_reaudit_status": "pending_member_c_review",
-      "runs": [
-        {
-          "phase": "evolution",
-          "raw_path": "outputs/exploration/searchqa-dev-ablation-dec02/seed-1-improved/evolution/20261202T090823540018Z-73305f",
-          "source_run_summary_status": "completed",
-          "source_json_present": true
-        },
-        {
-          "phase": "validation",
-          "raw_path": "outputs/exploration/searchqa-dev-ablation-dec02/seed-1-improved/validation/20261202T092520677110Z-e157e3",
-          "source_run_summary_status": "completed",
-          "source_json_present": true
-        }
-      ]
-    },
-    {
-      "group": "seed-2-lexical_only",
-      "metric_reaudit_status": "pending_member_c_review",
-      "runs": [
-        {
-          "phase": "evolution",
-          "raw_path": "outputs/exploration/searchqa-dev-ablation-dec02/seed-2-lexical_only/evolution/20261202T092659317780Z-e02f72",
-          "source_run_summary_status": "completed",
-          "source_json_present": true
-        },
-        {
-          "phase": "validation",
-          "raw_path": "outputs/exploration/searchqa-dev-ablation-dec02/seed-2-lexical_only/validation/20261202T095059034365Z-0fd2cd",
-          "source_run_summary_status": "completed",
-          "source_json_present": true
-        }
-      ]
-    },
-    {
-      "group": "seed-2-improved",
-      "metric_reaudit_status": "pending_member_c_review",
-      "runs": [
-        {
-          "phase": "evolution",
-          "raw_path": "outputs/exploration/searchqa-dev-ablation-dec02/seed-2-improved/evolution/20261202T095204757041Z-e86495",
-          "source_run_summary_status": "completed",
-          "source_json_present": true
-        },
-        {
-          "phase": "validation",
-          "raw_path": "outputs/exploration/searchqa-dev-ablation-dec02/seed-2-improved/validation/20261202T101350332230Z-dd7bd9",
-          "source_run_summary_status": "completed",
-          "source_json_present": true
-        }
-      ]
-    }
-  ]
+  "selected_source_file_count": 11,
+  "selected_source_bytes": 348974,
+  "pending_member_c_reviews": [],
+  "development_audit_status": "passed"
 }

@@ -1,8 +1,8 @@
 # 后续工作：补齐证据、完成分析与课程交付
 
-更新日期：2026-12-04。依据 [nlp-project5.pdf](nlp-project5.pdf) 的 Project 5、[小组分工](group_div.md)和[当前恢复记录](docs/searchqa-dev-ablation-recovery.md)。
+更新日期：2026-12-05。依据 [nlp-project5.pdf](nlp-project5.pdf) 的 Project 5、[小组分工](group_div.md)和[当前恢复记录](docs/searchqa-dev-ablation-recovery.md)。
 
-**当前优先级：B 取回原始材料，A/C 核验正向结果，C 完成失败分类，然后冻结报告结论。** 这份计划没有启动新实验；1,150 题测试继续暂停。
+**当前优先级：P0 材料集中和 P1 开发证据验收已完成，当前推进 P2 失败分类与 P3 机制解释，再冻结报告结论。** 这份计划没有启动新实验；1,150 题测试继续暂停。
 
 PDF 没有提供具体评分比例，也没有规定改进必须显著为正。下面的“争取好成绩”建议，是按课程任务归纳的工作重点，不是教师评分表，也不保证分数。
 
@@ -13,9 +13,9 @@ PDF 没有提供具体评分比例，也没有规定改进必须显著为正。�
 | A 的双数据集原方法、无技能、初始技能 | 开发与冻结测试已完成，证据见 [A 报告](docs/member-a-report.md) | 可用于复现主表，并保留负结果与实际成本 |
 | B 的四策略实现与历史入口 | 已从 Partial 包恢复，71 项相关测试通过 | 可以解释算法；离线测试不代表研究结果有效 |
 | seed 1、2 的 original / ablation 开发记录 | 四组原始材料已恢复，120 条验证预测重算通过 | 可报告已核验的验证成绩 |
-| 新增 lexical_only / improved 四组 | 仅计划、摘要、日志、派生训练轨迹及重建源码快照 | 组合策略 23/30、22/30 仍是待原始记录核验的报告值 |
+| 新增 lexical_only / improved 四组 | 完整 evolution/validation、选定技能与匹配源码现已找到 | 组合策略 23/30、22/30 已逐题重算，并核对源码、技能与账本 |
 
-新四组的汇总声称组合策略验证 EM 从 68.33% 提高到 75.00%。两个种子各净多答对 2/30 题，但重复使用同一批 30 题；它不等于 60 道独立题，也不能当作测试集提升。
+原始验证重算确认组合策略 EM 从 68.33% 提高到 75.00%。两个种子各净多答对 2/30 题，但重复使用同一批 30 题；它不等于 60 道独立题，也不能当作测试集提升。
 
 B 的首轮 SearchQA 仅类型覆盖曾有 +8 个百分点测试 EM，但同硬件新种子复验平均提升为零；新增 200 题为 +2 个百分点，p=0.216。课程主比较、种子复验、额外题目评估和开发消融应分开呈现，不能只保留最好的数字。旧两轮与新增 200 题材料见 [B 的 Release](https://github.com/CCH0088-Fabulous/GraphSkill-evo_4051/releases/tag/member-b-results-20261202)。
 
@@ -23,29 +23,21 @@ B 的首轮 SearchQA 仅类型覆盖曾有 +8 个百分点测试 EM，但同硬�
 
 | 优先级 | 负责人 | 要做的事 | 为什么先做 / 完成条件 |
 |---|---|---|---|
-| P0 | B 取回，A 接收 | 从 HPC 取回新增四组完整原始目录 | 先让正向结果可追溯；文件齐全、校验值匹配、保留原路径 |
-| P1 | A + C | 扩展离线审查，重算新四组并核对源码、技能和账本 | 区分摘要自洽与真实运行证据；八组都形成明确验收状态 |
+| P0 已完成 | B 来源，A 接收 | 原件已集中至 outputs/exploration/searchqa-dev-ablation-dec02/ | 八个新增运行目录与源码原件齐全，导入 SHA-256 校验通过 |
+| P1 已完成 | A + C | 八组开发证据离线验收通过 | 240 条独立 val 预测、源码、技能、预算账本与反馈回放全部通过 |
 | P2 | C 主导，B/A 复核 | 完整开发失败分类与技能诊断 | 满足 Part 2，让方法动机来自开发证据 |
 | P3 | B 主导，A/C 配合 | 串联反馈、变异、技能与验证变化，完成公平性检查 | 满足 Part 3，解释干预究竟怎样起作用 |
 | P4 | C 整合，全员审阅 | 六页报告、图表、成本记录和演示 | 完成 Part 1–4 的可检查交付；新实验不能挤占定稿 |
 
-### P0：让 B 取回什么
+### P0 已完成，材料当前位置
 
-HPC 原仓库为 `/hpc2hdd/home/wtao565/graphskill-b-1127/repo/`。请取回以下四组的 **evolution 和 validation 完整目录，共八个原始运行目录**：
+原始材料集中于 `outputs/exploration/searchqa-dev-ablation-dec02/`，新增 lexical_only/improved 的四组、八个 evolution/validation 目录均已找到。完整位置见[初步探索结果](outputs/exploration/README.md)。
 
-```text
-outputs/searchqa-dev-ablation-dec02/
-├── seed-1-lexical_only/
-├── seed-1-improved/
-├── seed-2-lexical_only/
-└── seed-2-improved/
-```
+Nov30 original/ablation 记录的 64 项项目源码与 `outputs/exploration/handoff-b-to-c/source-snapshot/` 逐项匹配。Dec02 lexical_only/improved 的 66 项源码与旧快照逐项匹配，已保全至本仓库的 `outputs/exploration/source-snapshots/`，包括两份原有 Mac 侧车文件。
 
-精确到时间戳的目录名见[缺件清单](docs/searchqa-dev-ablation-recovery.md#仍需-b-从-hpc-取回)。每个目录保留逐题预测、原始请求/响应、配置、模型/数据/源码身份、调用账本、技能、历史、算子材料与图。打包时保留相对路径，附 SHA-256 校验值；已有代码、入口和旧四组不需要重复取回。
+两批的模型、解码、数据、初始化技能、预算和环境元数据一致。两批运行日期和 selector 代码版本差异会在验收报告中披露。源码字节身份与历史 Git commit 身份按现有记录分别说明。
 
-**如果原件无法找回：** 保留现有摘要并明确标为未核验，主要结论依赖已验证材料。以后如补跑，创建新的运行并如实标记为新实验，不能替代或冒充这次历史记录。
-
-### P1：收到材料后怎样验收
+### P1 已完成，验收结果与复算入口
 
 1. 对照随包清单校验文件，先比较已有路径，内容不同则保留两份并记录来源。原始证据不直接改写。
 2. 核对八组实际配置、train/val ID、模型指纹、解码设置、初始化技能和预算规则；核对 `source.json` 与收到的源码快照。当前快照是重建的，不能提前认定就是历史运行版本。
@@ -53,11 +45,29 @@ outputs/searchqa-dev-ablation-dec02/
 4. 对组合策略重点核实 seed 1 的 23/30、seed 2 的 22/30，分别统计相对 original 的改对与改错。净多对两题，不代表只发生两次变化。
 5. 核对初始化、进化、验证等阶段的调用、token、失败、重试和未知用量，并将每个结论指向具体文件。
 
-现有审查脚本在 `outputs/reports/searchqa-dev-ablation-recovery/audit.py`。它在检测到新原始目录时会停止，**需要先扩展到新材料的审查范围，再生成新报告**。不能删除停止检查后，继续把旧报告当作新四组通过凭证。
+[共享重算表](outputs/exploration/summary/development-audit/summary.csv)及[完整验收结果](outputs/exploration/summary/development-audit/audit-results.json)记录全部八组。独立验证共 240 条，原始文件前后 SHA-256 一致。
+
+| seed | original | ablation | lexical_only | improved |
+|---|---:|---:|---:|---:|
+| 1 | 21/30 | 23/30 | 22/30 | 23/30 |
+| 2 | 20/30 | 20/30 | 20/30 | 22/30 |
+
+improved 相对 original，seed 1 改对 2、改错 0，seed 2 改对 3、改错 1。平均验证 EM 为 75.00% 对 68.33%，F1 为 81.00% 对 79.33%；seed 2 F1 持平。两种子共用固定 30 题。
+
+复算入口会创建新的独立报告目录。`--data-root` 指向已取得的固定 SearchQA 目录。
+
+```bash
+python scripts/audit_development.py \
+  --data-root data/processed/searchqa \
+  --source-root outputs/exploration/handoff-b-to-c/source-snapshot \
+  --source-root outputs/exploration/source-snapshots/f3d637509228e03a4a90d5ebd3cbf49f762e0b48ecfef5125f11e2791da7007f
+```
 
 seed 1 improved 与旧 ablation 声明相同技能哈希，仍要核对它自己的运行记录。历史 lexical_only 使用 `condition=ablation`、`evolution.selector=lexical_only`，汇总必须按 selector 区分。
 
 ### P2：把失败清单变成方法依据
+
+完整输入已备好，覆盖 A 最终选中技能的 540 条开发预测。SearchQA 的 33 条失败涉及 14 个唯一题 ID，HotpotQA 的 126 条失败涉及 51 个唯一题 ID。两个数据集分类、诊断均待 C 填写。见[完整性统计及原始 CSV 位置](outputs/reproduction/summary/development-failures/inventory.json)。
 
 C 对原方法最终选中技能的**全部开发 EM=0** 记录分类，保留 ID、种子、问题、参考答案、预测、EM/F1、类别、诊断及证据。SearchQA 当前清单有 33 条记录、14 道不同题，分类和诊断尚待补齐；HotpotQA 也按相同标准完成全量清单。
 
@@ -131,8 +141,8 @@ PDF 的 Option B 还要求回答：失败池来源、选择标准、多样性、
 
 ## 6. 提交前逐项验收
 
-- [ ] B 已交付原始目录，或报告明确标记无法恢复的证据。
-- [ ] A/C 已重算可获得的成绩；所有正文数字都有来源，23/30、22/30 的状态准确。
+- [x] B 来源原始目录与匹配源码已找到并集中，保留导入校验收据。
+- [x] 八组开发成绩已逐题重算，23/30、22/30 对应源码、技能、账本和反馈回放验收通过。
 - [ ] C 已完成双数据集完整开发失败分类及冻结后的测试描述分析。
 - [ ] B 已解释选择池、规则、刷新、复杂度、消融与有效/无效反馈链。
 - [ ] 双数据集主比较保留无技能、初始技能、原方法及修改方法，预算和硬件差异已披露。
