@@ -1,0 +1,15 @@
+panel,dataset,condition,method_version,seeds,seed_count,n_per_seed,unique_test_ids,gpu_names,em_percent_mean,em_percent_sample_sd,f1_percent_mean,f1_percent_sample_sd
+historical-ablation-supplement,hotpotqa,ablation,member-b-nov27,"42,127",2,1000,1000,NVIDIA A800-SXM4-80GB,62.6,0.1414213562373115,76.55468093144832,0.2951485367073309
+historical-ablation-supplement,searchqa,ablation,member-b-nov27,"42,127",2,50,50,NVIDIA A800-SXM4-80GB,71.0,1.4142135623730951,77.83299644373812,2.0818616091993127
+historical-main,hotpotqa,improved,member-b-nov27,"42,127",2,1000,1000,NVIDIA A800-SXM4-80GB,62.95,0.3535533905932738,76.74444798451461,0.563519676845244
+historical-main,hotpotqa,initial_skill,member-a-linux,"42,127",2,1000,1000,NVIDIA GeForce RTX 5090,60.95,0.21213203435596728,74.76945531945583,0.48539877707189916
+historical-main,hotpotqa,no_skill,member-a-linux,"42,127",2,1000,1000,NVIDIA GeForce RTX 5090,63.5,1.131370849898472,78.32502294274353,0.9137913489849724
+historical-main,hotpotqa,original,member-a-linux,"42,127",2,1000,1000,NVIDIA GeForce RTX 5090,63.45,0.3535533905932738,77.5344430356368,0.32012908497815384
+historical-main,searchqa,improved,member-b-nov27,"42,127",2,50,50,NVIDIA A800-SXM4-80GB,62.0,2.8284271247461903,67.9067562067562,3.539447887301936
+historical-main,searchqa,initial_skill,member-a-linux,"42,127",2,50,50,NVIDIA GeForce RTX 5090,63.0,1.4142135623730951,70.08925867427169,0.4459660679031783
+historical-main,searchqa,no_skill,member-a-linux,"42,127",2,50,50,NVIDIA GeForce RTX 5090,65.0,1.4142135623730951,72.56363636363636,1.3713586059375455
+historical-main,searchqa,original,member-a-linux,"42,127",2,50,50,NVIDIA GeForce RTX 5090,63.0,1.4142135623730951,70.08925867427169,0.4459660679031783
+selector-test,searchqa,ablation,searchqa-seed-replication-1130,"1,2",2,50,50,NVIDIA A800-SXM4-80GB,67.0,1.4142135623730951,73.28717948717949,1.1966422450849274
+selector-test,searchqa,improved,searchqa-dev-ablation-dec02,"1,2",2,50,50,NVIDIA A30,66.0,0.0,71.90233100233101,0.761829264019639
+selector-test,searchqa,lexical_only,searchqa-dev-ablation-dec02,"1,2",2,50,50,NVIDIA A30,66.0,0.0,72.22142857142856,1.7273608511842755
+selector-test,searchqa,original,searchqa-seed-replication-1130,"1,2",2,50,50,NVIDIA A800-SXM4-80GB,67.0,4.242640687119285,74.19047619047619,7.340441823746064

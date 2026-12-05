@@ -35,4 +35,6 @@ C 可从逐种子表与配对统计开始复核和汇报。开发失败材料在
 
 [清单校验与统计](summary/development-failures/inventory.json)覆盖最终选中技能的全部 540 条开发预测。SearchQA 有 33 条失败、14 个唯一题 ID，HotpotQA 有 126 条失败、51 个唯一题 ID。
 
-原始 CSV、生成脚本和逐题证据映射在 `reports/development-failures/20261205T151133+0800-dee232/`。每条分类和诊断均待 C 填写，状态为 `pending_member_c_review`。三个种子复用各数据集固定验证题集。
+原始 CSV、生成脚本和逐题证据映射在 `reports/development-failures/20261205T151133+0800-dee232/`。后续[完整分析初稿](summary/development-failure-analysis/analysis.md)、[分类定义](summary/development-failure-analysis/taxonomy.json)及[统计](summary/development-failure-analysis/inventory.json)已覆盖全部失败行。共享目录同时提供两份 annotated CSV、技能级诊断、20 行助手抽查及生成脚本，便于 C 开始复核。所有原 gold、EM/F1 保留，来源和六份技能已核验。
+
+材料为 `model_assisted_draft`，人工状态仍为 `pending_member_c_review`。三个种子复用各数据集固定验证题集，无法确认的原因单列，参考冲突候选保持原评分。

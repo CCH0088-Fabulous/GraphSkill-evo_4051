@@ -1,0 +1,66 @@
+{
+  "analysis_origin": "model_assisted_draft",
+  "C_owner": "member C",
+  "review_status": "pending_member_c_review",
+  "categories": {
+    "name_variant": {
+      "label": "名称范围或别名候选",
+      "definition": "人名中间名、地名消歧词、本名/笔名或历史名称不同。实体语义等价需复核。"
+    },
+    "answer_omission": {
+      "label": "参考答案成分缺省",
+      "definition": "预测比参考少词、年份、方向或名称成分。只描述答案范围，不自动判断语义错误。"
+    },
+    "answer_expansion": {
+      "label": "答案范围扩展",
+      "definition": "输出附带额外属性、描述、候选或实例，超出参考范围。"
+    },
+    "compound_answer_incomplete": {
+      "label": "成对或复合答案不完整",
+      "definition": "题目/参考表达词对或多个成分，最终输出只保留一部分。"
+    },
+    "answer_type_mismatch": {
+      "label": "回答类型或目标范围偏移",
+      "definition": "回答为人物/地点/时间/布尔值/实例等另一类型或粒度，或复述题面。"
+    },
+    "entity_or_attribute_mismatch": {
+      "label": "实体或属性与参考不一致",
+      "definition": "预测给出不同实体或属性；具体根因可为桥接、定位、题意或参考问题，需另外核查。"
+    },
+    "yes_no_mismatch": {
+      "label": "是非极性与参考不一致",
+      "definition": "预测yes/no与参考相反；不据此自动判定逻辑错误或参考正确。"
+    },
+    "abstention": {
+      "label": "放弃或无法回答声明",
+      "definition": "最终输出unknown/not found/unanswerable等；原因由响应与上下文分别核验。"
+    },
+    "reference_conflict_candidate": {
+      "label": "参考答案冲突候选",
+      "definition": "直接开发上下文事实与参考答案存在可复核冲突，保留官方评分，等待人工裁定。"
+    },
+    "truncated_empty_answer": {
+      "label": "截断后空计分答案",
+      "definition": "原始output_truncated标记与空answer一致，按原评分政策计零。"
+    },
+    "semantic_variant_candidate": {
+      "label": "词形或同义表述候选",
+      "definition": "单复数、同义词、复合词顺序或布尔同义表达不同，语义等价待人工复核。"
+    },
+    "quantity_expression_variant": {
+      "label": "数量表示或计数范围差异",
+      "definition": "数字/数词、近似词、单位或计数名词的表示不同，真实数值含义仍需核验。"
+    },
+    "reference_span_variant": {
+      "label": "参考字符串范围差异候选",
+      "definition": "差异为参考中的介词等功能词，可能不涉及语义内容缺失，语义等价待核。"
+    }
+  },
+  "coding_rules": [
+    "Primary labels describe observable phenomena. Cause status and hypotheses are separate.",
+    "F1 overlap groups are not used as causes.",
+    "One primary label per row. A question may have different labels across seeds.",
+    "Confidence means evidence strength, not human agreement or a calibrated probability.",
+    "Original gold answers and saved EM/F1 are retained, including reference-conflict candidates."
+  ]
+}

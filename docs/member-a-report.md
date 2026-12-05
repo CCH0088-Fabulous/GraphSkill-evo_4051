@@ -189,7 +189,7 @@ flowchart TD
 
 ```bash
 conda activate jev
-python -m repro summarize --run outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/selected_val/20261106T064230866151Z-e78842
+python -m repro summarize --run outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/selected_val/20261106T064230866151Z-e78842
 ```
 
 该命令应显示 30 条唯一验证样例，EM 为 0.666666…、F1 为 0.765555…；它只读取预测，不发出模型请求。
@@ -207,12 +207,12 @@ python -m repro summarize --run outputs/linux-transformers/formal/20261106T06290
 
 | 内容 | 当前 Linux 原始证据 |
 |---|---|
-| SearchQA 开发 | [开发批次摘要](../outputs/linux-transformers/formal/20261106T062905782349Z-a93345/summary.json) |
-| SearchQA 测试 | [测试批次摘要](../outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/summary.json) |
-| SearchQA 重算、逐种子表、失败清单与示例图 | [审计报告](../outputs/reports/searchqa-linux/20261106T074952Z/audit-results.json)，同目录有 `audit.py`、CSV 和六份 Mermaid 图 |
-| HotpotQA 开发 | [开发批次摘要](../outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/summary.json) |
-| HotpotQA 测试与分段历史 | [测试批次摘要](../outputs/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/summary.json)，同目录保留原分段摘要和事件 |
-| HotpotQA 逐题重算与成本 | [Linux 审计报告](../outputs/reports/linux-audit/20261106T031855Z/audit-results.json) |
+| SearchQA 开发 | [开发批次摘要](../outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/summary.json) |
+| SearchQA 测试 | [测试批次摘要](../outputs/reproduction/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/summary.json) |
+| SearchQA 重算、逐种子表、失败清单与示例图 | [审计报告](../outputs/reproduction/reports/searchqa-linux/20261106T074952Z/audit-results.json)，同目录有 `audit.py`、CSV 和六份 Mermaid 图 |
+| HotpotQA 开发 | [开发批次摘要](../outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/summary.json) |
+| HotpotQA 测试与分段历史 | [测试批次摘要](../outputs/reproduction/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/summary.json)，同目录保留原分段摘要和事件 |
+| HotpotQA 逐题重算与成本 | [Linux 审计报告](../outputs/reproduction/reports/linux-audit/20261106T031855Z/audit-results.json) |
 | 各轮技能、父子关系与保留决定 | 各开发 `original/<run>/` 的 `skills/`、`history.jsonl`、`graphs/`、`upstream/` |
 | B/C 独立复现与签字记录 | [复现验收记录](reproduction-acceptance.md) |
 

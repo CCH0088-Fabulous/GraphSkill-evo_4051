@@ -1,0 +1,190 @@
+{
+  "case_id": "degraded-graph",
+  "group": "seed-2-improved",
+  "seed": 2,
+  "selector": "improved",
+  "generation": 3,
+  "run": "outputs/exploration/searchqa-dev-ablation-dec02/seed-2-improved/evolution/20261202T095204757041Z-e86495",
+  "parent_id": "g0001_i0000",
+  "child_id": "g0003_i0001",
+  "operator": "mutation_graph",
+  "parent_skill_sha256": "bf50a698f9c02112c599f86b5386e4e892a1e5d7437fddfc27e6a9d0710428bb",
+  "child_skill_sha256": "a6851109c86de80073a811be30c412eca0fa7346b2fc78969ce1ebd244dc4a18",
+  "training_evaluation_id": "upstream/generations/generation_0003/evaluations/g0001_i0000/eval_train",
+  "training_predictions": 15,
+  "training_em": 0.4666666666666667,
+  "failure_count": 8,
+  "selected_ids_in_prompt_order": [
+    "0b550017552f4b8ea569fba16a6516ed",
+    "bb9262401a7d4fddb761e356ac024c4c",
+    "278992dfba6a4d959973da300131fd4a"
+  ],
+  "original_replay_ids": [
+    "0b550017552f4b8ea569fba16a6516ed",
+    "80437ec671f24947ba2ee4c4c40957b7",
+    "278992dfba6a4d959973da300131fd4a"
+  ],
+  "selection_mode": "membership_change",
+  "added_ids": [
+    "bb9262401a7d4fddb761e356ac024c4c"
+  ],
+  "removed_ids": [
+    "80437ec671f24947ba2ee4c4c40957b7"
+  ],
+  "selection_hook_events_verified_by_replay": 2,
+  "parent_used_in_actual_mutation": true,
+  "operator_requests": [
+    {
+      "source": "outputs/exploration/searchqa-dev-ablation-dec02/seed-2-improved/evolution/20261202T095204757041Z-e86495/operators/call_00009.json",
+      "report_copy": "call_00009.json",
+      "sha256": "b33cbba6339a1be2e603c3d9bbba1f29d507e1f900233cc62e03ae5f422d6032",
+      "stage": "graphskillevo_graph_mutation_graph",
+      "phase": "generation_3",
+      "operator_attempt": 2,
+      "seed": 2,
+      "call_id": "782ffc2040f5490dac1512ddce9fe23c",
+      "selected_response": false,
+      "usage": {
+        "prompt_tokens": 5810,
+        "completion_tokens": 1117,
+        "total_tokens": 6927
+      },
+      "finish_reason": "stop",
+      "output_truncated": false
+    },
+    {
+      "source": "outputs/exploration/searchqa-dev-ablation-dec02/seed-2-improved/evolution/20261202T095204757041Z-e86495/operators/call_00010.json",
+      "report_copy": "call_00010.json",
+      "sha256": "3ae3a053328fa240267af0651d1ec06a0b8297791d6058c256cc20a8f6d57a43",
+      "stage": "graphskillevo_graph_mutation_graph",
+      "phase": "generation_3",
+      "operator_attempt": 3,
+      "seed": 3986696550,
+      "call_id": "e70cb8f363354f10b15a23c2d14396cc",
+      "selected_response": false,
+      "usage": {
+        "prompt_tokens": 5810,
+        "completion_tokens": 914,
+        "total_tokens": 6724
+      },
+      "finish_reason": "stop",
+      "output_truncated": false
+    },
+    {
+      "source": "outputs/exploration/searchqa-dev-ablation-dec02/seed-2-improved/evolution/20261202T095204757041Z-e86495/operators/call_00011.json",
+      "report_copy": "call_00011.json",
+      "sha256": "34245a8cdfefbeb82bc62e844144e208bb5ed467904831113b8e1d7211940cb2",
+      "stage": "graphskillevo_graph_mutation_graph",
+      "phase": "generation_3",
+      "operator_attempt": 4,
+      "seed": 3736940200,
+      "call_id": "10de3ddcf81c480093196aeb2f9153e7",
+      "selected_response": true,
+      "usage": {
+        "prompt_tokens": 5810,
+        "completion_tokens": 797,
+        "total_tokens": 6607
+      },
+      "finish_reason": "stop",
+      "output_truncated": false
+    }
+  ],
+  "retry_count": 2,
+  "scope_enforcement": "graph",
+  "optimizer_candidate_sha256": "ff2022e76cfe564f7d430eed3673d532e60fc0fba2861555be7a7e88ae89c453",
+  "scope_enforcement_reproduces_archived_child_bytes": true,
+  "scope_enforcement_function": "adopt_graph",
+  "section_changes": {
+    "Global Guidance": {
+      "changed": false,
+      "parent": {
+        "sha256": "18335b397aeed9bed3af11b13045163c83dd2dc1e6eb6897acb3cbf63e6a9fc0",
+        "subheadings": [
+          "General Principles",
+          "Graph-structured Skill Execution Guide"
+        ],
+        "nonempty_lines": 14
+      },
+      "child": {
+        "sha256": "18335b397aeed9bed3af11b13045163c83dd2dc1e6eb6897acb3cbf63e6a9fc0",
+        "subheadings": [
+          "General Principles",
+          "Graph-structured Skill Execution Guide"
+        ],
+        "nonempty_lines": 14
+      }
+    },
+    "Node Lists": {
+      "changed": true,
+      "parent": {
+        "sha256": "fb9f586eb6a7d7113a63492f0f563b1b46c410e47f561c4fd527ca2e35f232fe",
+        "subheadings": [],
+        "nonempty_lines": 1
+      },
+      "child": {
+        "sha256": "49d2180920e86397737b260f33e71fe831c36d3cd8c3bb2fb91a3ca2598ff6db",
+        "subheadings": [
+          "Locate Entities",
+          "Filter Candidates",
+          "Format Final Answer"
+        ],
+        "nonempty_lines": 7
+      }
+    },
+    "Task Graphs": {
+      "changed": true,
+      "parent": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "subheadings": [],
+        "nonempty_lines": 0
+      },
+      "child": {
+        "sha256": "6996517c52dad39f752ed573cf1eff20f389754d350c551db18e17c5602071b0",
+        "subheadings": [
+          "Direct Extraction",
+          "List Parsing"
+        ],
+        "nonempty_lines": 12
+      }
+    }
+  },
+  "parent_validation": {
+    "evaluation_id": "upstream/generations/generation_0001/evaluations/g0001_i0000/eval_val",
+    "n": 30,
+    "em": 0.6333333333333333,
+    "f1": 0.7111111111111111,
+    "correct": 19
+  },
+  "child_validation": {
+    "evaluation_id": "upstream/generations/generation_0003/evaluations/g0003_i0001/eval_val",
+    "n": 30,
+    "em": 0.6,
+    "f1": 0.7377777777777778,
+    "correct": 18
+  },
+  "delta_em_points": -3.3333333333333326,
+  "delta_f1_points": 2.6666666666666616,
+  "gained_validation_ids": [
+    "8065f2e8639848f5b2f16a4f2877b7c2"
+  ],
+  "lost_validation_ids": [
+    "bcecb67a14f34fc6896bc5d65c58405a",
+    "ede0705d606d4435a300e06beab2322f"
+  ],
+  "retained_in_generation_population": false,
+  "retention_matches_replay": true,
+  "final_selected_skill": false,
+  "source_files": [
+    "outputs/exploration/searchqa-dev-ablation-dec02/seed-2-improved/evolution/20261202T095204757041Z-e86495/config.json",
+    "outputs/exploration/searchqa-dev-ablation-dec02/seed-2-improved/evolution/20261202T095204757041Z-e86495/history.jsonl",
+    "outputs/exploration/searchqa-dev-ablation-dec02/seed-2-improved/evolution/20261202T095204757041Z-e86495/predictions.jsonl",
+    "outputs/exploration/searchqa-dev-ablation-dec02/seed-2-improved/evolution/20261202T095204757041Z-e86495/events.jsonl",
+    "outputs/exploration/searchqa-dev-ablation-dec02/seed-2-improved/evolution/20261202T095204757041Z-e86495/calls.jsonl"
+  ],
+  "split_scope": [
+    "train",
+    "val"
+  ],
+  "model_requests_in_analysis": 0,
+  "interpretation_scope": "observed historical mutation chain; selection-specific causality not isolated"
+}

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "0b550017552f4b8ea569fba16a6516ed",
+    "question": "Aussie slang for a pub, it's also a shack; poor people may live in a \"town\" of them",
+    "gold_answers": [
+      "shanty"
+    ],
+    "predicted_answer": "OO",
+    "em": 0.0,
+    "f1": 0.0,
+    "status": "ok",
+    "signal": "no_overlap",
+    "selected_position": 1
+  },
+  {
+    "id": "3f52dc3e15fd435fa94f015b6a74e09c",
+    "question": "Triggered by earthquakes, these destructive sea waves have been known to travel at nearly 500 mph",
+    "gold_answers": [
+      "tsunami"
+    ],
+    "predicted_answer": "Tsunamis",
+    "em": 0.0,
+    "f1": 0.0,
+    "status": "ok",
+    "signal": "no_overlap",
+    "selected_position": null
+  },
+  {
+    "id": "bb9262401a7d4fddb761e356ac024c4c",
+    "question": "As president of the Senate, on Jan. 4, 1989 he announced to Congress that George Bush won the election",
+    "gold_answers": [
+      "George Bush"
+    ],
+    "predicted_answer": "George H. W. Bush",
+    "em": 0.0,
+    "f1": 0.6666666666666666,
+    "status": "ok",
+    "signal": "partial_overlap",
+    "selected_position": 2
+  },
+  {
+    "id": "f8a442980c55415b82527160422a2688",
+    "question": "...in American History, if you know that this man was the only U.S. President named Chester",
+    "gold_answers": [
+      "Arthur"
+    ],
+    "predicted_answer": "Chester A. Arthur",
+    "em": 0.0,
+    "f1": 0.6666666666666666,
+    "status": "ok",
+    "signal": "partial_overlap",
+    "selected_position": null
+  },
+  {
+    "id": "80437ec671f24947ba2ee4c4c40957b7",
+    "question": "A series on these of the '30s & '40s features the Daylight & the 20th Century Limited",
+    "gold_answers": [
+      "Trains"
+    ],
+    "predicted_answer": "Stamps",
+    "em": 0.0,
+    "f1": 0.0,
+    "status": "ok",
+    "signal": "no_overlap",
+    "selected_position": null
+  },
+  {
+    "id": "c8bb005b5d4646d28d793113206b4215",
+    "question": "A Robert Frost poem begins, \"The witch that came (the withered hag) to wash the steps with pail and\" this",
+    "gold_answers": [
+      "rag"
+    ],
+    "predicted_answer": "Provide, Provide",
+    "em": 0.0,
+    "f1": 0.0,
+    "status": "ok",
+    "signal": "no_overlap",
+    "selected_position": null
+  },
+  {
+    "id": "278992dfba6a4d959973da300131fd4a",
+    "question": "Minsk,Monrovia,Manama",
+    "gold_answers": [
+      "Minsk"
+    ],
+    "predicted_answer": "Capital Cities",
+    "em": 0.0,
+    "f1": 0.0,
+    "status": "ok",
+    "signal": "no_overlap",
+    "selected_position": 3
+  },
+  {
+    "id": "82823aae4a844d19ac0a56464dfe28c0",
+    "question": "This term for following a winding & turning course comes from a river in Phrygia noted for its windings",
+    "gold_answers": [
+      "Meandering"
+    ],
+    "predicted_answer": "meander",
+    "em": 0.0,
+    "f1": 0.0,
+    "status": "ok",
+    "signal": "no_overlap",
+    "selected_position": null
+  }
+]

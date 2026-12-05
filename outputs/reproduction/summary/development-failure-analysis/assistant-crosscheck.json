@@ -1,0 +1,40 @@
+{
+  "analysis_origin": "model_assisted_draft",
+  "reviewer_role": "assistant_crosscheck",
+  "reviewer": "/root/shareable_results",
+  "human_review_status": "pending_member_c_review",
+  "C_owner": "member C",
+  "sample_rows": 20,
+  "unique_questions": 8,
+  "classification_agree_rows": 17,
+  "classification_adjust_rows": 3,
+  "diagnosis_wording_clarifications": {
+    "id": "5a74558455429979e2882906",
+    "seeds": [
+      "0",
+      "42",
+      "127"
+    ],
+    "note": "完整Edward在各seed原example上下文中；seed42响应未复述完整名，诊断不能泛化为所有响应均提及全名。"
+  },
+  "adjustments": [
+    {
+      "id": "5a747a1655429929fddd8442",
+      "seeds": [
+        "0",
+        "42",
+        "127"
+      ],
+      "change": "归入reference_span_variant，明确只涉及参考介词in，不合并为缺少语义组成部分的机制解释。"
+    }
+  ],
+  "evidence_findings": [
+    "Boogity题面确停在raci，输出口号与gold人物类型不同，内部原因保持uncertain。",
+    "Faction响应提到faction/action但最终只取一侧，seed42另有What is前缀。",
+    "TCL同地址上下文关联两个名称，seed42响应写formerly Grauman；保留等价候选与medium。",
+    "Gibran完整名与姓氏范围差异明确。",
+    "Carl1878、Durrell1912两原段支持比较先后冲突候选，官方gold和原分数保留。",
+    "截断行finish_reason=length、flag=true且计分答案为空。"
+  ],
+  "limitations": "定向助手交叉核查，不能视作C人工签字、全量人类一致性估计或语义正确率。"
+}

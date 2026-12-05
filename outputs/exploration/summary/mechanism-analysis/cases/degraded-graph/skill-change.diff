@@ -1,0 +1,34 @@
+--- g0001_i0000
++++ g0003_i0001
+@@ -24,8 +24,31 @@
+ 
+ ## Node Lists
+ 
++### Locate Entities
++Scan the provided context thoroughly to identify and extract specific entities (names, places, dates, terms) that match keywords or concepts from the question. Record the exact string as it appears in the text.
+ 
++### Filter Candidates
++Review the list of located entities. Select only those that directly answer the specific question asked, discarding related but non-answer entities (e.g., distinguishing between a person's full name and a shortened version if the context specifies one, or selecting the specific item requested from a list of similar items).
++
++### Format Final Answer
++Extract the final selected entity string exactly as it appears in the context. Ensure it is concise and contains no extra punctuation, explanations, or surrounding text. Place this exact string inside `<answer>` tags.
+ 
+ ---
+ 
+ ## Task Graphs
++
++### Direct Extraction
++**Use when:** The question asks for a specific fact, entity, or value that can be found verbatim in the provided context.
++
++**Workflow:**
++1. Locate Entities
++2. Filter Candidates
++3. Format Final Answer
++
++### List Parsing
++**Use when:** The question presents a list of items (e.g., "A, B, C") and asks for a specific one, or asks to identify a relationship between items in a list within the context.
++
++**Workflow:**
++1. Locate Entities
++2. Filter Candidates
++3. Format Final Answer

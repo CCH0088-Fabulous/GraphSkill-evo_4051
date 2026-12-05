@@ -451,8 +451,275 @@
         "original_path": "outputs/reproduction/reports/development-failures/20261205T151133+0800-dee232/inventory.json"
       },
       "verification_scope": "540 development predictions rescored; 159 failures exported; classification and diagnosis pending member C review."
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/development-failure-analysis/analysis.md",
+      "raw_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/analysis.md",
+      "owner": "member_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "validation"
+      ],
+      "stage": "development_failure_analysis_model_assisted_draft",
+      "bytes": 14425,
+      "sha256": "4b0d6a595d380b6fe9b87b1b44050b3a7930b38a6fe76940014593da7b2b0742",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/analysis.md"
+      },
+      "verification_scope": "159 failure rows, original gold/scores and six selected skills checked; 486 source files unchanged; 20-row assistant crosscheck; C human review pending.",
+      "human_review_status": "pending_member_c_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/development-failure-analysis/annotation-decisions.json",
+      "raw_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/annotation-decisions.json",
+      "owner": "member_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "validation"
+      ],
+      "stage": "development_failure_analysis_model_assisted_draft",
+      "bytes": 39409,
+      "sha256": "ddea4e01cb47c00fc68146a9a0ce078a47ef5b0c535bb754caa809733cf6c186",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/annotation-decisions.json"
+      },
+      "verification_scope": "159 failure rows, original gold/scores and six selected skills checked; 486 source files unchanged; 20-row assistant crosscheck; C human review pending.",
+      "human_review_status": "pending_member_c_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/development-failure-analysis/append_skill_diagnosis.py",
+      "raw_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/append_skill_diagnosis.py",
+      "owner": "member_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "validation"
+      ],
+      "stage": "development_failure_analysis_model_assisted_draft",
+      "bytes": 9528,
+      "sha256": "887e700fc967f85ff16638f09064e47193b5686128639d961154744de8194813",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/append_skill_diagnosis.py"
+      },
+      "verification_scope": "159 failure rows, original gold/scores and six selected skills checked; 486 source files unchanged; 20-row assistant crosscheck; C human review pending.",
+      "human_review_status": "pending_member_c_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/development-failure-analysis/assistant-crosscheck.json",
+      "raw_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/assistant-crosscheck.json",
+      "owner": "member_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "validation"
+      ],
+      "stage": "development_failure_analysis_model_assisted_draft",
+      "bytes": 1586,
+      "sha256": "bfc010d1d1df310cb625180e3d8cc3f233d75cf4f46b733b88b8152c460e9c5c",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/assistant-crosscheck.json"
+      },
+      "verification_scope": "159 failure rows, original gold/scores and six selected skills checked; 486 source files unchanged; 20-row assistant crosscheck; C human review pending.",
+      "human_review_status": "pending_member_c_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/development-failure-analysis/generate.py",
+      "raw_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/generate.py",
+      "owner": "member_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "validation"
+      ],
+      "stage": "development_failure_analysis_model_assisted_draft",
+      "bytes": 16341,
+      "sha256": "6853784f792c7cbd6f965595889d655949e4419290f634da2244892ff60169b4",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/generate.py"
+      },
+      "verification_scope": "159 failure rows, original gold/scores and six selected skills checked; 486 source files unchanged; 20-row assistant crosscheck; C human review pending.",
+      "human_review_status": "pending_member_c_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/development-failure-analysis/hotpotqa-annotated-failures.csv",
+      "raw_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/hotpotqa-annotated-failures.csv",
+      "owner": "member_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "validation"
+      ],
+      "stage": "development_failure_analysis_model_assisted_draft",
+      "bytes": 401605,
+      "sha256": "68e8f682934517a84fc37f8d857580e4b6e9cf686feac0d423fec1745177a9a7",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/hotpotqa-annotated-failures.csv"
+      },
+      "verification_scope": "159 failure rows, original gold/scores and six selected skills checked; 486 source files unchanged; 20-row assistant crosscheck; C human review pending.",
+      "human_review_status": "pending_member_c_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/development-failure-analysis/inventory.json",
+      "raw_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/inventory.json",
+      "owner": "member_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "validation"
+      ],
+      "stage": "development_failure_analysis_model_assisted_draft",
+      "bytes": 8768,
+      "sha256": "187d04e243053d1123c670fdce93b613eab9d7e44f119e6b15018e26f959ceff",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/inventory.json"
+      },
+      "verification_scope": "159 failure rows, original gold/scores and six selected skills checked; 486 source files unchanged; 20-row assistant crosscheck; C human review pending.",
+      "human_review_status": "pending_member_c_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/development-failure-analysis/question-groups.csv",
+      "raw_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/question-groups.csv",
+      "owner": "member_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "validation"
+      ],
+      "stage": "development_failure_analysis_model_assisted_draft",
+      "bytes": 12489,
+      "sha256": "9e1bc9b813d9ecbc09fcd1caee3325d4e8c6c7a1f594aa90b9a890b6a82be91b",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/question-groups.csv"
+      },
+      "verification_scope": "159 failure rows, original gold/scores and six selected skills checked; 486 source files unchanged; 20-row assistant crosscheck; C human review pending.",
+      "human_review_status": "pending_member_c_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/development-failure-analysis/review-sample.json",
+      "raw_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/review-sample.json",
+      "owner": "member_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "validation"
+      ],
+      "stage": "development_failure_analysis_model_assisted_draft",
+      "bytes": 7491,
+      "sha256": "9eb9a7e301b08a6175eae2893ecf97acd62bbc44edc84efb3e3f700e0e8c048d",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/review-sample.json"
+      },
+      "verification_scope": "159 failure rows, original gold/scores and six selected skills checked; 486 source files unchanged; 20-row assistant crosscheck; C human review pending.",
+      "human_review_status": "pending_member_c_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/development-failure-analysis/searchqa-annotated-failures.csv",
+      "raw_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/searchqa-annotated-failures.csv",
+      "owner": "member_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "validation"
+      ],
+      "stage": "development_failure_analysis_model_assisted_draft",
+      "bytes": 88148,
+      "sha256": "c0c165f8ba8e07ed726a1980b3c2c88858f606092e6b4a9071a3e6990b2ac688",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/searchqa-annotated-failures.csv"
+      },
+      "verification_scope": "159 failure rows, original gold/scores and six selected skills checked; 486 source files unchanged; 20-row assistant crosscheck; C human review pending.",
+      "human_review_status": "pending_member_c_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/development-failure-analysis/skill-diagnosis-input.json",
+      "raw_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/skill-diagnosis-input.json",
+      "owner": "member_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "validation"
+      ],
+      "stage": "development_failure_analysis_model_assisted_draft",
+      "bytes": 5516,
+      "sha256": "2bd0065ee2f9bbce2ea3c16f1f265d9b3a0f3fbca8260e3aa71a7354af75bed1",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/skill-diagnosis-input.json"
+      },
+      "verification_scope": "159 failure rows, original gold/scores and six selected skills checked; 486 source files unchanged; 20-row assistant crosscheck; C human review pending.",
+      "human_review_status": "pending_member_c_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/development-failure-analysis/skill-diagnosis.json",
+      "raw_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/skill-diagnosis.json",
+      "owner": "member_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "validation"
+      ],
+      "stage": "development_failure_analysis_model_assisted_draft",
+      "bytes": 30897,
+      "sha256": "e59956acb64bed78d4fbf72ac59e981d975dc0e0ff445120a037fe78d761039f",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/skill-diagnosis.json"
+      },
+      "verification_scope": "159 failure rows, original gold/scores and six selected skills checked; 486 source files unchanged; 20-row assistant crosscheck; C human review pending.",
+      "human_review_status": "pending_member_c_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/development-failure-analysis/source-sha256.json",
+      "raw_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/source-sha256.json",
+      "owner": "member_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "validation"
+      ],
+      "stage": "development_failure_analysis_model_assisted_draft",
+      "bytes": 156952,
+      "sha256": "98170a5191b389439907fcec7de0242dec6c5a4bd2b447bff33f85270118e465",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/source-sha256.json"
+      },
+      "verification_scope": "159 failure rows, original gold/scores and six selected skills checked; 486 source files unchanged; 20-row assistant crosscheck; C human review pending.",
+      "human_review_status": "pending_member_c_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/development-failure-analysis/taxonomy.json",
+      "raw_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/taxonomy.json",
+      "owner": "member_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "validation"
+      ],
+      "stage": "development_failure_analysis_model_assisted_draft",
+      "bytes": 3206,
+      "sha256": "c1c334af210a9538ddd51e436fc858704ecc1c25af53daf88663378ad947222e",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/reproduction/reports/development-failure-analysis/20261205T165100+0800-cd5fcd/taxonomy.json"
+      },
+      "verification_scope": "159 failure rows, original gold/scores and six selected skills checked; 486 source files unchanged; 20-row assistant crosscheck; C human review pending.",
+      "human_review_status": "pending_member_c_review",
+      "heldout_feedback_to_method_development_allowed": false
     }
   ],
-  "selected_source_file_count": 19,
-  "selected_source_bytes": 286044
+  "selected_source_file_count": 33,
+  "selected_source_bytes": 1082405,
+  "development_failure_analysis_status": "model_assisted_draft_pending_member_c_review"
 }

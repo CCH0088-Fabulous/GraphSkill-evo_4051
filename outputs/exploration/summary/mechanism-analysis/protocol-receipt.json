@@ -1,0 +1,16 @@
+{
+  "analysis_origin": "model_assisted_draft",
+  "mechanical_verification": "passed",
+  "research_review_status": "draft_pending_member_bc_review",
+  "model_requests": 0,
+  "count_definition": "successful mutation children in history.operator_records, by training evaluation ID",
+  "batch_count": 48,
+  "successful_mutation_parent_batches": 20,
+  "no_successful_mutation_parent_batches": 28,
+  "recorded_failed_mutation_attempts": 13,
+  "failed_attempt_parent_batches": 6,
+  "failed_attempt_only_parent_batches": 0,
+  "no_recorded_mutation_attempt_batches": 28,
+  "failed_attempt_batches_outside_known_training": 0,
+  "protocol_sha256": "8465d0270d519e25051ba4465318bc0c66c532047a6b2dc567ff0e6dda4d6240"
+}

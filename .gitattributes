@@ -18,3 +18,8 @@ requirements/archive/** -text
 
 # Preserve source checksums for shared experiment summaries on every platform.
 outputs/*/summary/** -text whitespace=cr-at-eol
+
+# Archived prompts, quoted CSV fields and skill diffs retain original spaces.
+outputs/reproduction/summary/development-failure-analysis/*-annotated-failures.csv -whitespace
+outputs/exploration/summary/mechanism-analysis/cases/*/optimizer-user-prompt.txt -whitespace
+outputs/exploration/summary/mechanism-analysis/cases/*/skill-change.diff -whitespace

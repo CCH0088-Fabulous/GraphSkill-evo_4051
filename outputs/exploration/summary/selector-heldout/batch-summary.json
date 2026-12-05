@@ -1,0 +1,225 @@
+{
+  "purpose": "member_b_frozen_selector_heldout",
+  "dataset": "searchqa",
+  "split": "test",
+  "seeds": [
+    1,
+    2
+  ],
+  "selectors": [
+    "improved",
+    "lexical_only"
+  ],
+  "n_per_run": 50,
+  "total_questions": 200,
+  "optimization_allowed": false,
+  "test_feedback_to_method_development_allowed": false,
+  "source_batch": "/home/user01/graphskill-b-1127/repo-latest/outputs/exploration/searchqa-dev-ablation-dec02",
+  "comparison_note": "New frozen-skill tests use the recorded current hardware; historical controls retain their original hardware and runtime.",
+  "status": "completed",
+  "runs": [
+    {
+      "name": "seed-1-improved",
+      "seed": 1,
+      "selector": "improved",
+      "path": "/home/user01/graphskill-b-1127/repo-latest/outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1/runs/seed-1-improved/20261205T084248326831Z-9d8bcb",
+      "status": "completed",
+      "summary": {
+        "condition": "improved",
+        "dataset": "searchqa",
+        "split": "test",
+        "n": 50,
+        "em": 0.66,
+        "f1": 0.7244102564102565,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 50,
+          "completed_calls": 50,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 86006,
+          "completion_tokens": 8950,
+          "charged_completion_tokens": 8950,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 370.51170744001865,
+          "by_role": {
+            "target": {
+              "calls": 50,
+              "prompt_tokens": 86006,
+              "completion_tokens": 8950,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 8950
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261205T084248326831Z-9d8bcb",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 50,
+        "error": null
+      }
+    },
+    {
+      "name": "seed-1-lexical_only",
+      "seed": 1,
+      "selector": "lexical_only",
+      "path": "/home/user01/graphskill-b-1127/repo-latest/outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1/runs/seed-1-lexical_only/20261205T084946395744Z-8b62ae",
+      "status": "completed",
+      "summary": {
+        "condition": "ablation",
+        "dataset": "searchqa",
+        "split": "test",
+        "n": 50,
+        "em": 0.66,
+        "f1": 0.7344285714285713,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 50,
+          "completed_calls": 50,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 79256,
+          "completion_tokens": 3539,
+          "charged_completion_tokens": 3539,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 138.89732902497053,
+          "by_role": {
+            "target": {
+              "calls": 50,
+              "prompt_tokens": 79256,
+              "completion_tokens": 3539,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 3539
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261205T084946395744Z-8b62ae",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 50,
+        "error": null
+      }
+    },
+    {
+      "name": "seed-2-improved",
+      "seed": 2,
+      "selector": "improved",
+      "path": "/home/user01/graphskill-b-1127/repo-latest/outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1/runs/seed-2-improved/20261205T085251030227Z-9fd890",
+      "status": "completed",
+      "summary": {
+        "condition": "improved",
+        "dataset": "searchqa",
+        "split": "test",
+        "n": 50,
+        "em": 0.66,
+        "f1": 0.7136363636363636,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 50,
+          "completed_calls": 50,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 80206,
+          "completion_tokens": 4545,
+          "charged_completion_tokens": 4545,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 173.3538922276348,
+          "by_role": {
+            "target": {
+              "calls": 50,
+              "prompt_tokens": 80206,
+              "completion_tokens": 4545,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 4545
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261205T085251030227Z-9fd890",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 50,
+        "error": null
+      }
+    },
+    {
+      "name": "seed-2-lexical_only",
+      "seed": 2,
+      "selector": "lexical_only",
+      "path": "/home/user01/graphskill-b-1127/repo-latest/outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1/runs/seed-2-lexical_only/20261205T085629794387Z-2e8985",
+      "status": "completed",
+      "summary": {
+        "condition": "ablation",
+        "dataset": "searchqa",
+        "split": "test",
+        "n": 50,
+        "em": 0.66,
+        "f1": 0.71,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 50,
+          "completed_calls": 50,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 117656,
+          "completion_tokens": 7863,
+          "charged_completion_tokens": 7863,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 306.4470961885527,
+          "by_role": {
+            "target": {
+              "calls": 50,
+              "prompt_tokens": 117656,
+              "completion_tokens": 7863,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 7863
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261205T085629794387Z-2e8985",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 50,
+        "error": null
+      }
+    }
+  ],
+  "elapsed_s": 1226.2144893882796,
+  "error": null,
+  "temporary_server_stopped": true
+}

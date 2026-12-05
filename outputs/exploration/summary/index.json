@@ -221,10 +221,1007 @@
         "original_path": "outputs/exploration/reports/development-audit/20261205T071431132324Z-432866/summary.csv"
       },
       "verification_scope": "Eight groups passed metric, identity, skill, ledger and feedback-replay checks; original source hashes preserved."
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/README.md",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/README.md",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 5149,
+      "sha256": "eab5907d1269aff520c388a426e446f0c9dd54601ac39547d278d5199051449a",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/README.md"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/artifact-receipt.json",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/artifact-receipt.json",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 6394,
+      "sha256": "c9dd3cd985cefa16aaad4a28339bb0edfc761faf30c90f83f4e7386b89d29468",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/artifact-receipt.json"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/batch-selection.csv",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/batch-selection.csv",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 17336,
+      "sha256": "c50062f03453ecbecd03f022a79c2db0319fe129987ddd8522a945d340335455",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/batch-selection.csv"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/case-index.json",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/case-index.json",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 22222,
+      "sha256": "5fe5608a82f38cec9463bd3f2148cde7e451a74d9729d7538b40c0a399e84bdd",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/case-index.json"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-format/call_00008.json",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/call_00008.json",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 26029,
+      "sha256": "be5e93668b3b065a3ed796c74f3bd6b503ab948498a3294019541d89e49daaaa",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/call_00008.json"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-format/candidate-before-scope.md",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/candidate-before-scope.md",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 1969,
+      "sha256": "eaf4026996205a7789789d498efd5b16858a25ab22e1c23c8b2210ee30147112",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/candidate-before-scope.md"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-format/case.json",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/case.json",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 5345,
+      "sha256": "0fa8dd04182333312e78609e18e1330612aad10ff0fa610be34406b97882ae3f",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/case.json"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-format/child-graph.mmd",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/child-graph.mmd",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 2243,
+      "sha256": "69a38bf182df7a782348fd2484a2b2d86827317c8c7f0c83b7a0308ed7193677",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/child-graph.mmd"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-format/child-skill.md",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/child-skill.md",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 1971,
+      "sha256": "b1185655e76e0d0677bffe6fc5721282bc5daf37e28328d555fb5228505a5165",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/child-skill.md"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-format/failure-pool.json",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/failure-pool.json",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 2858,
+      "sha256": "dd7613c5cbc38e1a937646445c168e6654e00289a36c7e7cf4ec684bed1a60f9",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/failure-pool.json"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-format/optimizer-user-prompt.txt",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/optimizer-user-prompt.txt",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 20042,
+      "sha256": "0b484da4078582cf25772ee4d75ae59f1f4d7172e9194fca53451a90b7d15e4a",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/optimizer-user-prompt.txt"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-format/parent-graph.mmd",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/parent-graph.mmd",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 1976,
+      "sha256": "2d2b7eea954cf90b4f51cd2c65a8d8da828224b2b098f5ec91ee5c976d008f09",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/parent-graph.mmd"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-format/parent-skill.md",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/parent-skill.md",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 1768,
+      "sha256": "bf50a698f9c02112c599f86b5386e4e892a1e5d7437fddfc27e6a9d0710428bb",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/parent-skill.md"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-format/skill-change.diff",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/skill-change.diff",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 1421,
+      "sha256": "c8ab2e40c476522b94621f3c9034a9eaec7a6098dd546aa89f246d04c898a508",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-format/skill-change.diff"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-reorder/call_00003.json",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/call_00003.json",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 25509,
+      "sha256": "c1a4ecb03382e26af13b3ad865f5ba45f960d009447a81ae93dfe8a34ac2da30",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/call_00003.json"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-reorder/candidate-before-scope.md",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/candidate-before-scope.md",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 2872,
+      "sha256": "b4a1d4471c792bfc19eb664472bc0249b3ef959a855f2f1fdbabe2a1c1d80670",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/candidate-before-scope.md"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-reorder/case.json",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/case.json",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 5436,
+      "sha256": "b6e299da5ef1a7738a42d5330353d2e9a5e927ca551a8a37eba36c259a8386a8",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/case.json"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-reorder/child-graph.mmd",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/child-graph.mmd",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 3326,
+      "sha256": "90849ef5aba9195dd7037ad2f5d1e0216486df6a6104baf9e654a640809b37de",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/child-graph.mmd"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-reorder/child-skill.md",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/child-skill.md",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 2576,
+      "sha256": "0b1f5798886e6c98467e2f0f05dbc9ba3186fc374f95fef485c4e97a5dd763fa",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/child-skill.md"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-reorder/failure-pool.json",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/failure-pool.json",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 1490,
+      "sha256": "e03370fdc0e7e2ceaf4323f3bf1ec30525100793dd11a2726fd6da5054ba38be",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/failure-pool.json"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-reorder/optimizer-user-prompt.txt",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/optimizer-user-prompt.txt",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 18063,
+      "sha256": "3da5914a8b24f54d55f99d0c724d0beaae1091b04c969bd377b0f7d096910fb9",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/optimizer-user-prompt.txt"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-reorder/parent-graph.mmd",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/parent-graph.mmd",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 1248,
+      "sha256": "b1dbfa023707abb27aaaa47b48d30e897afa478acd16ccd13de86c63d27f099c",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/parent-graph.mmd"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-reorder/parent-skill.md",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/parent-skill.md",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 1093,
+      "sha256": "e9f28cf458bf8a6d61a858f9dbbeefd4a0d4a3c29f20caa1a7df4bd906851f21",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/parent-skill.md"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/beneficial-reorder/skill-change.diff",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/skill-change.diff",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 1608,
+      "sha256": "8dcb56c601bb8bf717fc9a4e650a6b39950b4a74955279290861264b90097978",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/beneficial-reorder/skill-change.diff"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/degraded-graph/call_00009.json",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/call_00009.json",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 28896,
+      "sha256": "b33cbba6339a1be2e603c3d9bbba1f29d507e1f900233cc62e03ae5f422d6032",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/call_00009.json"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/degraded-graph/call_00010.json",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/call_00010.json",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 27941,
+      "sha256": "3ae3a053328fa240267af0651d1ec06a0b8297791d6058c256cc20a8f6d57a43",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/call_00010.json"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/degraded-graph/call_00011.json",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/call_00011.json",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 27396,
+      "sha256": "34245a8cdfefbeb82bc62e844144e208bb5ed467904831113b8e1d7211940cb2",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/call_00011.json"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/degraded-graph/candidate-before-scope.md",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/candidate-before-scope.md",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 3081,
+      "sha256": "ff2022e76cfe564f7d430eed3673d532e60fc0fba2861555be7a7e88ae89c453",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/candidate-before-scope.md"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/degraded-graph/case.json",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/case.json",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 6810,
+      "sha256": "a79cdf4e66059e02ba0c4f5cceb4b49821cacf8cfb2906afa1069f78698793c6",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/case.json"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/degraded-graph/child-graph.mmd",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/child-graph.mmd",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 3787,
+      "sha256": "5d17e8983ca95125f13cfd2d507e7719bf3061ef23b4a512f97efd6b5b627c27",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/child-graph.mmd"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/degraded-graph/child-skill.md",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/child-skill.md",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 3086,
+      "sha256": "a6851109c86de80073a811be30c412eca0fa7346b2fc78969ce1ebd244dc4a18",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/child-skill.md"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/degraded-graph/failure-pool.json",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/failure-pool.json",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 2858,
+      "sha256": "dd7613c5cbc38e1a937646445c168e6654e00289a36c7e7cf4ec684bed1a60f9",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/failure-pool.json"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/degraded-graph/optimizer-user-prompt.txt",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/optimizer-user-prompt.txt",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 20042,
+      "sha256": "0b484da4078582cf25772ee4d75ae59f1f4d7172e9194fca53451a90b7d15e4a",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/optimizer-user-prompt.txt"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/degraded-graph/parent-graph.mmd",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/parent-graph.mmd",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 1976,
+      "sha256": "2d2b7eea954cf90b4f51cd2c65a8d8da828224b2b098f5ec91ee5c976d008f09",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/parent-graph.mmd"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/degraded-graph/parent-skill.md",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/parent-skill.md",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 1768,
+      "sha256": "bf50a698f9c02112c599f86b5386e4e892a1e5d7437fddfc27e6a9d0710428bb",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/parent-skill.md"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/cases/degraded-graph/skill-change.diff",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/skill-change.diff",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 1438,
+      "sha256": "82bde2f79d45d2fe3a05159011eb0713042f45f787fc9c76bad120578e399487",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/cases/degraded-graph/skill-change.diff"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/generate.py",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/generate.py",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 28727,
+      "sha256": "139b95a3a1a7fb5492cd72984deb8b253f026790b93322c2a9a900e151bc134f",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/generate.py"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/protocol-receipt.json",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/protocol-receipt.json",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 706,
+      "sha256": "a4aece46db363df18ff04b0c3844f413791ff9e6201f2ae4cf23e50bde96211b",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/protocol-receipt.json"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/protocol.md",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/protocol.md",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 4893,
+      "sha256": "8465d0270d519e25051ba4465318bc0c66c532047a6b2dc567ff0e6dda4d6240",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/protocol.md"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/mechanism-analysis/source-sha256.json",
+      "raw_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/source-sha256.json",
+      "owner": "member_b_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "mechanism_analysis_model_assisted_draft",
+      "bytes": 27474,
+      "sha256": "41f8f9b100778112989e225be80fef8a3e9d77aef32de612a004d4714853204c",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/mechanism-analysis/20261205T084415Z-18160d/source-sha256.json"
+      },
+      "verification_scope": "143 historical source hashes unchanged; prompt, metered retries, scope replay, skill and validation linkage passed; B/C human interpretation pending.",
+      "research_analysis_status": "draft_pending_member_bc_review",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/selector-heldout/batch-summary.json",
+      "raw_path": "outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1/summary.json",
+      "owner": "member_a_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "heldout_test"
+      ],
+      "stage": "audited_frozen_selector_test",
+      "bytes": 7043,
+      "sha256": "d4860384a903df41a7ae6d7b4fbb880147a9a22da48886a2aee626d2d12f011c",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1/summary.json"
+      },
+      "verification_scope": "Four frozen skills, fixed 50 IDs each, 200 raw scores and metered calls, prompt/model/skill/budget identity and before/after hashes passed.",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/selector-heldout/freeze.json",
+      "raw_path": "outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1/freeze.json",
+      "owner": "member_a_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "heldout_test"
+      ],
+      "stage": "audited_frozen_selector_test",
+      "bytes": 3461,
+      "sha256": "7dc7ac43656005dfd50dfb4caf235c37ae4ff91aabde5a9c6c8931a9cd6d7d09",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1/freeze.json"
+      },
+      "verification_scope": "Four frozen skills, fixed 50 IDs each, 200 raw scores and metered calls, prompt/model/skill/budget identity and before/after hashes passed.",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/selector-heldout/audit-results.json",
+      "raw_path": "outputs/exploration/reports/selector-heldout-audit/20261205T090206Z-e9a793/audit-results.json",
+      "owner": "member_a_and_c",
+      "dataset": "searchqa",
+      "split_scope": [
+        "heldout_test"
+      ],
+      "stage": "audited_frozen_selector_test",
+      "bytes": 5376,
+      "sha256": "68c6b64ca063ed27176de2c2831743dd6200c5ee2c0ca3a4aac707deb209a4dc",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/selector-heldout-audit/20261205T090206Z-e9a793/audit-results.json"
+      },
+      "verification_scope": "Four frozen skills, fixed 50 IDs each, 200 raw scores and metered calls, prompt/model/skill/budget identity and before/after hashes passed.",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/research-summary/aggregate.csv",
+      "raw_path": "outputs/exploration/reports/research-summary/20261205T090758240402Z-57139e/aggregate.csv",
+      "owner": "member_a_and_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "train",
+        "validation",
+        "heldout_test"
+      ],
+      "stage": "audited_research_metadata_summary",
+      "bytes": 2328,
+      "sha256": "fa8e1bdc2aded3fa26142e7cc468503be82719f27d63bb22f0ecd4a1d1dad558",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/research-summary/20261205T090758240402Z-57139e/aggregate.csv"
+      },
+      "verification_scope": "28 fixed-test rows plus 48 development-cost runs; 415 metadata source files unchanged; means/IDs/model/decoder/budget/skills checked; text scoring for new200 is separately audited.",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/research-summary/cost-by-run.csv",
+      "raw_path": "outputs/exploration/reports/research-summary/20261205T090758240402Z-57139e/cost-by-run.csv",
+      "owner": "member_a_and_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "train",
+        "validation",
+        "heldout_test"
+      ],
+      "stage": "audited_research_metadata_summary",
+      "bytes": 5620,
+      "sha256": "082cda65a7870a9cec77670b69625642dbeef8af082aaa107174c53ef081f8f2",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/research-summary/20261205T090758240402Z-57139e/cost-by-run.csv"
+      },
+      "verification_scope": "28 fixed-test rows plus 48 development-cost runs; 415 metadata source files unchanged; means/IDs/model/decoder/budget/skills checked; text scoring for new200 is separately audited.",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/research-summary/development-cost-by-run.csv",
+      "raw_path": "outputs/exploration/reports/research-summary/20261205T090758240402Z-57139e/development-cost-by-run.csv",
+      "owner": "member_a_and_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "train",
+        "validation",
+        "heldout_test"
+      ],
+      "stage": "audited_research_metadata_summary",
+      "bytes": 15353,
+      "sha256": "e364c0c4980c3d42c7d0cc94e2b5c07e4a36073142121d9661dc2026795092f2",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/research-summary/20261205T090758240402Z-57139e/development-cost-by-run.csv"
+      },
+      "verification_scope": "28 fixed-test rows plus 48 development-cost runs; 415 metadata source files unchanged; means/IDs/model/decoder/budget/skills checked; text scoring for new200 is separately audited.",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/research-summary/per-seed.csv",
+      "raw_path": "outputs/exploration/reports/research-summary/20261205T090758240402Z-57139e/per-seed.csv",
+      "owner": "member_a_and_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "train",
+        "validation",
+        "heldout_test"
+      ],
+      "stage": "audited_research_metadata_summary",
+      "bytes": 12443,
+      "sha256": "cc89e80af700b13453d696c496d8f451fef0c49b197618b7d884e23495793f8c",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/research-summary/20261205T090758240402Z-57139e/per-seed.csv"
+      },
+      "verification_scope": "28 fixed-test rows plus 48 development-cost runs; 415 metadata source files unchanged; means/IDs/model/decoder/budget/skills checked; text scoring for new200 is separately audited.",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/research-summary/report.md",
+      "raw_path": "outputs/exploration/reports/research-summary/20261205T090758240402Z-57139e/report.md",
+      "owner": "member_a_and_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "train",
+        "validation",
+        "heldout_test"
+      ],
+      "stage": "audited_research_metadata_summary",
+      "bytes": 4185,
+      "sha256": "73c56f5f18fa686856ca3f0aad5ea3bea858373d91a6c2fb2d087a5a3a154f59",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/research-summary/20261205T090758240402Z-57139e/report.md"
+      },
+      "verification_scope": "28 fixed-test rows plus 48 development-cost runs; 415 metadata source files unchanged; means/IDs/model/decoder/budget/skills checked; text scoring for new200 is separately audited.",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/research-summary/research-summary.json",
+      "raw_path": "outputs/exploration/reports/research-summary/20261205T090758240402Z-57139e/research-summary.json",
+      "owner": "member_a_and_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "train",
+        "validation",
+        "heldout_test"
+      ],
+      "stage": "audited_research_metadata_summary",
+      "bytes": 74115,
+      "sha256": "8fb6f0e8a1450df8ae91bc2d53f4b92a37ca5b6aa17ce357bff077edf89c3dda",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/research-summary/20261205T090758240402Z-57139e/research-summary.json"
+      },
+      "verification_scope": "28 fixed-test rows plus 48 development-cost runs; 415 metadata source files unchanged; means/IDs/model/decoder/budget/skills checked; text scoring for new200 is separately audited.",
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/exploration/summary/research-summary/source-sha256.json",
+      "raw_path": "outputs/exploration/reports/research-summary/20261205T090758240402Z-57139e/source-sha256.json",
+      "owner": "member_a_and_c",
+      "dataset": "searchqa_and_hotpotqa",
+      "split_scope": [
+        "train",
+        "validation",
+        "heldout_test"
+      ],
+      "stage": "audited_research_metadata_summary",
+      "bytes": 104616,
+      "sha256": "b8f500ca230837d75b142f4b766ba02585727eec846eb257bd885256e4bea417",
+      "source": {
+        "kind": "generated_report",
+        "original_path": "outputs/exploration/reports/research-summary/20261205T090758240402Z-57139e/source-sha256.json"
+      },
+      "verification_scope": "28 fixed-test rows plus 48 development-cost runs; 415 metadata source files unchanged; means/IDs/model/decoder/budget/skills checked; text scoring for new200 is separately audited.",
+      "heldout_feedback_to_method_development_allowed": false
     }
   ],
-  "selected_source_file_count": 11,
-  "selected_source_bytes": 348974,
+  "selected_source_file_count": 61,
+  "selected_source_bytes": 954337,
   "pending_member_c_reviews": [],
-  "development_audit_status": "passed"
+  "development_audit_status": "passed",
+  "mechanism_analysis_status": "draft_pending_member_bc_review",
+  "selector_heldout_audit_status": "passed",
+  "research_summary_status": "passed_metadata_audit"
 }

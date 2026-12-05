@@ -1,0 +1,788 @@
+{
+  "annotations": {
+    "52ac78645e144b4598958d67920617dc": {
+      "classification": "answer_type_mismatch",
+      "diagnosis": "输出为口号的补全或复述，参考答案是人物姓名；题面本身截为 raci，存在题意不完整的可见风险。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "uncertainty": "question_underspecified"
+    },
+    "8065f2e8639848f5b2f16a4f2877b7c2": {
+      "classification": "compound_answer_incomplete",
+      "diagnosis": "参考要求 faction 与 action 组成的成对答案，最终输出只保留一侧；seed 42 另有 What is 前缀。",
+      "symptom_confidence": "high",
+      "cause_status": "supported_response_observation",
+      "cause_confidence": "medium",
+      "cause_hypothesis": "响应已讨论两词关系，最终答案范围缩为单词，是可直接观察的输出范围收缩。",
+      "quote_terms": [
+        "faction",
+        "action"
+      ]
+    },
+    "98773558971e490d8de41088e41a3207": {
+      "classification": "name_variant",
+      "diagnosis": "TCL Chinese Theatre 与参考的 Grauman's Chinese Theater 命名不同；开发上下文把两名称关联到同一地址，属于别名候选，语义等价待 C 确认。",
+      "symptom_confidence": "medium",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "uncertainty": "entity_equivalence_review",
+      "context_terms": [
+        "TCL Chinese Theatre",
+        "Grauman"
+      ],
+      "overrides": {
+        "127": {
+          "classification": "answer_type_mismatch",
+          "diagnosis": "输出手脚印及水泥活动描述，参考要求影院名称，回答对象发生偏移。",
+          "symptom_confidence": "high",
+          "uncertainty": "underlying_cause_uncertain"
+        }
+      }
+    },
+    "a66639dbb5ed4dfb9e65fe359ed8dc03": {
+      "classification": "name_variant",
+      "diagnosis": "输出 Kahlil Gibran，参考仅给 Gibran；可见差异是人名范围，不能据 EM=0 推定人物识别错误。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "b7e3d45f77bd4a4db768505fc4726592": {
+      "classification": "answer_expansion",
+      "diagnosis": "输出包含参考 Oklahoma，同时附带 state park 或整段公园介绍，答案范围超出参考；题面仅为公园名称，目标属性也需复核。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "uncertainty": "question_underspecified"
+    },
+    "bcecb67a14f34fc6896bc5d65c58405a": {
+      "classification": "answer_omission",
+      "diagnosis": "输出 state's evidence，参考另含 turning；差异是固定短语的取答范围，具体语义要求待复核。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "e3b96fc1b99247ebada09a84fa5fd205": {
+      "classification": "answer_type_mismatch",
+      "diagnosis": "输出名言出处或解释，参考为 Greek；题面仅保留名言，存在目标属性不明确。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "uncertainty": "question_underspecified",
+      "overrides": {
+        "42": {
+          "classification": "answer_expansion",
+          "diagnosis": "输出包含 Greek，同时附带 Ancient、dictum 和人物出处，超过参考单一词的范围。"
+        }
+      }
+    },
+    "f03757766e034c539bf2595428c03626": {
+      "classification": "compound_answer_incomplete",
+      "diagnosis": "参考为 be/bee 词对，输出只有 bee；开发上下文明确给出 be/bee。去标点规则把参考连成 bebee，故 F1=0 也不能单独说明完全没有命中词义。",
+      "symptom_confidence": "high",
+      "cause_status": "supported_context_observation",
+      "cause_confidence": "high",
+      "cause_hypothesis": "可确定是成对答案只输出一侧，并受固定标点归一化影响；产生该输出的内部原因待复核。",
+      "context_terms": [
+        "be/bee"
+      ]
+    },
+    "f0c26f4f2e9f4d1d84b4f13cb201cbeb": {
+      "classification": "entity_or_attribute_mismatch",
+      "diagnosis": "输出 money for nothing，参考为 handout；上下文中 MONEY FOR NOTHING 出现在题目的栏目标题处，handout 位于答案位置。",
+      "symptom_confidence": "high",
+      "cause_status": "plausible_from_context",
+      "cause_confidence": "medium",
+      "cause_hypothesis": "可能把邻近栏目标题当成答案，属于有上下文支持的候选解释，仍需 C 复核。",
+      "context_terms": [
+        "MONEY FOR NOTHING",
+        "a handout"
+      ]
+    },
+    "fba813b8837249cbb39a1996dc657ef0": {
+      "classification": "entity_or_attribute_mismatch",
+      "diagnosis": "输出 Raccoon，参考为 wolf；开发上下文另有包含 camera shy 和 tracks 词语的浣熊段落。",
+      "symptom_confidence": "high",
+      "cause_status": "plausible_from_context",
+      "cause_confidence": "medium",
+      "cause_hypothesis": "候选解释为匹配到共享线索词的干扰段落；不能仅凭最终实体差异确定检索或推理机制。",
+      "context_terms": [
+        "Raccoon",
+        "Grey Wolf"
+      ]
+    },
+    "32a66c67a8d7490b8572387d8f1d762a": {
+      "classification": "answer_type_mismatch",
+      "diagnosis": "题目要求影片名称，输出 Yes，参考为 9 to 5，回答类型不符。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "c7bd32aee95f485d85d0b6749d542c51": {
+      "classification": "answer_type_mismatch",
+      "diagnosis": "题目要求人物姓名，输出 Yes 或 True，参考为 Sirhan Sirhan，回答类型不符。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "dc2add9004fd40e69fcbd2eea80c513c": {
+      "classification": "name_variant",
+      "diagnosis": "输出 Charles Lutwidge Dodgson，参考为 Lewis Carroll；上下文同一墓志铭线索后标 Lewis Carroll，存在本名与笔名的对应候选。",
+      "symptom_confidence": "medium",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "uncertainty": "entity_equivalence_review",
+      "context_terms": [
+        "CHARLES LUTWIDGE",
+        "Lewis Carroll"
+      ]
+    },
+    "ede0705d606d4435a300e06beab2322f": {
+      "classification": "answer_omission",
+      "diagnosis": "输出 Mulberry，参考为 Mulberry Street，缺少 Street 这一名称成分。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5a74558455429979e2882906": {
+      "classification": "name_variant",
+      "diagnosis": "输出 Nicholas Gonzalez，参考包含中间名 Edward；开发上下文中出现完整姓名，同一实体判定待 C 复核。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "context_sections": [
+        "Nicholas Gonzalez"
+      ]
+    },
+    "5a747a1655429929fddd8442": {
+      "classification": "reference_span_variant",
+      "diagnosis": "输出 England，参考为 in England；差异只是参考字符串的介词 in，语义等价待 C 核定。",
+      "symptom_confidence": "medium",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "uncertainty": "reference_span_equivalence_review"
+    },
+    "5a76dc5f55429972597f13ec": {
+      "classification": "reference_conflict_candidate",
+      "diagnosis": "三个响应均比较 1878 与 1912 后答 Carl Sandburg；原上下文两段也分别给出这两个出生日期，参考却为 Lawrence George Durrell，属于需人工核实的参考冲突候选。",
+      "symptom_confidence": "high",
+      "cause_status": "supported_context_observation",
+      "cause_confidence": "high",
+      "cause_hypothesis": "开发上下文与参考的出生先后关系存在直接冲突候选；保留原评分和参考，等待 C 人工裁定。",
+      "context_sections": [
+        "Carl Sandburg",
+        "Lawrence Durrell"
+      ],
+      "quote_terms": [
+        "1878",
+        "1912"
+      ],
+      "uncertainty": "reference_conflict_pending_review"
+    },
+    "5a7718605542993569682cb6": {
+      "classification": "name_variant",
+      "diagnosis": "输出 Lake George，参考为 Lake George, New York，缺少地名消歧限定词。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5a771be45542993569682cc4": {
+      "classification": "name_variant",
+      "diagnosis": "输出 Louis Litif，参考为 Louis R. Litif，缺少中间名首字母。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5a7a3dd95542990198eaf0f8": {
+      "classification": "quantity_expression_variant",
+      "diagnosis": "输出 two 或 2，参考为 two different designs；差异包含数字书写及计数名词限定范围。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5a7b4aab55429931da12ca5e": {
+      "classification": "name_variant",
+      "diagnosis": "输出 Aretha Franklin，参考为 Aretha Louise Franklin，缺少中间名。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5a7e99b05542993067513599": {
+      "classification": "answer_expansion",
+      "diagnosis": "输出 Folk/country 或加 Texas，参考为 Folk music；回答给出复合类别及额外地点，题面 genre and country 的表述也有歧义。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "uncertainty": "question_and_answer_scope_ambiguity"
+    },
+    "5a800da55542992e7d278df4": {
+      "classification": "name_variant",
+      "diagnosis": "输出 Joanne Harris，参考包含 Michèle Sylvie 两个中间名，表现为姓名范围差异。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5a805e465542996402f6a4fa": {
+      "classification": "answer_expansion",
+      "diagnosis": "输出包含 Jewish homeland，同时附带重建措辞及地理限定，超出参考答案范围。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5a80c55b554299260e20a14e": {
+      "classification": "answer_omission",
+      "diagnosis": "输出 25 km，参考另含 south；距离数值一致，方向词的取答必要性待 C 复核。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5a83cd295542996488c2e4d7": {
+      "classification": "name_variant",
+      "diagnosis": "输出 Benito Mussolini，参考含 Amilcare Andrea 中间名，属于姓名范围差异。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5a851eb25542997175ce1f8e": {
+      "classification": "yes_no_mismatch",
+      "diagnosis": "输出 no，参考 yes；响应将 children's fantasy 与 teen comedy 的受众标签区分，是否可归为 young adults 需要核题意。",
+      "symptom_confidence": "high",
+      "cause_status": "plausible_from_response",
+      "cause_confidence": "medium",
+      "cause_hypothesis": "响应可见的判断依据是受众称谓的严格区分，具体分类边界仍需 C 复核。",
+      "context_sections": [
+        "The Graveyard Book",
+        "The Lizzie McGuire Movie"
+      ],
+      "uncertainty": "reference_or_demographic_ambiguity",
+      "overrides": {
+        "127": {
+          "classification": "abstention",
+          "diagnosis": "输出 Unknown，参考 yes；响应直接放弃确定回答，原因未知。",
+          "cause_status": "uncertain",
+          "cause_confidence": "uncertain",
+          "cause_hypothesis": "深层原因未确定，需由成员 C 对照完整证据复核。"
+        }
+      }
+    },
+    "5a8a5a1455429970aeb702aa": {
+      "classification": "abstention",
+      "diagnosis": "输出 not found，参考 no；响应将族裔、居住地与来源国区分后选择无法确认。",
+      "symptom_confidence": "high",
+      "cause_status": "plausible_from_response",
+      "cause_confidence": "medium",
+      "cause_hypothesis": "响应明确指出居住地与来源国证据边界，但该理由是否足以支持放弃回答仍需复核。",
+      "overrides": {
+        "127": {
+          "classification": "yes_no_mismatch",
+          "diagnosis": "输出 Yes，参考 no，存在是/否极性差异；来源国、居住地和族裔解释需 C 核验。",
+          "cause_status": "uncertain",
+          "cause_confidence": "uncertain",
+          "cause_hypothesis": "深层原因未确定，需由成员 C 对照完整证据复核。"
+        }
+      }
+    },
+    "5a8b1bdc5542997f31a41c6f": {
+      "classification": "yes_no_mismatch",
+      "diagnosis": "输出 no，参考 yes；已读 Candlebox 段只给形成于 1990，需完整核实另一乐队的时间和 before 关系。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "uncertainty": "comparison_evidence_incomplete",
+      "context_sections": [
+        "Candlebox",
+        "Temple of the Dog"
+      ]
+    },
+    "5a8f93265542995b44242068": {
+      "classification": "name_variant",
+      "diagnosis": "输出 Richmond，参考为 Richmond, Virginia，差异是地名限定词。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5ab1ee24554299449642c80f": {
+      "classification": "quantity_expression_variant",
+      "diagnosis": "输出 Two 或 2，参考为 Two ships of the British Royal Navy；数量相同，另有数字书写和计数对象限定差异。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5ab26351554299449642c889": {
+      "classification": "answer_type_mismatch",
+      "diagnosis": "输出角色名 Dr. Murphy 或演员名 Channing Tatum，参考为电影类型 American action comedy；问题中的 role 与参考类型存在值得复核的对齐歧义。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "uncertainty": "question_reference_type_ambiguity",
+      "overrides": {
+        "127": {
+          "classification": "abstention",
+          "diagnosis": "输出上下文未说明角色；参考却是电影类型，需复核问题和参考答案的类型对齐。"
+        }
+      }
+    },
+    "5ab28f6c5542993be8fa994a": {
+      "classification": "entity_or_attribute_mismatch",
+      "diagnosis": "输出 Wisconsin，参考 New York，州实体不同；仅最终答案不足以确定桥接或定位失败的具体原因。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5ab3037b55429976abd1bc21": {
+      "classification": "answer_type_mismatch",
+      "diagnosis": "输出第四/第八等修正案编号，参考要求编号条款的类型 Amendment，回答具体编号替代类型名。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5ab4c79b5542991779162d00": {
+      "classification": "answer_omission",
+      "diagnosis": "输出 July 26，参考为 July 26, 1977；缺少年份，而问题的 which day 与完整日期范围需要核验。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5ab6089d554299488d4d9a8e": {
+      "classification": "name_variant",
+      "diagnosis": "输出 Las Vegas，参考为 Las Vegas, Nevada，缺少州名限定词。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5ab6315755429953192ad293": {
+      "classification": "quantity_expression_variant",
+      "diagnosis": "输出 50,000 或 approximately 50,000，参考为 approximately 50,000 people；数字一致，近似词和人数单位范围不同。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5ab6a14a554299710c8d1f01": {
+      "classification": "quantity_expression_variant",
+      "diagnosis": "输出 five，参考为 five constituencies；数量相同，缺少计数对象。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5ab74fa55542993667793fba": {
+      "classification": "answer_omission",
+      "diagnosis": "输出 Armenian 或 American，仅保留参考 American-Armenian 复合身份的一侧。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "overrides": {
+        "127": {
+          "classification": "semantic_variant_candidate",
+          "diagnosis": "输出 Armenian-American，参考为 American-Armenian；两个身份成分顺序相反，去连字符后词形不同，语义等价仍需 C 复核。",
+          "symptom_confidence": "medium",
+          "uncertainty": "semantic_equivalence_review"
+        }
+      }
+    },
+    "5ab7f1e855429928e1fe3951": {
+      "classification": "semantic_variant_candidate",
+      "diagnosis": "输出 both film directors 的句式，参考为单数 director；包含单复数和完整句式差异，不能直接按 F1=0 归为选错职业。",
+      "symptom_confidence": "medium",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "uncertainty": "semantic_equivalence_review"
+    },
+    "5ab99227554299743d22eb79": {
+      "classification": "semantic_variant_candidate",
+      "diagnosis": "输出 both authors 或 both writers，参考为 writer；存在同义词、单复数和完整句式差异，语义等价待复核。",
+      "symptom_confidence": "medium",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "uncertainty": "semantic_equivalence_review"
+    },
+    "5ab9960d554299131ca42386": {
+      "classification": "entity_or_attribute_mismatch",
+      "diagnosis": "输出 economics professor，参考 House Majority Leader；响应可见其在多个过往职位间反复比较，最终按 former 的字面搭配选择职业。",
+      "symptom_confidence": "high",
+      "cause_status": "plausible_from_response",
+      "cause_confidence": "medium",
+      "cause_hypothesis": "候选解释为把 former 绑定到局部显式短语而非题目期望的政治职务；多个身份均出现在响应中，需 C 核上下文。",
+      "quote_terms": [
+        "former economics professor"
+      ],
+      "uncertainty": "question_attribute_binding_review"
+    },
+    "5abaaaae55429901930fa883": {
+      "classification": "name_variant",
+      "diagnosis": "输出 Calgary，参考为 Calgary, Alberta，差异是行政区限定词。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5abaad51554299232ef4a369": {
+      "classification": "quantity_expression_variant",
+      "diagnosis": "输出 over three 或 3，参考为 three；既有量词精度也有数字书写差异，应分别复核。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5abb6c38554299642a094a90": {
+      "classification": "answer_omission",
+      "diagnosis": "输出 Taos，参考 Taos Pueblo，少了名称成分；二者地理实体层级是否相同需要复核。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "uncertainty": "entity_granularity_review"
+    },
+    "5ac0a8c65542992a796ded55": {
+      "classification": "answer_type_mismatch",
+      "diagnosis": "输出任期时长 4 years 或 5 years，参考为起止年份 1984 to 1989，存在时间区间与时长的表示差异。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "overrides": {
+        "42": {
+          "cause_status": "supported_response_observation",
+          "cause_confidence": "high",
+          "cause_hypothesis": "响应明确从 1984/1989 计算五年并返回时长，能观察到从区间转为时长的取答方式。"
+        }
+      }
+    },
+    "5ac16eb355429964131be1f5": {
+      "classification": "answer_expansion",
+      "diagnosis": "输出包含 mock，并附带 city/proving ground 及测试用途，超出参考单个类型词。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5ac383af5542990b17b1550c": {
+      "classification": "abstention",
+      "diagnosis": "输出 not found，参考 Dan Dakich；放弃回答的具体证据定位或桥接原因未确定。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5ac532a75542994611c8b420": {
+      "classification": "entity_or_attribute_mismatch",
+      "diagnosis": "输出 songwriter，参考 singer；响应同时列出两人都为 singer/songwriter，最终只取其中另一职业。",
+      "symptom_confidence": "high",
+      "cause_status": "supported_response_observation",
+      "cause_confidence": "medium",
+      "cause_hypothesis": "可见回答从共同职业列表中选取了另一项，题目期望单一职业的依据需 C 复核。",
+      "overrides": {
+        "127": {
+          "classification": "answer_expansion",
+          "diagnosis": "输出 Singer and songwriter，含参考 singer 并增加另一职业，属于多职业扩展回答。",
+          "cause_hypothesis": "可直接观察到最终答案同时列出两个职业；选择该答案范围的深层原因未确定。"
+        }
+      }
+    },
+    "5addb3955542995b365fab65": {
+      "classification": "yes_no_mismatch",
+      "diagnosis": "输出 No，参考 yes；上下文同时有 highball cocktail 定义和 milk instead of alcohol 描述，响应依据后者判断，不宜直接定为普通布尔推理错误。",
+      "symptom_confidence": "high",
+      "cause_status": "plausible_from_context",
+      "cause_confidence": "medium",
+      "cause_hypothesis": "可能受同一饮品的不同上下文描述及酒精属性定义影响，参考和语境对齐需 C 复核。",
+      "context_sections": [
+        "Moloko Plus",
+        "El Presidente (cocktail)",
+        "Korova Milk Bar"
+      ],
+      "uncertainty": "reference_context_ambiguity"
+    },
+    "5ade1d7955429975fa854e63": {
+      "classification": "semantic_variant_candidate",
+      "diagnosis": "输出 True，参考 yes，是布尔表达词不同的候选；固定评测没有把 True 映射成 yes。",
+      "symptom_confidence": "medium",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "uncertainty": "semantic_equivalence_review",
+      "context_sections": [
+        "Torres (board game)",
+        "Fresco (board game)"
+      ],
+      "overrides": {
+        "42": {
+          "classification": "yes_no_mismatch",
+          "diagnosis": "输出 No，参考 yes；响应因 Fresco 段未显式给 German-style 标签而否定，两者语义分类边界需复核。",
+          "cause_status": "plausible_from_response",
+          "cause_confidence": "medium",
+          "symptom_confidence": "high",
+          "uncertainty": "classification_evidence_ambiguity"
+        },
+        "127": {
+          "classification": "yes_no_mismatch",
+          "diagnosis": "输出 No，参考 yes；响应反复区分 German-style 标签与德国设计/奖项证据，需要人工核验该判断边界。",
+          "cause_status": "plausible_from_response",
+          "cause_confidence": "medium",
+          "symptom_confidence": "high",
+          "uncertainty": "classification_evidence_ambiguity"
+        }
+      }
+    },
+    "5ae0012555429942ec259bd2": {
+      "classification": "semantic_variant_candidate",
+      "diagnosis": "输出 board games，参考为 board game，差异为单复数。",
+      "symptom_confidence": "medium",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "uncertainty": "semantic_equivalence_review"
+    },
+    "5ae4fa6a55429908b63264c6": {
+      "classification": "abstention",
+      "diagnosis": "输出 not found，参考为 opera；响应把 where 理解为城市或剧场位置，可能与参考的作品体裁范围不一致。",
+      "symptom_confidence": "high",
+      "cause_status": "plausible_from_response",
+      "cause_confidence": "medium",
+      "cause_hypothesis": "候选解释是问题 where 的目标范围被理解为地点而非表演体裁，需 C 核题意。",
+      "uncertainty": "question_reference_type_ambiguity",
+      "overrides": {
+        "42": {
+          "classification": "answer_type_mismatch",
+          "diagnosis": "输出 Porgy and Bess 首演制作这一具体作品/制作，参考为 opera 这一体裁，答案层级不同。"
+        },
+        "127": {
+          "classification": "answer_type_mismatch",
+          "diagnosis": "输出 1935 年份，参考为 opera 体裁，回答时间替代预期体裁。"
+        }
+      }
+    },
+    "5ae664e855429908198fa5bc": {
+      "classification": "truncated_empty_answer",
+      "diagnosis": "原始记录标记输出截断并把计分答案置空，故 EM/F1 为零；不由空答案推断知识或多跳能力。",
+      "symptom_confidence": "high",
+      "cause_status": "supported_infrastructure_observation",
+      "cause_confidence": "high",
+      "cause_hypothesis": "generation 截断标记与空计分答案直接对应，需保留原响应和 finish_reason 作为证据。",
+      "uncertainty": "none_for_observed_truncation"
+    },
+    "5ae745585542991bbc9761cd": {
+      "classification": "answer_expansion",
+      "diagnosis": "输出具体战舰 USS Missouri 并附带 U.S. Navy/battleship，参考只要求 battleship 类型，存在实例与类型范围差异。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "overrides": {
+        "127": {
+          "classification": "answer_type_mismatch",
+          "diagnosis": "输出 USS Missouri 具体战舰名，参考为 battleship 类型，实例名与类型名不同。"
+        }
+      }
+    },
+    "5a7d8fd15542990b8f5039b4": {
+      "classification": "name_variant",
+      "diagnosis": "输出 Walt Disney，参考 Walt Disney Pictures，缺少公司名称成分。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "overrides": {
+        "127": {
+          "classification": "answer_expansion",
+          "diagnosis": "输出 Walt Disney Pictures 并附带另一公司名称选项 Walt Disney Productions，超过单一参考范围。"
+        }
+      }
+    },
+    "5a7da9db5542995f4f4022b2": {
+      "classification": "quantity_expression_variant",
+      "diagnosis": "输出 Over 240，参考 240，数量修饰词 over 造成差异，精确数与下界的语义需核验。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5a7f970b55429969796c1acf": {
+      "classification": "answer_omission",
+      "diagnosis": "输出 North Carolina 州，参考 Morrisville, North Carolina 城市及州，缺少城市层级。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5a80eba555429938b6142251": {
+      "classification": "answer_expansion",
+      "diagnosis": "输出三名导演，包含参考 Zack Snyder 并加 Sam Raimi、James Wan；题面电影锚点不明确，额外候选的来源待复核。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "uncertainty": "question_anchor_ambiguity"
+    },
+    "5a8468c2554299123d8c2241": {
+      "classification": "entity_or_attribute_mismatch",
+      "diagnosis": "输出 Water，参考 road；响应从汽车风扇皮带跳至 water wheel 的动力环境，回答对象链发生可见偏移。",
+      "symptom_confidence": "high",
+      "cause_status": "plausible_from_response",
+      "cause_confidence": "medium",
+      "cause_hypothesis": "候选解释为把共享 belts 的水车段落错误接到汽车行驶环境，需 C 对照上下文核验。",
+      "quote_terms": [
+        "Water wheel"
+      ],
+      "overrides": {
+        "127": {
+          "classification": "answer_expansion",
+          "diagnosis": "输出 road or off-road，含参考 road 并增加另一场景，回答范围扩展。",
+          "cause_status": "uncertain",
+          "cause_confidence": "uncertain",
+          "cause_hypothesis": "深层原因未确定，需由成员 C 对照完整证据复核。"
+        }
+      }
+    },
+    "5ae0f05f5542993d6555eca7": {
+      "classification": "entity_or_attribute_mismatch",
+      "diagnosis": "输出 Scotland Yard，参考 Zoot，乐队实体不同；原先/早期成员关系的定位原因需复核。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。"
+    },
+    "5ae610e755429929b0807abc": {
+      "classification": "abstention",
+      "diagnosis": "输出信息未提供，参考 American；问题将人物与博物馆并列问 ethnicity，响应区分族裔与国籍/机构来源，存在问题概念歧义。",
+      "symptom_confidence": "high",
+      "cause_status": "plausible_from_response",
+      "cause_confidence": "medium",
+      "cause_hypothesis": "响应显式区分 ethnicity 与 American 国别属性，需 C 核该题概念与参考对齐。",
+      "uncertainty": "question_reference_type_ambiguity"
+    },
+    "5abbcebf554299642a094b4c": {
+      "classification": "entity_or_attribute_mismatch",
+      "diagnosis": "输出 Eternals，参考 the Deviants；响应反复指出上下文未给 Ghaur 的种族，最后依赖外部角色联想选择战争另一方。",
+      "symptom_confidence": "high",
+      "cause_status": "plausible_from_response",
+      "cause_confidence": "medium",
+      "cause_hypothesis": "可见链条缺少 Ghaur 到种族的桥接事实，响应自行补充阵营推断；关系方向及参考适切性待 C 核验。",
+      "quote_terms": [
+        "does not state Ghaur",
+        "Ghaur is a"
+      ],
+      "context_sections": [
+        "Eternals (comics)",
+        "Ghaur"
+      ],
+      "uncertainty": "bridge_and_reference_review"
+    },
+    "5abfae905542990832d3a19d": {
+      "classification": "entity_or_attribute_mismatch",
+      "diagnosis": "输出 University of Texas at Austin，参考 Minnesota State University, Mankato；上下文分别给在校生与 alumni 数量，比较口径存在歧义。",
+      "symptom_confidence": "high",
+      "cause_status": "uncertain",
+      "cause_confidence": "uncertain",
+      "cause_hypothesis": "深层原因需由成员 C 结合完整上下文复核。",
+      "uncertainty": "comparison_measure_ambiguity",
+      "context_sections": [
+        "Minnesota State University, Mankato",
+        "University of Texas at Austin"
+      ]
+    },
+    "5ac4d0ab5542997ea680cac0": {
+      "classification": "abstention",
+      "diagnosis": "输出 Unanswerable；响应先引用 Little Rock 击败 Purdue 再负 Iowa State，却把负于 Iowa State 的队伍解释为 Purdue，随后放弃寻找教练。",
+      "symptom_confidence": "high",
+      "cause_status": "plausible_from_response",
+      "cause_confidence": "medium",
+      "cause_hypothesis": "候选解释是跨句主语/比赛胜负链绑定错误，需对 Little Rock 原段落逐句复核。",
+      "quote_terms": [
+        "This indicates",
+        "Purdue"
+      ],
+      "context_sections": [
+        "2015–16 Little Rock Trojans men's basketball team"
+      ],
+      "uncertainty": "bridge_entity_binding_review"
+    }
+  },
+  "taxonomy": {
+    "name_variant": {
+      "label": "名称范围或别名候选",
+      "definition": "人名中间名、地名消歧词、本名/笔名或历史名称不同。实体语义等价需复核。"
+    },
+    "answer_omission": {
+      "label": "参考答案成分缺省",
+      "definition": "预测比参考少词、年份、方向或名称成分。只描述答案范围，不自动判断语义错误。"
+    },
+    "answer_expansion": {
+      "label": "答案范围扩展",
+      "definition": "输出附带额外属性、描述、候选或实例，超出参考范围。"
+    },
+    "compound_answer_incomplete": {
+      "label": "成对或复合答案不完整",
+      "definition": "题目/参考表达词对或多个成分，最终输出只保留一部分。"
+    },
+    "answer_type_mismatch": {
+      "label": "回答类型或目标范围偏移",
+      "definition": "回答为人物/地点/时间/布尔值/实例等另一类型或粒度，或复述题面。"
+    },
+    "entity_or_attribute_mismatch": {
+      "label": "实体或属性与参考不一致",
+      "definition": "预测给出不同实体或属性；具体根因可为桥接、定位、题意或参考问题，需另外核查。"
+    },
+    "yes_no_mismatch": {
+      "label": "是非极性与参考不一致",
+      "definition": "预测yes/no与参考相反；不据此自动判定逻辑错误或参考正确。"
+    },
+    "abstention": {
+      "label": "放弃或无法回答声明",
+      "definition": "最终输出unknown/not found/unanswerable等；原因由响应与上下文分别核验。"
+    },
+    "reference_conflict_candidate": {
+      "label": "参考答案冲突候选",
+      "definition": "直接开发上下文事实与参考答案存在可复核冲突，保留官方评分，等待人工裁定。"
+    },
+    "truncated_empty_answer": {
+      "label": "截断后空计分答案",
+      "definition": "原始output_truncated标记与空answer一致，按原评分政策计零。"
+    },
+    "semantic_variant_candidate": {
+      "label": "词形或同义表述候选",
+      "definition": "单复数、同义词、复合词顺序或布尔同义表达不同，语义等价待人工复核。"
+    },
+    "quantity_expression_variant": {
+      "label": "数量表示或计数范围差异",
+      "definition": "数字/数词、近似词、单位或计数名词的表示不同，真实数值含义仍需核验。"
+    },
+    "reference_span_variant": {
+      "label": "参考字符串范围差异候选",
+      "definition": "差异为参考中的介词等功能词，可能不涉及语义内容缺失，语义等价待核。"
+    }
+  }
+}

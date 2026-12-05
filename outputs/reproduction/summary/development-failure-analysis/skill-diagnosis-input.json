@@ -1,0 +1,151 @@
+[
+  {
+    "dataset": "searchqa",
+    "seed": "0",
+    "quote_terms": [
+      "Direct Answer Extraction",
+      "Conciseness",
+      "Token Efficiency"
+    ],
+    "case_ids": [
+      "8065f2e8639848f5b2f16a4f2877b7c2",
+      "f03757766e034c539bf2595428c03626",
+      "b7e3d45f77bd4a4db768505fc4726592"
+    ],
+    "observations": [
+      "归档内容有4条General Principles，Node Lists和Task Graphs为空。",
+      "最终答案仍出现字谜词对只保留一侧、Oklahoma后附state park等取答范围差异。"
+    ],
+    "hypotheses": [
+      "泛化的实体提取、简洁与匹配具体性指导，与字谜复合答案及不完整题面的目标范围存在适配局限。"
+    ],
+    "unconfirmed": [
+      "未定义图节点这一结构观察不能直接解释某一条错误；没有受控反事实比较证明某条指导导致失败。"
+    ]
+  },
+  {
+    "dataset": "searchqa",
+    "seed": "42",
+    "quote_terms": [
+      "### General Principles",
+      "## Node Lists",
+      "## Task Graphs"
+    ],
+    "case_ids": [
+      "32a66c67a8d7490b8572387d8f1d762a",
+      "c7bd32aee95f485d85d0b6749d542c51",
+      "b7e3d45f77bd4a4db768505fc4726592"
+    ],
+    "observations": [
+      "General Principles为空，Node Lists和Task Graphs也为空，保留的是通用图执行说明。",
+      "开发响应包含影片题答Yes、人物题答Yes及长公园描述。"
+    ],
+    "hypotheses": [
+      "这一归档缺少任务特定约束，类型和范围选择的具体责任主要落在模型对题面与上下文的理解上。"
+    ],
+    "unconfirmed": [
+      "不能从空模板和错误并存断言空模板具有负因果效应。"
+    ]
+  },
+  {
+    "dataset": "searchqa",
+    "seed": "127",
+    "quote_terms": [
+      "### General Principles",
+      "## Node Lists",
+      "## Task Graphs"
+    ],
+    "case_ids": [
+      "52ac78645e144b4598958d67920617dc",
+      "ede0705d606d4435a300e06beab2322f",
+      "dc2add9004fd40e69fcbd2eea80c513c"
+    ],
+    "observations": [
+      "技能SHA与seed42相同，General Principles、节点和工作流均为空。",
+      "出现口号复述、Mulberry缺Street及本名/笔名候选等不同症状。"
+    ],
+    "hypotheses": [
+      "同一模板跨seed产生多种症状，表明仅按一个总错误标签解释该技能不足。"
+    ],
+    "unconfirmed": [
+      "这些跨seed观察没有隔离生成随机性与上下文歧义，不能提供节点级归因。"
+    ]
+  },
+  {
+    "dataset": "hotpotqa",
+    "seed": "0",
+    "quote_terms": [
+      "Entity Consistency",
+      "Conciseness",
+      "Ensure the extraction includes full names",
+      "return `<answer>not found"
+    ],
+    "case_ids": [
+      "5a74558455429979e2882906",
+      "5a771be45542993569682cc4",
+      "5ae664e855429908198fa5bc"
+    ],
+    "observations": [
+      "文本定义7个节点、3类工作流，含Entity Tracing、Direct Attribute Extraction、Comparison。",
+      "同时要求minimal最终答案和抽取full names；实际预测省略Edward、R.等姓名成分。",
+      "1条原记录截断且计分答案为空，属于可确认的输出预算症状。"
+    ],
+    "hypotheses": [
+      "最小化答案与保留完整名称的指导存在需要解释的取答粒度张力，可能与姓名范围现象相关。"
+    ],
+    "unconfirmed": [
+      "指导文本的张力没有证明是省略名字或截断的因果来源；缺少逐节点执行日志。"
+    ]
+  },
+  {
+    "dataset": "hotpotqa",
+    "seed": "42",
+    "quote_terms": [
+      "Evidence-Only",
+      "Conciseness",
+      "stop and report insufficient evidence",
+      "### Verification Check"
+    ],
+    "case_ids": [
+      "5ade1d7955429975fa854e63",
+      "5addb3955542995b365fab65",
+      "5a80eba555429938b6142251"
+    ],
+    "observations": [
+      "文本定义6个节点、4种工作流，含比较和Verification Check；要求每一步显式证据，断链报告证据不足。",
+      "fresco/Torres与Moloko Plus响应反复把缺少显式标签当作不能确认的依据。导演题回答列出多位导演，含参考的Zack Snyder与其他候选。"
+    ],
+    "hypotheses": [
+      "严格显式证据要求与自然语言概念边界可能共同影响放弃或否定回答，但需同时考虑题面和参考答案的歧义。"
+    ],
+    "unconfirmed": [
+      "不能仅凭响应中复述strict context把其因果归给某一条技能约束。"
+    ]
+  },
+  {
+    "dataset": "hotpotqa",
+    "seed": "127",
+    "quote_terms": [
+      "Context Isolation",
+      "Entity Resolution",
+      "flag the query as unanswerable",
+      "coherent sentence"
+    ],
+    "case_ids": [
+      "5ac4d0ab5542997ea680cac0",
+      "5abbcebf554299642a094b4c",
+      "5a74558455429979e2882906"
+    ],
+    "observations": [
+      "文本定义5个节点、1个Multi-Hop Entity Chain工作流；要求显式上下文、实体归一化、断链unanswerable，合成步骤写coherent sentence。",
+      "Little Rock题响应把比赛段落中的队伍绑定成Purdue，随后输出Unanswerable；Ghaur题承认缺桥接事实却补充阵营推断。",
+      "与其他seed一样存在姓名缩写和额外答案范围现象。"
+    ],
+    "hypotheses": [
+      "实体链接/链条验证的文字要求没有保证响应中的主语绑定正确；断链策略可能放大桥接不确定时的放弃回答。"
+    ],
+    "unconfirmed": [
+      "图只有一种工作流是结构观察，不能据此确定比较或直接题失败；缺少图节点执行的独立追踪。"
+    ]
+  }
+]

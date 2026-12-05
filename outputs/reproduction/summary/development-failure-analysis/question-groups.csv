@@ -1,0 +1,66 @@
+dataset,id,question,failure_rows,failing_seeds,observed_categories,human_review_status
+hotpotqa,5a74558455429979e2882906,"What American actor, best known for playing Alex Santiago in the television series ""Resurrection Blvd"" starred in a film directed by James Dodson?",3,"0,127,42",name_variant,pending_member_c_review
+hotpotqa,5a747a1655429929fddd8442,What country do the Chichele Lectures take place in?,3,"0,127,42",reference_span_variant,pending_member_c_review
+hotpotqa,5a76dc5f55429972597f13ec,Who was born first Carl Sandburg or Lawrence Durrell?,3,"0,127,42",reference_conflict_candidate,pending_member_c_review
+hotpotqa,5a7718605542993569682cb6,"What town in Warren County, New York did painter Henry Augustus Loop die?",3,"0,127,42",name_variant,pending_member_c_review
+hotpotqa,5a771be45542993569682cc4,The Irish Mob existing since the early 19th century is said to have murdered which Lebanese American bookmaker from South Boston? ,3,"0,127,42",name_variant,pending_member_c_review
+hotpotqa,5a7a3dd95542990198eaf0f8,"how many designs re there for the computer that runs on the RISC-based PowerPC G4 processor, designed by the AIM development alliance and initially produced by Motorola, and preceded by the first laptop to use the PowerPC G3 ?",3,"0,127,42",quantity_expression_variant,pending_member_c_review
+hotpotqa,5a7b4aab55429931da12ca5e,Who was born first Aretha Franklin or Andy Yorke?,3,"0,127,42",name_variant,pending_member_c_review
+hotpotqa,5a7d8fd15542990b8f5039b4,"What company produced both Follow Me, Boys! and The Finest Hours?",2,"127,42",answer_expansion|name_variant,pending_member_c_review
+hotpotqa,5a7da9db5542995f4f4022b2,How many shops does the larger of the Miami International Mall and Dolphin Mall have?,1,42,quantity_expression_variant,pending_member_c_review
+hotpotqa,5a7e99b05542993067513599,"Live at McCabe's is a live album released by which genre and country, singer-songwriter Townes Van Zandt in 1995, which genre  music includes both traditional music, and the genre that evolved from it during the 20th century folk revival?",3,"0,127,42",answer_expansion,pending_member_c_review
+hotpotqa,5a7f970b55429969796c1acf,"The CT510 (previously known as the iSec and eBox) is a video game console created by eedoo Technology, a company created by Lenovo, Lenovo Group Ltd. or Lenovo PC International or shortened as Lenovo is a Chinese multinational technology company with headquarters in Beijing, China and which US location?",2,"127,42",answer_omission,pending_member_c_review
+hotpotqa,5a800da55542992e7d278df4,"Who is an English author, known for her award-winning novel ""Chocolat"", Joanne Harris or Alice Walker ?",3,"0,127,42",name_variant,pending_member_c_review
+hotpotqa,5a805e465542996402f6a4fa,Rabbi Dr Elimelekh-Shimon Rimalt supports the re-establishment of what?,3,"0,127,42",answer_expansion,pending_member_c_review
+hotpotqa,5a80c55b554299260e20a14e,How far away from Marsciano is Perugia?,3,"0,127,42",answer_omission,pending_member_c_review
+hotpotqa,5a80eba555429938b6142251,"William J. ""Willem"" Dafoe has an apperance in American superhero film directed by who?",2,"127,42",answer_expansion,pending_member_c_review
+hotpotqa,5a83cd295542996488c2e4d7,"During the 1934 Italian general election, which leader of the National Fascist Party was led to call the results a ""second referendum""?",3,"0,127,42",name_variant,pending_member_c_review
+hotpotqa,5a8468c2554299123d8c2241,What type of surface is the vehicles neoprene fan belts are made for supposed to drive in?,2,"127,42",answer_expansion|entity_or_attribute_mismatch,pending_member_c_review
+hotpotqa,5a851eb25542997175ce1f8e,Are The Graveyard Book and The Lizzie McGuire Movie both aimed at young adults?,3,"0,127,42",abstention|yes_no_mismatch,pending_member_c_review
+hotpotqa,5a8a5a1455429970aeb702aa,Are Şahan Arzruni and Arlene Francis both from the United States?,2,"0,127",abstention|yes_no_mismatch,pending_member_c_review
+hotpotqa,5a8b1bdc5542997f31a41c6f,Was Candlebox formed before Chris Cornell founded Temple of the Dog?,2,"0,42",yes_no_mismatch,pending_member_c_review
+hotpotqa,5a8f93265542995b44242068,"Colonial Downs is adjacent to Interstate 64 in between Williamsburg, Virginia and what other city in Virginia? ",3,"0,127,42",name_variant,pending_member_c_review
+hotpotqa,5ab1ee24554299449642c80f,How many British ships were named Scipio the African?,3,"0,127,42",quantity_expression_variant,pending_member_c_review
+hotpotqa,5ab26351554299449642c889,"What sort of role did American actor, known for his role in the film Step Up, play in the movie 22 Jump Street?",3,"0,127,42",abstention|answer_type_mismatch,pending_member_c_review
+hotpotqa,5ab28f6c5542993be8fa994a,What state is an Iroquois named town with a privately owned public airport in? ,1,0,entity_or_attribute_mismatch,pending_member_c_review
+hotpotqa,5ab3037b55429976abd1bc21,"Gates v. Collier and Illinois v. Gates, are cases regarding which numbered portions type of the Constitution?",3,"0,127,42",answer_type_mismatch,pending_member_c_review
+hotpotqa,5ab4c79b5542991779162d00,The actor who starred as Keith/Flash in the Odyssey was born on which day ?,3,"0,127,42",answer_omission,pending_member_c_review
+hotpotqa,5ab6089d554299488d4d9a8e,What city are the Cowtown Guitars and Pawn Stars shops both located in?,3,"0,127,42",name_variant,pending_member_c_review
+hotpotqa,5ab6315755429953192ad293,the four employees killed in the 2004 Forward Operating Base Marez bombing were from a company who employs how many people ?,3,"0,127,42",quantity_expression_variant,pending_member_c_review
+hotpotqa,5ab6a14a554299710c8d1f01,"How many constituencies did this British statesman, army officer, and writer represent who authorized the covert organization British Security Co-ordination in New York?",3,"0,127,42",quantity_expression_variant,pending_member_c_review
+hotpotqa,5ab74fa55542993667793fba,"Sako Shahinian and Arshile Gorky, are of which mutual nationality?",3,"0,127,42",answer_omission|semantic_variant_candidate,pending_member_c_review
+hotpotqa,5ab7f1e855429928e1fe3951,What do Padmarajan and Wanda Jakubowska have in common?,3,"0,127,42",semantic_variant_candidate,pending_member_c_review
+hotpotqa,5ab99227554299743d22eb79,What do Laura Ingalls Wilder and P. G. Wodehouse have in common?,3,"0,127,42",semantic_variant_candidate,pending_member_c_review
+hotpotqa,5ab9960d554299131ca42386,"Texas District 26 of the United States House of Representatives is a Congressional district in the state of Texas, the District is best known as the seat of  Dick Armey, an American politician, and former what?",2,"0,127",entity_or_attribute_mismatch,pending_member_c_review
+hotpotqa,5abaaaae55429901930fa883,The client of Roman Grill who is also a television pundit for BT Sport was born in which Canadian city?,3,"0,127,42",name_variant,pending_member_c_review
+hotpotqa,5abaad51554299232ef4a369,"How many decades did the company, which produced The Flintstones, dominate American television animation?",2,"0,127",quantity_expression_variant,pending_member_c_review
+hotpotqa,5abb6c38554299642a094a90,What city's famous architecture belonging to a Tiwa-speaking Native American tribe of Puebloan people inspired an abstract strategy game which is a competition to optimally place blocks in a constrained space?,3,"0,127,42",answer_omission,pending_member_c_review
+hotpotqa,5abbcebf554299642a094b4c,What is the name of the group that Ghaur's race is in a war with?,1,127,entity_or_attribute_mismatch,pending_member_c_review
+hotpotqa,5abfae905542990832d3a19d,"which university has the highest number of graduated students University of Texas at Austin or  Minnesota State University, Mankato ",1,127,entity_or_attribute_mismatch,pending_member_c_review
+hotpotqa,5ac0a8c65542992a796ded55,How long does the prime minister which has Sarla Grewal as the principal secretary serves?,2,"0,42",answer_type_mismatch,pending_member_c_review
+hotpotqa,5ac16eb355429964131be1f5,What type of city is the Ford Motor Company's Mcity?,3,"0,127,42",answer_expansion,pending_member_c_review
+hotpotqa,5ac383af5542990b17b1550c,The head basketball coach at Montana Tech from 1981 to 1985 was replaced by whom as interim coach after leaving Indiana University?,1,0,abstention,pending_member_c_review
+hotpotqa,5ac4d0ab5542997ea680cac0,The team that lost to the team coached by Steve Prohm in the second round 2015-16 season's NCAA tournament was coached by whom?,1,127,abstention,pending_member_c_review
+hotpotqa,5ac532a75542994611c8b420,"Kelli Ali and Justin Currie, share which occupation?",2,"0,127",answer_expansion|entity_or_attribute_mismatch,pending_member_c_review
+hotpotqa,5addb3955542995b365fab65,Are Moloko Plus and El Presidente both alcoholic drinks?,3,"0,127,42",yes_no_mismatch,pending_member_c_review
+hotpotqa,5ade1d7955429975fa854e63,Are both Fresco and Torres german based board games?,3,"0,127,42",semantic_variant_candidate|yes_no_mismatch,pending_member_c_review
+hotpotqa,5ae0012555429942ec259bd2,"Betrayal at House on the Hill and Malefiz, are which type of entertainment?",3,"0,127,42",semantic_variant_candidate,pending_member_c_review
+hotpotqa,5ae0f05f5542993d6555eca7,What pop rock group was the musician who released 'Songs for the End of the World' originally a member of?,1,42,entity_or_attribute_mismatch,pending_member_c_review
+hotpotqa,5ae4fa6a55429908b63264c6,Where was Summertime sang by Abbie Mitchell? ,3,"0,127,42",abstention|answer_type_mismatch,pending_member_c_review
+hotpotqa,5ae610e755429929b0807abc,What ethnicity are both Steve Keiner and the National Baseball Hall of Fame and Museum?,2,"127,42",abstention,pending_member_c_review
+hotpotqa,5ae664e855429908198fa5bc,The song named after a region in southern Italy is featured on what album?,1,0,truncated_empty_answer,pending_member_c_review
+hotpotqa,5ae745585542991bbc9761cd,What was the main setting for the Steven Seagal film Under Siege?,3,"0,127,42",answer_expansion|answer_type_mismatch,pending_member_c_review
+searchqa,32a66c67a8d7490b8572387d8f1d762a,"Lily, Jane & Dolly think they've killed their boss at Consolidated Companies in this film",1,42,answer_type_mismatch,pending_member_c_review
+searchqa,52ac78645e144b4598958d67920617dc,Boogity boogity boogity!  Let's go raci,3,"0,127,42",answer_type_mismatch,pending_member_c_review
+searchqa,8065f2e8639848f5b2f16a4f2877b7c2,A clique within a larger group gets rid of its F to be a movie director's shout to start a scene,3,"0,127,42",compound_answer_incomplete,pending_member_c_review
+searchqa,98773558971e490d8de41088e41a3207,"6925 Hollywood Blvd. in Los Angeles:Hands, feet, cement... what more could you ask for?",3,"0,127,42",answer_type_mismatch|name_variant,pending_member_c_review
+searchqa,a66639dbb5ed4dfb9e65fe359ed8dc03,"""For what is it to die but to stand naked in the wind and to melt into the sun"", he wrote in ""The Prophet""",3,"0,127,42",name_variant,pending_member_c_review
+searchqa,b7e3d45f77bd4a4db768505fc4726592,Cherokee Landing State Park,3,"0,127,42",answer_expansion,pending_member_c_review
+searchqa,bcecb67a14f34fc6896bc5d65c58405a,"""Turning"" this type of ""evidence"" means giving testimony to implicate accomplices",2,"0,127",answer_omission,pending_member_c_review
+searchqa,c7bd32aee95f485d85d0b6749d542c51,In March 2006 he was denied parole for the 13th time for the murder of Robert Kennedy,2,"127,42",answer_type_mismatch,pending_member_c_review
+searchqa,dc2add9004fd40e69fcbd2eea80c513c,"His grave is marked""REV. CHARLES LUTWIDGE DODGSON.FELL ASLEEP JAN. 14, 1898.AGED 65 YEARS""",1,127,name_variant,pending_member_c_review
+searchqa,e3b96fc1b99247ebada09a84fa5fd205,"""The unexamined life is not worth living""",3,"0,127,42",answer_expansion|answer_type_mismatch,pending_member_c_review
+searchqa,ede0705d606d4435a300e06beab2322f,Title avenue in Theodore Geisel's first book,1,127,answer_omission,pending_member_c_review
+searchqa,f03757766e034c539bf2595428c03626,"Exist/unwanted ""bonnet"" intruder",3,"0,127,42",compound_answer_incomplete,pending_member_c_review
+searchqa,f0c26f4f2e9f4d1d84b4f13cb201cbeb,This compound noun can refer to a leaflet given at a lecture or to food given to a hobo,2,"0,127",entity_or_attribute_mismatch,pending_member_c_review
+searchqa,fba813b8837249cbb39a1996dc657ef0,"This predator that comes in gray and red types is a bit camera-shy, but its tracks are seen here",3,"0,127,42",entity_or_attribute_mismatch,pending_member_c_review

@@ -33,4 +33,14 @@ improved 相对 original，seed 1 改对 2、改错 0，seed 2 改对 3、改错
 
 旧四组运行于 Nov30，新增四组运行于 Dec02。两批模型、解码、固定数据、初始化和预算一致，捕获源码分别匹配 64/64 与 66/66 项。显存与利用率采样保持原记录的缺失状态。lexical_only 使用 ablation condition，验收按 selector 区分。
 
-C 接下来完成开发失败分类和机制分析。验证收益的解释需保留验证集选优、两个种子及运行批次差异。
+## 反馈机制与选择规则
+
+[三条真实反馈链](summary/mechanism-analysis/README.md)、[选择规则与复杂度](summary/mechanism-analysis/protocol.md)及[48 批训练选题统计](summary/mechanism-analysis/batch-selection.csv)已经整理。小型案例包包含实际请求、重试、父子技能和图，机械关联与来源哈希核验通过，研究解释为 `draft_pending_member_bc_review`。
+
+14 批发生换题、4 批仅重排，其中分别有 5/4 批关联成功 mutation。三个案例保留正面和混合指标结果；验证选优、固定题重复、生成随机性及不同算子仍需结合对照解释。B/C 人工复核另行记录。
+
+## 冻结测试与统一主表
+
+[新增冻结测试](summary/selector-heldout/batch-summary.json)完成 seed 1/2 的 improved 与 lexical_only 各 50 次评估；[原始评分及调用审计](summary/selector-heldout/audit-results.json)通过，临时服务已退出。新增 200 条评估只覆盖原固定 50 道唯一 test 题，没有重新进化或按测试改方法。四组 EM 均为 66%，历史 original/ablation 的两种子平均 EM 均为 67%。
+
+[统一研究表](summary/research-summary/report.md)按双数据集主比较、四策略冻结测试和补充面板呈现 EM/F1、配对变化、硬件及实际成本。同技能跨批次可有不同评分，初始化、软件和硬件差异均保留；当前证据没有显示稳定泛化收益。完整组 GPU 总账仍未知，1,150 题任务继续暂停。

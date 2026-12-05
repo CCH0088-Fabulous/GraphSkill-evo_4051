@@ -1,0 +1,54 @@
+[
+  {
+    "id": "1f6f687c79a642328a742e61154c9d90",
+    "question": "\"Tippecanoe and Tyler too\"",
+    "gold_answers": [
+      "William Henry Harrison"
+    ],
+    "predicted_answer": "1840 presidential campaign slogan for William Henry Harrison and John Tyler",
+    "em": 0.0,
+    "f1": 0.42857142857142855,
+    "status": "ok",
+    "signal": "partial_overlap",
+    "selected_position": 3
+  },
+  {
+    "id": "3c064caf2f694852a0d26e639caefa01",
+    "question": "Pumped-storage is one type of plant for this, the nation's largest renewable electricity source",
+    "gold_answers": [
+      "hydroelectric"
+    ],
+    "predicted_answer": "Hydroelectric power",
+    "em": 0.0,
+    "f1": 0.6666666666666666,
+    "status": "ok",
+    "signal": "partial_overlap",
+    "selected_position": null
+  },
+  {
+    "id": "bb9262401a7d4fddb761e356ac024c4c",
+    "question": "As president of the Senate, on Jan. 4, 1989 he announced to Congress that George Bush won the election",
+    "gold_answers": [
+      "George Bush"
+    ],
+    "predicted_answer": "George H. W. Bush",
+    "em": 0.0,
+    "f1": 0.6666666666666666,
+    "status": "ok",
+    "signal": "partial_overlap",
+    "selected_position": 1
+  },
+  {
+    "id": "8f78cc704744414b85fb4c2337882174",
+    "question": "Hostess snack food seen here split in half",
+    "gold_answers": [
+      "cupcake"
+    ],
+    "predicted_answer": "Twinkies",
+    "em": 0.0,
+    "f1": 0.0,
+    "status": "ok",
+    "signal": "no_overlap",
+    "selected_position": 2
+  }
+]

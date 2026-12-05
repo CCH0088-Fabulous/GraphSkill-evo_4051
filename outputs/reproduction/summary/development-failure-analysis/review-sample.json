@@ -1,0 +1,168 @@
+{
+  "analysis_origin": "model_assisted_draft",
+  "reviewer_role": "assistant_crosscheck",
+  "status": "reviewed_model_assisted_sample",
+  "human_review_status": "pending_member_c_review",
+  "rows": [
+    {
+      "dataset": "searchqa",
+      "id": "52ac78645e144b4598958d67920617dc",
+      "seed": "0",
+      "classification": "answer_type_mismatch",
+      "diagnosis": "输出为口号的补全或复述，参考答案是人物姓名；题面本身截为 raci，存在题意不完整的可见风险。",
+      "review_outcome": "classification_agreed"
+    },
+    {
+      "dataset": "searchqa",
+      "id": "8065f2e8639848f5b2f16a4f2877b7c2",
+      "seed": "0",
+      "classification": "compound_answer_incomplete",
+      "diagnosis": "参考要求 faction 与 action 组成的成对答案，最终输出只保留一侧；seed 42 另有 What is 前缀。",
+      "review_outcome": "classification_agreed"
+    },
+    {
+      "dataset": "searchqa",
+      "id": "98773558971e490d8de41088e41a3207",
+      "seed": "0",
+      "classification": "name_variant",
+      "diagnosis": "TCL Chinese Theatre 与参考的 Grauman's Chinese Theater 命名不同；开发上下文把两名称关联到同一地址，属于别名候选，语义等价待 C 确认。",
+      "review_outcome": "classification_agreed"
+    },
+    {
+      "dataset": "searchqa",
+      "id": "a66639dbb5ed4dfb9e65fe359ed8dc03",
+      "seed": "0",
+      "classification": "name_variant",
+      "diagnosis": "输出 Kahlil Gibran，参考仅给 Gibran；可见差异是人名范围，不能据 EM=0 推定人物识别错误。",
+      "review_outcome": "classification_agreed"
+    },
+    {
+      "dataset": "searchqa",
+      "id": "52ac78645e144b4598958d67920617dc",
+      "seed": "42",
+      "classification": "answer_type_mismatch",
+      "diagnosis": "输出为口号的补全或复述，参考答案是人物姓名；题面本身截为 raci，存在题意不完整的可见风险。",
+      "review_outcome": "classification_agreed"
+    },
+    {
+      "dataset": "searchqa",
+      "id": "8065f2e8639848f5b2f16a4f2877b7c2",
+      "seed": "42",
+      "classification": "compound_answer_incomplete",
+      "diagnosis": "参考要求 faction 与 action 组成的成对答案，最终输出只保留一侧；seed 42 另有 What is 前缀。",
+      "review_outcome": "classification_agreed"
+    },
+    {
+      "dataset": "searchqa",
+      "id": "98773558971e490d8de41088e41a3207",
+      "seed": "42",
+      "classification": "name_variant",
+      "diagnosis": "TCL Chinese Theatre 与参考的 Grauman's Chinese Theater 命名不同；开发上下文把两名称关联到同一地址，属于别名候选，语义等价待 C 确认。",
+      "review_outcome": "classification_agreed"
+    },
+    {
+      "dataset": "searchqa",
+      "id": "a66639dbb5ed4dfb9e65fe359ed8dc03",
+      "seed": "42",
+      "classification": "name_variant",
+      "diagnosis": "输出 Kahlil Gibran，参考仅给 Gibran；可见差异是人名范围，不能据 EM=0 推定人物识别错误。",
+      "review_outcome": "classification_agreed"
+    },
+    {
+      "dataset": "searchqa",
+      "id": "52ac78645e144b4598958d67920617dc",
+      "seed": "127",
+      "classification": "answer_type_mismatch",
+      "diagnosis": "输出为口号的补全或复述，参考答案是人物姓名；题面本身截为 raci，存在题意不完整的可见风险。",
+      "review_outcome": "classification_agreed"
+    },
+    {
+      "dataset": "searchqa",
+      "id": "8065f2e8639848f5b2f16a4f2877b7c2",
+      "seed": "127",
+      "classification": "compound_answer_incomplete",
+      "diagnosis": "参考要求 faction 与 action 组成的成对答案，最终输出只保留一侧；seed 42 另有 What is 前缀。",
+      "review_outcome": "classification_agreed"
+    },
+    {
+      "dataset": "hotpotqa",
+      "id": "5a74558455429979e2882906",
+      "seed": "0",
+      "classification": "name_variant",
+      "diagnosis": "输出 Nicholas Gonzalez，参考包含中间名 Edward；开发上下文中出现完整姓名，同一实体判定待 C 复核。",
+      "review_outcome": "classification_agreed"
+    },
+    {
+      "dataset": "hotpotqa",
+      "id": "5a747a1655429929fddd8442",
+      "seed": "0",
+      "classification": "reference_span_variant",
+      "diagnosis": "输出 England，参考为 in England；差异只是参考字符串的介词 in，语义等价待 C 核定。",
+      "review_outcome": "adjusted_after_assistant_review"
+    },
+    {
+      "dataset": "hotpotqa",
+      "id": "5a76dc5f55429972597f13ec",
+      "seed": "0",
+      "classification": "reference_conflict_candidate",
+      "diagnosis": "三个响应均比较 1878 与 1912 后答 Carl Sandburg；原上下文两段也分别给出这两个出生日期，参考却为 Lawrence George Durrell，属于需人工核实的参考冲突候选。",
+      "review_outcome": "classification_agreed"
+    },
+    {
+      "dataset": "hotpotqa",
+      "id": "5ae664e855429908198fa5bc",
+      "seed": "0",
+      "classification": "truncated_empty_answer",
+      "diagnosis": "原始记录标记输出截断并把计分答案置空，故 EM/F1 为零；不由空答案推断知识或多跳能力。",
+      "review_outcome": "classification_agreed"
+    },
+    {
+      "dataset": "hotpotqa",
+      "id": "5a74558455429979e2882906",
+      "seed": "42",
+      "classification": "name_variant",
+      "diagnosis": "输出 Nicholas Gonzalez，参考包含中间名 Edward；开发上下文中出现完整姓名，同一实体判定待 C 复核。",
+      "review_outcome": "classification_agreed"
+    },
+    {
+      "dataset": "hotpotqa",
+      "id": "5a747a1655429929fddd8442",
+      "seed": "42",
+      "classification": "reference_span_variant",
+      "diagnosis": "输出 England，参考为 in England；差异只是参考字符串的介词 in，语义等价待 C 核定。",
+      "review_outcome": "adjusted_after_assistant_review"
+    },
+    {
+      "dataset": "hotpotqa",
+      "id": "5a76dc5f55429972597f13ec",
+      "seed": "42",
+      "classification": "reference_conflict_candidate",
+      "diagnosis": "三个响应均比较 1878 与 1912 后答 Carl Sandburg；原上下文两段也分别给出这两个出生日期，参考却为 Lawrence George Durrell，属于需人工核实的参考冲突候选。",
+      "review_outcome": "classification_agreed"
+    },
+    {
+      "dataset": "hotpotqa",
+      "id": "5a74558455429979e2882906",
+      "seed": "127",
+      "classification": "name_variant",
+      "diagnosis": "输出 Nicholas Gonzalez，参考包含中间名 Edward；开发上下文中出现完整姓名，同一实体判定待 C 复核。",
+      "review_outcome": "classification_agreed"
+    },
+    {
+      "dataset": "hotpotqa",
+      "id": "5a747a1655429929fddd8442",
+      "seed": "127",
+      "classification": "reference_span_variant",
+      "diagnosis": "输出 England，参考为 in England；差异只是参考字符串的介词 in，语义等价待 C 核定。",
+      "review_outcome": "adjusted_after_assistant_review"
+    },
+    {
+      "dataset": "hotpotqa",
+      "id": "5a76dc5f55429972597f13ec",
+      "seed": "127",
+      "classification": "reference_conflict_candidate",
+      "diagnosis": "三个响应均比较 1878 与 1912 后答 Carl Sandburg；原上下文两段也分别给出这两个出生日期，参考却为 Lawrence George Durrell，属于需人工核实的参考冲突候选。",
+      "review_outcome": "classification_agreed"
+    }
+  ]
+}

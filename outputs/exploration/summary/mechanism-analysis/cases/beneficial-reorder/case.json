@@ -1,0 +1,151 @@
+{
+  "case_id": "beneficial-reorder",
+  "group": "seed-1-improved",
+  "seed": 1,
+  "selector": "improved",
+  "generation": 1,
+  "run": "outputs/exploration/searchqa-dev-ablation-dec02/seed-1-improved/evolution/20261202T090823540018Z-73305f",
+  "parent_id": "g0000_i0000",
+  "child_id": "g0001_i0001",
+  "operator": "mutation_graph",
+  "parent_skill_sha256": "e9f28cf458bf8a6d61a858f9dbbeefd4a0d4a3c29f20caa1a7df4bd906851f21",
+  "child_skill_sha256": "0b1f5798886e6c98467e2f0f05dbc9ba3186fc374f95fef485c4e97a5dd763fa",
+  "training_evaluation_id": "upstream/generations/generation_0001/evaluations/g0000_i0000/eval_train",
+  "training_predictions": 15,
+  "training_em": 0.7333333333333333,
+  "failure_count": 4,
+  "selected_ids_in_prompt_order": [
+    "bb9262401a7d4fddb761e356ac024c4c",
+    "8f78cc704744414b85fb4c2337882174",
+    "1f6f687c79a642328a742e61154c9d90"
+  ],
+  "original_replay_ids": [
+    "bb9262401a7d4fddb761e356ac024c4c",
+    "1f6f687c79a642328a742e61154c9d90",
+    "8f78cc704744414b85fb4c2337882174"
+  ],
+  "selection_mode": "order_only",
+  "added_ids": [],
+  "removed_ids": [],
+  "selection_hook_events_verified_by_replay": 2,
+  "parent_used_in_actual_mutation": true,
+  "operator_requests": [
+    {
+      "source": "outputs/exploration/searchqa-dev-ablation-dec02/seed-1-improved/evolution/20261202T090823540018Z-73305f/operators/call_00003.json",
+      "report_copy": "call_00003.json",
+      "sha256": "c1a4ecb03382e26af13b3ad865f5ba45f960d009447a81ae93dfe8a34ac2da30",
+      "stage": "graphskillevo_graph_mutation_graph",
+      "phase": "generation_1",
+      "operator_attempt": 2,
+      "seed": 1,
+      "call_id": "8c105562ba39444dbefbc9dba9ef4f95",
+      "selected_response": true,
+      "usage": {
+        "prompt_tokens": 5288,
+        "completion_tokens": 807,
+        "total_tokens": 6095
+      },
+      "finish_reason": "stop",
+      "output_truncated": false
+    }
+  ],
+  "retry_count": 0,
+  "scope_enforcement": "graph",
+  "optimizer_candidate_sha256": "b4a1d4471c792bfc19eb664472bc0249b3ef959a855f2f1fdbabe2a1c1d80670",
+  "scope_enforcement_reproduces_archived_child_bytes": true,
+  "scope_enforcement_function": "adopt_graph",
+  "section_changes": {
+    "Global Guidance": {
+      "changed": false,
+      "parent": {
+        "sha256": "2e38fc6663caea1cca9183ed51bd98da5043e1323066188ef9d9d74b9fd5cebf",
+        "subheadings": [
+          "General Principles",
+          "Graph-structured Skill Execution Guide"
+        ],
+        "nonempty_lines": 10
+      },
+      "child": {
+        "sha256": "2e38fc6663caea1cca9183ed51bd98da5043e1323066188ef9d9d74b9fd5cebf",
+        "subheadings": [
+          "General Principles",
+          "Graph-structured Skill Execution Guide"
+        ],
+        "nonempty_lines": 10
+      }
+    },
+    "Node Lists": {
+      "changed": true,
+      "parent": {
+        "sha256": "fb9f586eb6a7d7113a63492f0f563b1b46c410e47f561c4fd527ca2e35f232fe",
+        "subheadings": [],
+        "nonempty_lines": 1
+      },
+      "child": {
+        "sha256": "747c2581d60565fad05e1d464acf25472b427ffbf068b93a1608fad01ba0bae5",
+        "subheadings": [
+          "Analyze Context",
+          "Extract Entity",
+          "Formulate Concise Answer",
+          "Output Final Answer"
+        ],
+        "nonempty_lines": 9
+      }
+    },
+    "Task Graphs": {
+      "changed": true,
+      "parent": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "subheadings": [],
+        "nonempty_lines": 0
+      },
+      "child": {
+        "sha256": "8943b591817e763d4241613e16f4f357db6e28aea6ae96ad140bc367aaa5fa2e",
+        "subheadings": [
+          "Direct Fact Extraction",
+          "Definition or Meaning Query"
+        ],
+        "nonempty_lines": 14
+      }
+    }
+  },
+  "parent_validation": {
+    "evaluation_id": "upstream/generations/generation_0000/evaluations/g0000_i0000/eval_val",
+    "n": 30,
+    "em": 0.6333333333333333,
+    "f1": 0.7433333333333333,
+    "correct": 19
+  },
+  "child_validation": {
+    "evaluation_id": "upstream/generations/generation_0001/evaluations/g0001_i0001/eval_val",
+    "n": 30,
+    "em": 0.7666666666666667,
+    "f1": 0.8266666666666667,
+    "correct": 23
+  },
+  "delta_em_points": 13.333333333333341,
+  "delta_f1_points": 8.333333333333337,
+  "gained_validation_ids": [
+    "52ac78645e144b4598958d67920617dc",
+    "ede0705d606d4435a300e06beab2322f",
+    "b7e3d45f77bd4a4db768505fc4726592",
+    "f03757766e034c539bf2595428c03626"
+  ],
+  "lost_validation_ids": [],
+  "retained_in_generation_population": true,
+  "retention_matches_replay": true,
+  "final_selected_skill": true,
+  "source_files": [
+    "outputs/exploration/searchqa-dev-ablation-dec02/seed-1-improved/evolution/20261202T090823540018Z-73305f/config.json",
+    "outputs/exploration/searchqa-dev-ablation-dec02/seed-1-improved/evolution/20261202T090823540018Z-73305f/history.jsonl",
+    "outputs/exploration/searchqa-dev-ablation-dec02/seed-1-improved/evolution/20261202T090823540018Z-73305f/predictions.jsonl",
+    "outputs/exploration/searchqa-dev-ablation-dec02/seed-1-improved/evolution/20261202T090823540018Z-73305f/events.jsonl",
+    "outputs/exploration/searchqa-dev-ablation-dec02/seed-1-improved/evolution/20261202T090823540018Z-73305f/calls.jsonl"
+  ],
+  "split_scope": [
+    "train",
+    "val"
+  ],
+  "model_requests_in_analysis": 0,
+  "interpretation_scope": "observed historical mutation chain; selection-specific causality not isolated"
+}

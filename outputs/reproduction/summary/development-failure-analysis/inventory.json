@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "status": "model_assisted_draft",
+  "human_review_status": "pending_member_c_review",
+  "C_owner": "member C",
+  "assistant_crosscheck_status": "reviewed_model_assisted_sample",
+  "source_report": "outputs/reproduction/reports/development-failures/20261205T151133+0800-dee232",
+  "datasets": {
+    "searchqa": {
+      "failure_rows": 33,
+      "unique_failure_questions": 14,
+      "selected_val_prediction_denominator": 90,
+      "unique_validation_question_denominator": 30,
+      "failure_rows_by_seed": {
+        "0": 10,
+        "42": 10,
+        "127": 13
+      },
+      "failing_seed_count_by_unique_question": {
+        "3": 8,
+        "2": 3,
+        "1": 3
+      },
+      "cause_status_counts": {
+        "uncertain": 22,
+        "supported_response_observation": 3,
+        "supported_context_observation": 3,
+        "plausible_from_context": 5
+      }
+    },
+    "hotpotqa": {
+      "failure_rows": 126,
+      "unique_failure_questions": 51,
+      "selected_val_prediction_denominator": 450,
+      "unique_validation_question_denominator": 150,
+      "failure_rows_by_seed": {
+        "0": 41,
+        "42": 41,
+        "127": 44
+      },
+      "failing_seed_count_by_unique_question": {
+        "3": 32,
+        "2": 11,
+        "1": 8
+      },
+      "cause_status_counts": {
+        "uncertain": 101,
+        "supported_context_observation": 3,
+        "plausible_from_response": 15,
+        "supported_response_observation": 3,
+        "plausible_from_context": 3,
+        "supported_infrastructure_observation": 1
+      }
+    }
+  },
+  "total_rows": 159,
+  "total_unique_questions": 65,
+  "category_statistics": [
+    {
+      "dataset": "searchqa",
+      "category": "name_variant",
+      "label": "名称范围或别名候选",
+      "rows": 6,
+      "row_denominator": 33,
+      "unique_questions": 3,
+      "unique_question_denominator": 14
+    },
+    {
+      "dataset": "searchqa",
+      "category": "answer_omission",
+      "label": "参考答案成分缺省",
+      "rows": 3,
+      "row_denominator": 33,
+      "unique_questions": 2,
+      "unique_question_denominator": 14
+    },
+    {
+      "dataset": "searchqa",
+      "category": "answer_expansion",
+      "label": "答案范围扩展",
+      "rows": 4,
+      "row_denominator": 33,
+      "unique_questions": 2,
+      "unique_question_denominator": 14
+    },
+    {
+      "dataset": "searchqa",
+      "category": "compound_answer_incomplete",
+      "label": "成对或复合答案不完整",
+      "rows": 6,
+      "row_denominator": 33,
+      "unique_questions": 2,
+      "unique_question_denominator": 14
+    },
+    {
+      "dataset": "searchqa",
+      "category": "answer_type_mismatch",
+      "label": "回答类型或目标范围偏移",
+      "rows": 9,
+      "row_denominator": 33,
+      "unique_questions": 5,
+      "unique_question_denominator": 14
+    },
+    {
+      "dataset": "searchqa",
+      "category": "entity_or_attribute_mismatch",
+      "label": "实体或属性与参考不一致",
+      "rows": 5,
+      "row_denominator": 33,
+      "unique_questions": 2,
+      "unique_question_denominator": 14
+    },
+    {
+      "dataset": "hotpotqa",
+      "category": "name_variant",
+      "label": "名称范围或别名候选",
+      "rows": 28,
+      "row_denominator": 126,
+      "unique_questions": 10,
+      "unique_question_denominator": 51
+    },
+    {
+      "dataset": "hotpotqa",
+      "category": "answer_omission",
+      "label": "参考答案成分缺省",
+      "rows": 13,
+      "row_denominator": 126,
+      "unique_questions": 5,
+      "unique_question_denominator": 51
+    },
+    {
+      "dataset": "hotpotqa",
+      "category": "answer_expansion",
+      "label": "答案范围扩展",
+      "rows": 16,
+      "row_denominator": 126,
+      "unique_questions": 8,
+      "unique_question_denominator": 51
+    },
+    {
+      "dataset": "hotpotqa",
+      "category": "answer_type_mismatch",
+      "label": "回答类型或目标范围偏移",
+      "rows": 10,
+      "row_denominator": 126,
+      "unique_questions": 5,
+      "unique_question_denominator": 51
+    },
+    {
+      "dataset": "hotpotqa",
+      "category": "entity_or_attribute_mismatch",
+      "label": "实体或属性与参考不一致",
+      "rows": 8,
+      "row_denominator": 126,
+      "unique_questions": 7,
+      "unique_question_denominator": 51
+    },
+    {
+      "dataset": "hotpotqa",
+      "category": "yes_no_mismatch",
+      "label": "是非极性与参考不一致",
+      "rows": 10,
+      "row_denominator": 126,
+      "unique_questions": 5,
+      "unique_question_denominator": 51
+    },
+    {
+      "dataset": "hotpotqa",
+      "category": "abstention",
+      "label": "放弃或无法回答声明",
+      "rows": 8,
+      "row_denominator": 126,
+      "unique_questions": 7,
+      "unique_question_denominator": 51
+    },
+    {
+      "dataset": "hotpotqa",
+      "category": "reference_conflict_candidate",
+      "label": "参考答案冲突候选",
+      "rows": 3,
+      "row_denominator": 126,
+      "unique_questions": 1,
+      "unique_question_denominator": 51
+    },
+    {
+      "dataset": "hotpotqa",
+      "category": "truncated_empty_answer",
+      "label": "截断后空计分答案",
+      "rows": 1,
+      "row_denominator": 126,
+      "unique_questions": 1,
+      "unique_question_denominator": 51
+    },
+    {
+      "dataset": "hotpotqa",
+      "category": "semantic_variant_candidate",
+      "label": "词形或同义表述候选",
+      "rows": 11,
+      "row_denominator": 126,
+      "unique_questions": 5,
+      "unique_question_denominator": 51
+    },
+    {
+      "dataset": "hotpotqa",
+      "category": "quantity_expression_variant",
+      "label": "数量表示或计数范围差异",
+      "rows": 15,
+      "row_denominator": 126,
+      "unique_questions": 6,
+      "unique_question_denominator": 51
+    },
+    {
+      "dataset": "hotpotqa",
+      "category": "reference_span_variant",
+      "label": "参考字符串范围差异候选",
+      "rows": 3,
+      "row_denominator": 126,
+      "unique_questions": 1,
+      "unique_question_denominator": 51
+    }
+  ],
+  "confidence_definition": "evidence strength, not human agreement or calibrated probability",
+  "source_preservation": {
+    "files": 486,
+    "before_after_sha256_equal": true,
+    "manifest": "source-sha256.json"
+  },
+  "original_gold_and_scores_retained": true,
+  "inference_requests": 0,
+  "review_sample_rows": 20,
+  "output_files": {
+    "analysis.md": {
+      "bytes": 14425,
+      "sha256": "4b0d6a595d380b6fe9b87b1b44050b3a7930b38a6fe76940014593da7b2b0742"
+    },
+    "annotation-decisions.json": {
+      "bytes": 39409,
+      "sha256": "ddea4e01cb47c00fc68146a9a0ce078a47ef5b0c535bb754caa809733cf6c186"
+    },
+    "append_skill_diagnosis.py": {
+      "bytes": 9528,
+      "sha256": "887e700fc967f85ff16638f09064e47193b5686128639d961154744de8194813"
+    },
+    "assistant-crosscheck.json": {
+      "bytes": 1586,
+      "sha256": "bfc010d1d1df310cb625180e3d8cc3f233d75cf4f46b733b88b8152c460e9c5c"
+    },
+    "generate.py": {
+      "bytes": 16341,
+      "sha256": "6853784f792c7cbd6f965595889d655949e4419290f634da2244892ff60169b4"
+    },
+    "hotpotqa-annotated-failures.csv": {
+      "bytes": 401605,
+      "sha256": "68e8f682934517a84fc37f8d857580e4b6e9cf686feac0d423fec1745177a9a7"
+    },
+    "question-groups.csv": {
+      "bytes": 12489,
+      "sha256": "9e1bc9b813d9ecbc09fcd1caee3325d4e8c6c7a1f594aa90b9a890b6a82be91b"
+    },
+    "review-sample.json": {
+      "bytes": 7491,
+      "sha256": "9eb9a7e301b08a6175eae2893ecf97acd62bbc44edc84efb3e3f700e0e8c048d"
+    },
+    "searchqa-annotated-failures.csv": {
+      "bytes": 88148,
+      "sha256": "c0c165f8ba8e07ed726a1980b3c2c88858f606092e6b4a9071a3e6990b2ac688"
+    },
+    "skill-diagnosis-input.json": {
+      "bytes": 5516,
+      "sha256": "2bd0065ee2f9bbce2ea3c16f1f265d9b3a0f3fbca8260e3aa71a7354af75bed1"
+    },
+    "skill-diagnosis.json": {
+      "bytes": 30897,
+      "sha256": "e59956acb64bed78d4fbf72ac59e981d975dc0e0ff445120a037fe78d761039f"
+    },
+    "source-sha256.json": {
+      "bytes": 156952,
+      "sha256": "98170a5191b389439907fcec7de0242dec6c5a4bd2b447bff33f85270118e465"
+    },
+    "taxonomy.json": {
+      "bytes": 3206,
+      "sha256": "c1c334af210a9538ddd51e436fc858704ecc1c25af53daf88663378ad947222e"
+    }
+  },
+  "assistant_crosscheck": {
+    "sample_rows": 20,
+    "unique_questions": 8,
+    "classification_agree_rows": 17,
+    "classification_adjust_rows": 3,
+    "source": "assistant-crosscheck.json",
+    "human_review_status": "pending_member_c_review"
+  },
+  "skill_level_diagnosis": {
+    "records": 6,
+    "unique_skill_hashes": 5,
+    "status": "model_assisted_draft",
+    "source": "skill-diagnosis.json",
+    "observations_hypotheses_unknowns_separate": true
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "status": "passed",
+  "model_requests_during_audit": 0,
+  "batch": "outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1",
+  "model_fingerprint_sha256": "4ad832a15dda3d813ae76cf3c35204f0c8a358594c2858677752ddb3e49b0f69",
+  "fixed_unique_test_ids": 50,
+  "question_evaluations": 200,
+  "runs": [
+    {
+      "name": "seed-1-improved",
+      "path": "outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1/runs/seed-1-improved/20261205T084248326831Z-9d8bcb",
+      "n": 50,
+      "em": 0.66,
+      "f1": 0.7244102564102565,
+      "skill_sha256": "0b1f5798886e6c98467e2f0f05dbc9ba3186fc374f95fef485c4e97a5dd763fa",
+      "usage": {
+        "calls": 50,
+        "completed_calls": 50,
+        "failed_calls": 0,
+        "pending_calls": 0,
+        "prompt_tokens": 86006,
+        "completion_tokens": 8950,
+        "charged_completion_tokens": 8950,
+        "unknown_usage_calls": 0,
+        "usage_complete": true,
+        "sum_call_latency_s": 370.51170744001865,
+        "by_role": {
+          "target": {
+            "calls": 50,
+            "prompt_tokens": 86006,
+            "completion_tokens": 8950,
+            "unknown_usage_calls": 0,
+            "failed_calls": 0,
+            "pending_calls": 0,
+            "charged_completion_tokens": 8950
+          }
+        },
+        "limits": {
+          "max_calls": 600,
+          "max_completion_tokens": 2000000
+        }
+      },
+      "failed_predictions": 0,
+      "truncated_predictions": 0
+    },
+    {
+      "name": "seed-1-lexical_only",
+      "path": "outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1/runs/seed-1-lexical_only/20261205T084946395744Z-8b62ae",
+      "n": 50,
+      "em": 0.66,
+      "f1": 0.7344285714285713,
+      "skill_sha256": "a08ef06bd624574776b4855ad18aecc2da71733a3d32832d649a0ca11b4b083a",
+      "usage": {
+        "calls": 50,
+        "completed_calls": 50,
+        "failed_calls": 0,
+        "pending_calls": 0,
+        "prompt_tokens": 79256,
+        "completion_tokens": 3539,
+        "charged_completion_tokens": 3539,
+        "unknown_usage_calls": 0,
+        "usage_complete": true,
+        "sum_call_latency_s": 138.89732902497053,
+        "by_role": {
+          "target": {
+            "calls": 50,
+            "prompt_tokens": 79256,
+            "completion_tokens": 3539,
+            "unknown_usage_calls": 0,
+            "failed_calls": 0,
+            "pending_calls": 0,
+            "charged_completion_tokens": 3539
+          }
+        },
+        "limits": {
+          "max_calls": 600,
+          "max_completion_tokens": 2000000
+        }
+      },
+      "failed_predictions": 0,
+      "truncated_predictions": 0
+    },
+    {
+      "name": "seed-2-improved",
+      "path": "outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1/runs/seed-2-improved/20261205T085251030227Z-9fd890",
+      "n": 50,
+      "em": 0.66,
+      "f1": 0.7136363636363636,
+      "skill_sha256": "b1185655e76e0d0677bffe6fc5721282bc5daf37e28328d555fb5228505a5165",
+      "usage": {
+        "calls": 50,
+        "completed_calls": 50,
+        "failed_calls": 0,
+        "pending_calls": 0,
+        "prompt_tokens": 80206,
+        "completion_tokens": 4545,
+        "charged_completion_tokens": 4545,
+        "unknown_usage_calls": 0,
+        "usage_complete": true,
+        "sum_call_latency_s": 173.3538922276348,
+        "by_role": {
+          "target": {
+            "calls": 50,
+            "prompt_tokens": 80206,
+            "completion_tokens": 4545,
+            "unknown_usage_calls": 0,
+            "failed_calls": 0,
+            "pending_calls": 0,
+            "charged_completion_tokens": 4545
+          }
+        },
+        "limits": {
+          "max_calls": 600,
+          "max_completion_tokens": 2000000
+        }
+      },
+      "failed_predictions": 0,
+      "truncated_predictions": 0
+    },
+    {
+      "name": "seed-2-lexical_only",
+      "path": "outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1/runs/seed-2-lexical_only/20261205T085629794387Z-2e8985",
+      "n": 50,
+      "em": 0.66,
+      "f1": 0.71,
+      "skill_sha256": "6ffb4187bdbde0a3dc7b3d6b8226c33c67400c0bcd27ab80105924788346ec61",
+      "usage": {
+        "calls": 50,
+        "completed_calls": 50,
+        "failed_calls": 0,
+        "pending_calls": 0,
+        "prompt_tokens": 117656,
+        "completion_tokens": 7863,
+        "charged_completion_tokens": 7863,
+        "unknown_usage_calls": 0,
+        "usage_complete": true,
+        "sum_call_latency_s": 306.4470961885527,
+        "by_role": {
+          "target": {
+            "calls": 50,
+            "prompt_tokens": 117656,
+            "completion_tokens": 7863,
+            "unknown_usage_calls": 0,
+            "failed_calls": 0,
+            "pending_calls": 0,
+            "charged_completion_tokens": 7863
+          }
+        },
+        "limits": {
+          "max_calls": 600,
+          "max_completion_tokens": 2000000
+        }
+      },
+      "failed_predictions": 0,
+      "truncated_predictions": 0
+    }
+  ],
+  "server_post_requests": 200,
+  "source_files_verified_unchanged": 1477,
+  "development_source_files_verified_unchanged": 59,
+  "temporary_server_stopped": true,
+  "elapsed_batch_s": 1226.2144893882796,
+  "hardware_note": "new A30 vs historical A800; request latency/wall time are not exclusive GPU hours",
+  "test_feedback_to_method_development_allowed": false
+}

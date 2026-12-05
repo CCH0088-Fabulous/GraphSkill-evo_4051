@@ -1,0 +1,29 @@
+source_run,record_origin,gpu_name,calls,prompt_tokens,completion_tokens,unknown_usage_calls,pending_calls,failed_calls,usage_complete
+outputs/reproduction/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-42/no_skill/20261106T072005139762Z-0faf9a,historical_cached_evaluation,NVIDIA GeForce RTX 5090,50,58006,3519,0,0,0,True
+outputs/reproduction/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-42/initial_skill/20261106T072117446174Z-54fa69,historical_cached_evaluation,NVIDIA GeForce RTX 5090,50,70256,16490,0,0,0,True
+outputs/reproduction/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-42/original/20261106T072611981962Z-9204a3,historical_cached_evaluation,NVIDIA GeForce RTX 5090,50,70256,16490,0,0,0,True
+outputs/exploration/member-b-nov27/test/searchqa-42-improved/20261129T140532850443Z-ca61dc,historical_cached_evaluation,NVIDIA A800-SXM4-80GB,50,97856,12975,0,0,0,True
+outputs/exploration/member-b-nov27/test/searchqa-42-ablation/20261129T141352690992Z-796ca4,historical_cached_evaluation,NVIDIA A800-SXM4-80GB,50,90356,24930,0,0,0,True
+outputs/reproduction/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-127/no_skill/20261106T073106455043Z-89e4fa,historical_cached_evaluation,NVIDIA GeForce RTX 5090,50,58006,7569,0,0,0,True
+outputs/reproduction/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-127/initial_skill/20261106T073327465163Z-2a7404,historical_cached_evaluation,NVIDIA GeForce RTX 5090,50,70256,8922,0,0,0,True
+outputs/reproduction/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-127/original/20261106T073609385877Z-edae89,historical_cached_evaluation,NVIDIA GeForce RTX 5090,50,70256,8922,0,0,0,True
+outputs/exploration/member-b-nov27/test/searchqa-127-improved/20261129T142910761970Z-44b2fa,historical_cached_evaluation,NVIDIA A800-SXM4-80GB,50,82056,598,0,0,0,True
+outputs/exploration/member-b-nov27/test/searchqa-127-ablation/20261129T143006154342Z-1a6715,historical_cached_evaluation,NVIDIA A800-SXM4-80GB,50,93306,6373,0,0,0,True
+outputs/reproduction/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/runs/seed-42/no_skill/20261105T134205051463Z-60a47d,historical_cached_evaluation,NVIDIA GeForce RTX 5090,1000,1559210,129350,0,0,0,True
+outputs/reproduction/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/runs/seed-42/initial_skill/20261105T141928434412Z-2cdc9f,historical_cached_evaluation,NVIDIA GeForce RTX 5090,1000,1794210,81719,0,0,0,True
+outputs/reproduction/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/runs/seed-42/original/20261105T144417737368Z-5acfbb,historical_cached_evaluation,NVIDIA GeForce RTX 5090,1000,2371210,219621,0,0,0,True
+outputs/exploration/member-b-nov27/test/hotpotqa-42-improved/20261129T143428528142Z-616809,historical_cached_evaluation,NVIDIA A800-SXM4-80GB,1000,2591210,163603,0,0,0,True
+outputs/exploration/member-b-nov27/test/hotpotqa-42-ablation/20261129T161911947770Z-9ad7a1,historical_cached_evaluation,NVIDIA A800-SXM4-80GB,1000,2591210,163603,0,0,0,True
+outputs/reproduction/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/runs/seed-127/no_skill/20261106T004440109162Z-1da2c1,historical_cached_evaluation,NVIDIA GeForce RTX 5090,1000,1559210,124679,0,0,0,True
+outputs/reproduction/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/runs/seed-127/initial_skill/20261106T012107529111Z-f14618,historical_cached_evaluation,NVIDIA GeForce RTX 5090,1000,1794210,60371,0,0,0,True
+outputs/reproduction/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/runs/seed-127/original/20261106T014020529761Z-6e3c1c,historical_cached_evaluation,NVIDIA GeForce RTX 5090,1000,2276210,203136,0,0,0,True
+outputs/exploration/member-b-nov27/test/hotpotqa-127-improved/20261129T180414165951Z-b6642b,historical_cached_evaluation,NVIDIA A800-SXM4-80GB,1000,2646210,128880,0,0,0,True
+outputs/exploration/member-b-nov27/test/hotpotqa-127-ablation/20261129T192906478239Z-2234cb,historical_cached_evaluation,NVIDIA A800-SXM4-80GB,1000,2685210,149624,0,0,0,True
+outputs/exploration/searchqa-seed-replication-1130/seed-1-original/test/20261130T084415906545Z-aad8e5,historical_cached_evaluation,NVIDIA A800-SXM4-80GB,50,78406,587,0,0,0,True
+outputs/exploration/searchqa-seed-replication-1130/seed-1-ablation/test/20261130T084510647393Z-f5385a,historical_cached_evaluation,NVIDIA A800-SXM4-80GB,50,86006,7932,0,0,0,True
+outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1/runs/seed-1-lexical_only/20261205T084946395744Z-8b62ae,new_frozen_evaluation,NVIDIA A30,50,79256,3539,0,0,0,True
+outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1/runs/seed-1-improved/20261205T084248326831Z-9d8bcb,new_frozen_evaluation,NVIDIA A30,50,86006,8950,0,0,0,True
+outputs/exploration/searchqa-seed-replication-1130/seed-2-original/test/20261130T085023597055Z-9f2e97,historical_cached_evaluation,NVIDIA A800-SXM4-80GB,50,117656,3570,0,0,0,True
+outputs/exploration/searchqa-seed-replication-1130/seed-2-ablation/test/20261130T085310945864Z-4efa87,historical_cached_evaluation,NVIDIA A800-SXM4-80GB,50,82856,11164,0,0,0,True
+outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1/runs/seed-2-lexical_only/20261205T085629794387Z-2e8985,new_frozen_evaluation,NVIDIA A30,50,117656,7863,0,0,0,True
+outputs/exploration/selector-heldout/20261205T084111137933Z-63cce1/runs/seed-2-improved/20261205T085251030227Z-9fd890,new_frozen_evaluation,NVIDIA A30,50,80206,4545,0,0,0,True

@@ -1,0 +1,13 @@
+--- g0001_i0000
++++ g0003_i0000
+@@ -5,8 +5,8 @@
+ ### General Principles
+ 
+ 1. **Precision in Extraction**: Answers must be extracted directly from the provided context. Do not infer, generalize, or add external knowledge.
+-2. **Conciseness**: The final answer inside `<answer>` tags must be a concise phrase (typically a few words). Avoid full sentences, descriptions, or introductory text within the tags.
+-3. **Exact Matching**: Ensure the answer matches the expected format and granularity. If the gold answer is a specific entity (e.g., a country name, a person's name), provide only that entity, not a description containing the entity.
++2. **Exact Format Matching**: The content inside `<answer>` tags must match the gold answer's **exact wording, granularity, and level of detail**. If the gold answer is a specific entity (e.g., "shanty", "George Bush", "Minsk"), provide that exact string or one of its listed variants. Do not expand abbreviations, add middle initials, or append descriptive labels (e.g., do not answer "George H. W. Bush" if the gold is "George Bush").
++3. **Conciseness**: The final answer inside `<answer>` tags must be a concise phrase (typically a few words). Avoid full sentences, descriptions, or introductory text within the tags.
+ 4. **No Redundancy**: Do not repeat the question or include unnecessary explanations in the `<answer>` tags.
+ 
+ ### Graph-structured Skill Execution Guide

@@ -8,7 +8,7 @@ model:
   name: Qwen/Qwen3.5-9B
   base_url: http://127.0.0.1:8000/v1
   api_key_env: REPRO_API_KEY
-  local_path: /home/admin1/Qwen3.5-9B  # Complete local Transformers model, including weights.
+  local_path: ../model  # Complete local Transformers model, including weights.
   max_context_tokens: 16384
   max_completion_tokens: 4096
   temperature: 0.6

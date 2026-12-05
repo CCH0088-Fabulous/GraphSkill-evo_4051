@@ -1,0 +1,577 @@
+{
+  "status": "model_assisted_draft",
+  "human_review_status": "pending_member_c_review",
+  "C_owner": "member C",
+  "skill_records": [
+    {
+      "dataset": "searchqa",
+      "seed": "0",
+      "quote_terms": [
+        "Direct Answer Extraction",
+        "Conciseness",
+        "Token Efficiency"
+      ],
+      "case_ids": [
+        "8065f2e8639848f5b2f16a4f2877b7c2",
+        "f03757766e034c539bf2595428c03626",
+        "b7e3d45f77bd4a4db768505fc4726592"
+      ],
+      "observations": [
+        "归档内容有4条General Principles，Node Lists和Task Graphs为空。",
+        "最终答案仍出现字谜词对只保留一侧、Oklahoma后附state park等取答范围差异。"
+      ],
+      "hypotheses": [
+        "泛化的实体提取、简洁与匹配具体性指导，与字谜复合答案及不完整题面的目标范围存在适配局限。"
+      ],
+      "unconfirmed": [
+        "未定义图节点这一结构观察不能直接解释某一条错误；没有受控反事实比较证明某条指导导致失败。"
+      ],
+      "skill_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/selected_val/20261106T064230866151Z-e78842/skills/evaluated.md",
+      "skill_sha256": "9a8ec90020a5d5ccc7c4c534efc8f5ee80607e330c969ea0623cc28e5553d1c8",
+      "line_quotes": [
+        {
+          "line": 6,
+          "text": "1. **Direct Answer Extraction**: The goal is to extract the specific entity, fact, or answer explicitly supported by the provided context. Avoid answering with titles, roles, or descriptive phrases (e.g., do not answer \"Sultan of Brunei\" for \"Sultan Haji Hassanal Bolkiah\"; do not answer a location for a person's name). Match the grammatical category and specificity of the gold standard."
+        },
+        {
+          "line": 7,
+          "text": "2. **Conciseness**: Answers must be short phrases or single words. Do not include explanations, full sentences, or extra details inside the `<answer>` tags."
+        },
+        {
+          "line": 9,
+          "text": "4. **Token Efficiency**: Prioritize brevity in the reasoning trace to ensure the final answer is generated within the output limit. If the context is long, summarize relevant facts briefly before extracting the answer."
+        }
+      ],
+      "node_headings": 0,
+      "workflow_headings": 0,
+      "general_principles_empty": false,
+      "failure_rows": 10,
+      "denominator": 30,
+      "evidence_cases": [
+        {
+          "id": "8065f2e8639848f5b2f16a4f2877b7c2",
+          "seed": "0",
+          "classification": "compound_answer_incomplete",
+          "question": "A clique within a larger group gets rid of its F to be a movie director's shout to start a scene",
+          "predicted_answer": "action",
+          "gold_answers": [
+            "faction & action"
+          ],
+          "em": 0.0,
+          "f1": 0.6666666666666666,
+          "result_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/selected_val/20261106T064230866151Z-e78842/evaluations/7720f155263e4ac98970d595e63e0d33/predictions/8065f2e8639848f5b2f16a4f2877b7c2/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/selected_val/20261106T064230866151Z-e78842/evaluations/7720f155263e4ac98970d595e63e0d33/predictions/8065f2e8639848f5b2f16a4f2877b7c2/response.json"
+        },
+        {
+          "id": "f03757766e034c539bf2595428c03626",
+          "seed": "0",
+          "classification": "compound_answer_incomplete",
+          "question": "Exist/unwanted \"bonnet\" intruder",
+          "predicted_answer": "bee",
+          "gold_answers": [
+            "be/bee"
+          ],
+          "em": 0.0,
+          "f1": 0.0,
+          "result_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/selected_val/20261106T064230866151Z-e78842/evaluations/7720f155263e4ac98970d595e63e0d33/predictions/f03757766e034c539bf2595428c03626/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/selected_val/20261106T064230866151Z-e78842/evaluations/7720f155263e4ac98970d595e63e0d33/predictions/f03757766e034c539bf2595428c03626/response.json"
+        },
+        {
+          "id": "b7e3d45f77bd4a4db768505fc4726592",
+          "seed": "0",
+          "classification": "answer_expansion",
+          "question": "Cherokee Landing State Park",
+          "predicted_answer": "Oklahoma state park",
+          "gold_answers": [
+            "Oklahoma"
+          ],
+          "em": 0.0,
+          "f1": 0.5,
+          "result_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/selected_val/20261106T064230866151Z-e78842/evaluations/7720f155263e4ac98970d595e63e0d33/predictions/b7e3d45f77bd4a4db768505fc4726592/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/selected_val/20261106T064230866151Z-e78842/evaluations/7720f155263e4ac98970d595e63e0d33/predictions/b7e3d45f77bd4a4db768505fc4726592/response.json"
+        }
+      ],
+      "analysis_origin": "model_assisted_draft",
+      "C_owner": "member C",
+      "human_review_status": "pending_member_c_review"
+    },
+    {
+      "dataset": "searchqa",
+      "seed": "42",
+      "quote_terms": [
+        "### General Principles",
+        "## Node Lists",
+        "## Task Graphs"
+      ],
+      "case_ids": [
+        "32a66c67a8d7490b8572387d8f1d762a",
+        "c7bd32aee95f485d85d0b6749d542c51",
+        "b7e3d45f77bd4a4db768505fc4726592"
+      ],
+      "observations": [
+        "General Principles为空，Node Lists和Task Graphs也为空，保留的是通用图执行说明。",
+        "开发响应包含影片题答Yes、人物题答Yes及长公园描述。"
+      ],
+      "hypotheses": [
+        "这一归档缺少任务特定约束，类型和范围选择的具体责任主要落在模型对题面与上下文的理解上。"
+      ],
+      "unconfirmed": [
+        "不能从空模板和错误并存断言空模板具有负因果效应。"
+      ],
+      "skill_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/selected_val/20261106T065821369670Z-21dba9/skills/evaluated.md",
+      "skill_sha256": "e9f28cf458bf8a6d61a858f9dbbeefd4a0d4a3c29f20caa1a7df4bd906851f21",
+      "line_quotes": [
+        {
+          "line": 5,
+          "text": "### General Principles"
+        },
+        {
+          "line": 20,
+          "text": "## Node Lists"
+        },
+        {
+          "line": 26,
+          "text": "## Task Graphs"
+        }
+      ],
+      "node_headings": 0,
+      "workflow_headings": 0,
+      "general_principles_empty": true,
+      "failure_rows": 10,
+      "denominator": 30,
+      "evidence_cases": [
+        {
+          "id": "32a66c67a8d7490b8572387d8f1d762a",
+          "seed": "42",
+          "classification": "answer_type_mismatch",
+          "question": "Lily, Jane & Dolly think they've killed their boss at Consolidated Companies in this film",
+          "predicted_answer": "Yes",
+          "gold_answers": [
+            "9 to 5"
+          ],
+          "em": 0.0,
+          "f1": 0.0,
+          "result_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/selected_val/20261106T065821369670Z-21dba9/evaluations/07240e4a3c3e4dbc881df03ec56e362e/predictions/32a66c67a8d7490b8572387d8f1d762a/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/selected_val/20261106T065821369670Z-21dba9/evaluations/07240e4a3c3e4dbc881df03ec56e362e/predictions/32a66c67a8d7490b8572387d8f1d762a/response.json"
+        },
+        {
+          "id": "c7bd32aee95f485d85d0b6749d542c51",
+          "seed": "42",
+          "classification": "answer_type_mismatch",
+          "question": "In March 2006 he was denied parole for the 13th time for the murder of Robert Kennedy",
+          "predicted_answer": "Yes",
+          "gold_answers": [
+            "Sirhan Sirhan"
+          ],
+          "em": 0.0,
+          "f1": 0.0,
+          "result_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/selected_val/20261106T065821369670Z-21dba9/evaluations/07240e4a3c3e4dbc881df03ec56e362e/predictions/c7bd32aee95f485d85d0b6749d542c51/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/selected_val/20261106T065821369670Z-21dba9/evaluations/07240e4a3c3e4dbc881df03ec56e362e/predictions/c7bd32aee95f485d85d0b6749d542c51/response.json"
+        },
+        {
+          "id": "b7e3d45f77bd4a4db768505fc4726592",
+          "seed": "42",
+          "classification": "answer_expansion",
+          "question": "Cherokee Landing State Park",
+          "predicted_answer": "Cherokee Landing State Park is a 146-acre state park in Cherokee County, Oklahoma, located near Park Hill and south of Tahlequah on Lake Tenkiller, featuring RV hookups and campsites.",
+          "gold_answers": [
+            "Oklahoma"
+          ],
+          "em": 0.0,
+          "f1": 0.0689655172413793,
+          "result_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/selected_val/20261106T065821369670Z-21dba9/evaluations/07240e4a3c3e4dbc881df03ec56e362e/predictions/b7e3d45f77bd4a4db768505fc4726592/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/selected_val/20261106T065821369670Z-21dba9/evaluations/07240e4a3c3e4dbc881df03ec56e362e/predictions/b7e3d45f77bd4a4db768505fc4726592/response.json"
+        }
+      ],
+      "analysis_origin": "model_assisted_draft",
+      "C_owner": "member C",
+      "human_review_status": "pending_member_c_review"
+    },
+    {
+      "dataset": "searchqa",
+      "seed": "127",
+      "quote_terms": [
+        "### General Principles",
+        "## Node Lists",
+        "## Task Graphs"
+      ],
+      "case_ids": [
+        "52ac78645e144b4598958d67920617dc",
+        "ede0705d606d4435a300e06beab2322f",
+        "dc2add9004fd40e69fcbd2eea80c513c"
+      ],
+      "observations": [
+        "技能SHA与seed42相同，General Principles、节点和工作流均为空。",
+        "出现口号复述、Mulberry缺Street及本名/笔名候选等不同症状。"
+      ],
+      "hypotheses": [
+        "同一模板跨seed产生多种症状，表明仅按一个总错误标签解释该技能不足。"
+      ],
+      "unconfirmed": [
+        "这些跨seed观察没有隔离生成随机性与上下文歧义，不能提供节点级归因。"
+      ],
+      "skill_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/selected_val/20261106T071245266854Z-171a5f/skills/evaluated.md",
+      "skill_sha256": "e9f28cf458bf8a6d61a858f9dbbeefd4a0d4a3c29f20caa1a7df4bd906851f21",
+      "line_quotes": [
+        {
+          "line": 5,
+          "text": "### General Principles"
+        },
+        {
+          "line": 20,
+          "text": "## Node Lists"
+        },
+        {
+          "line": 26,
+          "text": "## Task Graphs"
+        }
+      ],
+      "node_headings": 0,
+      "workflow_headings": 0,
+      "general_principles_empty": true,
+      "failure_rows": 13,
+      "denominator": 30,
+      "evidence_cases": [
+        {
+          "id": "52ac78645e144b4598958d67920617dc",
+          "seed": "127",
+          "classification": "answer_type_mismatch",
+          "question": "Boogity boogity boogity!  Let's go raci",
+          "predicted_answer": "Boogity boogity boogity! Let's go racing boys",
+          "gold_answers": [
+            "Darrell Waltrip"
+          ],
+          "em": 0.0,
+          "f1": 0.0,
+          "result_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/selected_val/20261106T071245266854Z-171a5f/evaluations/af9693ce27a3408fb23298b247e5edc2/predictions/52ac78645e144b4598958d67920617dc/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/selected_val/20261106T071245266854Z-171a5f/evaluations/af9693ce27a3408fb23298b247e5edc2/predictions/52ac78645e144b4598958d67920617dc/response.json"
+        },
+        {
+          "id": "ede0705d606d4435a300e06beab2322f",
+          "seed": "127",
+          "classification": "answer_omission",
+          "question": "Title avenue in Theodore Geisel's first book",
+          "predicted_answer": "Mulberry",
+          "gold_answers": [
+            "Mulberry Street"
+          ],
+          "em": 0.0,
+          "f1": 0.6666666666666666,
+          "result_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/selected_val/20261106T071245266854Z-171a5f/evaluations/af9693ce27a3408fb23298b247e5edc2/predictions/ede0705d606d4435a300e06beab2322f/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/selected_val/20261106T071245266854Z-171a5f/evaluations/af9693ce27a3408fb23298b247e5edc2/predictions/ede0705d606d4435a300e06beab2322f/response.json"
+        },
+        {
+          "id": "dc2add9004fd40e69fcbd2eea80c513c",
+          "seed": "127",
+          "classification": "name_variant",
+          "question": "His grave is marked\"REV. CHARLES LUTWIDGE DODGSON.FELL ASLEEP JAN. 14, 1898.AGED 65 YEARS\"",
+          "predicted_answer": "Charles Lutwidge Dodgson",
+          "gold_answers": [
+            "Lewis Carroll"
+          ],
+          "em": 0.0,
+          "f1": 0.0,
+          "result_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/selected_val/20261106T071245266854Z-171a5f/evaluations/af9693ce27a3408fb23298b247e5edc2/predictions/dc2add9004fd40e69fcbd2eea80c513c/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/selected_val/20261106T071245266854Z-171a5f/evaluations/af9693ce27a3408fb23298b247e5edc2/predictions/dc2add9004fd40e69fcbd2eea80c513c/response.json"
+        }
+      ],
+      "analysis_origin": "model_assisted_draft",
+      "C_owner": "member C",
+      "human_review_status": "pending_member_c_review"
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": "0",
+      "quote_terms": [
+        "Entity Consistency",
+        "Conciseness",
+        "Ensure the extraction includes full names",
+        "return `<answer>not found"
+      ],
+      "case_ids": [
+        "5a74558455429979e2882906",
+        "5a771be45542993569682cc4",
+        "5ae664e855429908198fa5bc"
+      ],
+      "observations": [
+        "文本定义7个节点、3类工作流，含Entity Tracing、Direct Attribute Extraction、Comparison。",
+        "同时要求minimal最终答案和抽取full names；实际预测省略Edward、R.等姓名成分。",
+        "1条原记录截断且计分答案为空，属于可确认的输出预算症状。"
+      ],
+      "hypotheses": [
+        "最小化答案与保留完整名称的指导存在需要解释的取答粒度张力，可能与姓名范围现象相关。"
+      ],
+      "unconfirmed": [
+        "指导文本的张力没有证明是省略名字或截断的因果来源；缺少逐节点执行日志。"
+      ],
+      "skill_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-0/hotpotqa/selected_val/20261105T083824685683Z-83916f/skills/evaluated.md",
+      "skill_sha256": "a2a09a1ff23e70402f4c55becf602262b153c4b8edcd31df0d56c7f6625c2796",
+      "line_quotes": [
+        {
+          "line": 11,
+          "text": "- **Entity Consistency**: Ensure the entity name remains consistent across hops (e.g., \"John\" vs. \"Mr. John\")."
+        },
+        {
+          "line": 13,
+          "text": "- **Conciseness**: The final output must be wrapped in `<answer>...</answer>` tags and be minimal."
+        },
+        {
+          "line": 35,
+          "text": "From the intermediate passage, locate the sentence containing the intermediate entity and extract the next entity in the chain or the final attribute requested. Ensure the extraction includes full names, nicknames, or specific titles mentioned in the text."
+        },
+        {
+          "line": 41,
+          "text": "Return the identified target entity or attribute inside `<answer>...</answer>` tags. If the chain is broken, return `<answer>not found</answer>`."
+        }
+      ],
+      "node_headings": 7,
+      "workflow_headings": 3,
+      "general_principles_empty": false,
+      "failure_rows": 41,
+      "denominator": 150,
+      "evidence_cases": [
+        {
+          "id": "5a74558455429979e2882906",
+          "seed": "0",
+          "classification": "name_variant",
+          "question": "What American actor, best known for playing Alex Santiago in the television series \"Resurrection Blvd\" starred in a film directed by James Dodson?",
+          "predicted_answer": "Nicholas Gonzalez",
+          "gold_answers": [
+            "Nicholas Edward Gonzalez"
+          ],
+          "em": 0.0,
+          "f1": 0.8,
+          "result_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-0/hotpotqa/selected_val/20261105T083824685683Z-83916f/evaluations/c3e5e87f40db43f286aba9281163d5cd/predictions/5a74558455429979e2882906/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-0/hotpotqa/selected_val/20261105T083824685683Z-83916f/evaluations/c3e5e87f40db43f286aba9281163d5cd/predictions/5a74558455429979e2882906/response.json"
+        },
+        {
+          "id": "5a771be45542993569682cc4",
+          "seed": "0",
+          "classification": "name_variant",
+          "question": "The Irish Mob existing since the early 19th century is said to have murdered which Lebanese American bookmaker from South Boston? ",
+          "predicted_answer": "Louis Litif",
+          "gold_answers": [
+            "Louis R. Litif"
+          ],
+          "em": 0.0,
+          "f1": 0.8,
+          "result_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-0/hotpotqa/selected_val/20261105T083824685683Z-83916f/evaluations/c3e5e87f40db43f286aba9281163d5cd/predictions/5a771be45542993569682cc4/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-0/hotpotqa/selected_val/20261105T083824685683Z-83916f/evaluations/c3e5e87f40db43f286aba9281163d5cd/predictions/5a771be45542993569682cc4/response.json"
+        },
+        {
+          "id": "5ae664e855429908198fa5bc",
+          "seed": "0",
+          "classification": "truncated_empty_answer",
+          "question": "The song named after a region in southern Italy is featured on what album?",
+          "predicted_answer": "",
+          "gold_answers": [
+            "\"The Boatlift\""
+          ],
+          "em": 0.0,
+          "f1": 0.0,
+          "result_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-0/hotpotqa/selected_val/20261105T083824685683Z-83916f/evaluations/c3e5e87f40db43f286aba9281163d5cd/predictions/5ae664e855429908198fa5bc/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-0/hotpotqa/selected_val/20261105T083824685683Z-83916f/evaluations/c3e5e87f40db43f286aba9281163d5cd/predictions/5ae664e855429908198fa5bc/response.json"
+        }
+      ],
+      "analysis_origin": "model_assisted_draft",
+      "C_owner": "member C",
+      "human_review_status": "pending_member_c_review"
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": "42",
+      "quote_terms": [
+        "Evidence-Only",
+        "Conciseness",
+        "stop and report insufficient evidence",
+        "### Verification Check"
+      ],
+      "case_ids": [
+        "5ade1d7955429975fa854e63",
+        "5addb3955542995b365fab65",
+        "5a80eba555429938b6142251"
+      ],
+      "observations": [
+        "文本定义6个节点、4种工作流，含比较和Verification Check；要求每一步显式证据，断链报告证据不足。",
+        "fresco/Torres与Moloko Plus响应反复把缺少显式标签当作不能确认的依据。导演题回答列出多位导演，含参考的Zack Snyder与其他候选。"
+      ],
+      "hypotheses": [
+        "严格显式证据要求与自然语言概念边界可能共同影响放弃或否定回答，但需同时考虑题面和参考答案的歧义。"
+      ],
+      "unconfirmed": [
+        "不能仅凭响应中复述strict context把其因果归给某一条技能约束。"
+      ],
+      "skill_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-42/hotpotqa/selected_val/20261105T094958311547Z-6d48fe/skills/evaluated.md",
+      "skill_sha256": "037a81149806f9b1c4fde0067b352a29732b36f67cd4ef3d2917fb6b372b5729",
+      "line_quotes": [
+        {
+          "line": 13,
+          "text": "1. **Evidence-Only**: Derive answers strictly from the provided passages. Do not hallucinate facts."
+        },
+        {
+          "line": 15,
+          "text": "3. **Conciseness**: The final answer must be minimal and directly address the question."
+        },
+        {
+          "line": 39,
+          "text": "Combine the traced facts to construct a logical chain or comparison. Verify that every step in the chain is explicitly supported by the text. If the chain is broken, stop and report insufficient evidence."
+        },
+        {
+          "line": 74,
+          "text": "### Verification Check"
+        }
+      ],
+      "node_headings": 6,
+      "workflow_headings": 4,
+      "general_principles_empty": false,
+      "failure_rows": 41,
+      "denominator": 150,
+      "evidence_cases": [
+        {
+          "id": "5ade1d7955429975fa854e63",
+          "seed": "42",
+          "classification": "yes_no_mismatch",
+          "question": "Are both Fresco and Torres german based board games?",
+          "predicted_answer": "No",
+          "gold_answers": [
+            "yes"
+          ],
+          "em": 0.0,
+          "f1": 0.0,
+          "result_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-42/hotpotqa/selected_val/20261105T094958311547Z-6d48fe/evaluations/4f61953a48c24247b318a60f14a0108a/predictions/5ade1d7955429975fa854e63/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-42/hotpotqa/selected_val/20261105T094958311547Z-6d48fe/evaluations/4f61953a48c24247b318a60f14a0108a/predictions/5ade1d7955429975fa854e63/response.json"
+        },
+        {
+          "id": "5addb3955542995b365fab65",
+          "seed": "42",
+          "classification": "yes_no_mismatch",
+          "question": "Are Moloko Plus and El Presidente both alcoholic drinks?",
+          "predicted_answer": "No",
+          "gold_answers": [
+            "yes"
+          ],
+          "em": 0.0,
+          "f1": 0.0,
+          "result_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-42/hotpotqa/selected_val/20261105T094958311547Z-6d48fe/evaluations/4f61953a48c24247b318a60f14a0108a/predictions/5addb3955542995b365fab65/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-42/hotpotqa/selected_val/20261105T094958311547Z-6d48fe/evaluations/4f61953a48c24247b318a60f14a0108a/predictions/5addb3955542995b365fab65/response.json"
+        },
+        {
+          "id": "5a80eba555429938b6142251",
+          "seed": "42",
+          "classification": "answer_expansion",
+          "question": "William J. \"Willem\" Dafoe has an apperance in American superhero film directed by who?",
+          "predicted_answer": "Sam Raimi, Zack Snyder, and James Wan",
+          "gold_answers": [
+            "Zack Snyder"
+          ],
+          "em": 0.0,
+          "f1": 0.4444444444444445,
+          "result_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-42/hotpotqa/selected_val/20261105T094958311547Z-6d48fe/evaluations/4f61953a48c24247b318a60f14a0108a/predictions/5a80eba555429938b6142251/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-42/hotpotqa/selected_val/20261105T094958311547Z-6d48fe/evaluations/4f61953a48c24247b318a60f14a0108a/predictions/5a80eba555429938b6142251/response.json"
+        }
+      ],
+      "analysis_origin": "model_assisted_draft",
+      "C_owner": "member C",
+      "human_review_status": "pending_member_c_review"
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": "127",
+      "quote_terms": [
+        "Context Isolation",
+        "Entity Resolution",
+        "flag the query as unanswerable",
+        "coherent sentence"
+      ],
+      "case_ids": [
+        "5ac4d0ab5542997ea680cac0",
+        "5abbcebf554299642a094b4c",
+        "5a74558455429979e2882906"
+      ],
+      "observations": [
+        "文本定义5个节点、1个Multi-Hop Entity Chain工作流；要求显式上下文、实体归一化、断链unanswerable，合成步骤写coherent sentence。",
+        "Little Rock题响应把比赛段落中的队伍绑定成Purdue，随后输出Unanswerable；Ghaur题承认缺桥接事实却补充阵营推断。",
+        "与其他seed一样存在姓名缩写和额外答案范围现象。"
+      ],
+      "hypotheses": [
+        "实体链接/链条验证的文字要求没有保证响应中的主语绑定正确；断链策略可能放大桥接不确定时的放弃回答。"
+      ],
+      "unconfirmed": [
+        "图只有一种工作流是结构观察，不能据此确定比较或直接题失败；缺少图节点执行的独立追踪。"
+      ],
+      "skill_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-127/hotpotqa/selected_val/20261105T105001115051Z-8b7e97/skills/evaluated.md",
+      "skill_sha256": "dc21d98165e1f58bcf0d05b20240bf58de427bd34406ad96a05b7771d0a1a2f5",
+      "line_quotes": [
+        {
+          "line": 11,
+          "text": "- **Context Isolation**: Only use facts explicitly stated in the provided passages. If a fact is missing, the answer cannot be constructed."
+        },
+        {
+          "line": 12,
+          "text": "- **Entity Resolution**: Normalize entity names (e.g., synonyms, partial matches) when linking entities across different passage titles."
+        },
+        {
+          "line": 41,
+          "text": "- If the chain is broken or insufficient, flag the query as unanswerable based on current context."
+        },
+        {
+          "line": 44,
+          "text": "- Combine the validated facts from the reasoning chain into a coherent sentence."
+        }
+      ],
+      "node_headings": 5,
+      "workflow_headings": 1,
+      "general_principles_empty": false,
+      "failure_rows": 44,
+      "denominator": 150,
+      "evidence_cases": [
+        {
+          "id": "5ac4d0ab5542997ea680cac0",
+          "seed": "127",
+          "classification": "abstention",
+          "question": "The team that lost to the team coached by Steve Prohm in the second round 2015-16 season's NCAA tournament was coached by whom?",
+          "predicted_answer": "Unanswerable",
+          "gold_answers": [
+            "Chris Beard"
+          ],
+          "em": 0.0,
+          "f1": 0.0,
+          "result_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-127/hotpotqa/selected_val/20261105T105001115051Z-8b7e97/evaluations/8999b1280e914ec5a7a40323b0ca157d/predictions/5ac4d0ab5542997ea680cac0/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-127/hotpotqa/selected_val/20261105T105001115051Z-8b7e97/evaluations/8999b1280e914ec5a7a40323b0ca157d/predictions/5ac4d0ab5542997ea680cac0/response.json"
+        },
+        {
+          "id": "5abbcebf554299642a094b4c",
+          "seed": "127",
+          "classification": "entity_or_attribute_mismatch",
+          "question": "What is the name of the group that Ghaur's race is in a war with?",
+          "predicted_answer": "Eternals",
+          "gold_answers": [
+            "the Deviants"
+          ],
+          "em": 0.0,
+          "f1": 0.0,
+          "result_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-127/hotpotqa/selected_val/20261105T105001115051Z-8b7e97/evaluations/8999b1280e914ec5a7a40323b0ca157d/predictions/5abbcebf554299642a094b4c/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-127/hotpotqa/selected_val/20261105T105001115051Z-8b7e97/evaluations/8999b1280e914ec5a7a40323b0ca157d/predictions/5abbcebf554299642a094b4c/response.json"
+        },
+        {
+          "id": "5a74558455429979e2882906",
+          "seed": "127",
+          "classification": "name_variant",
+          "question": "What American actor, best known for playing Alex Santiago in the television series \"Resurrection Blvd\" starred in a film directed by James Dodson?",
+          "predicted_answer": "Nicholas Gonzalez",
+          "gold_answers": [
+            "Nicholas Edward Gonzalez"
+          ],
+          "em": 0.0,
+          "f1": 0.8,
+          "result_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-127/hotpotqa/selected_val/20261105T105001115051Z-8b7e97/evaluations/8999b1280e914ec5a7a40323b0ca157d/predictions/5a74558455429979e2882906/result.json",
+          "response_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-127/hotpotqa/selected_val/20261105T105001115051Z-8b7e97/evaluations/8999b1280e914ec5a7a40323b0ca157d/predictions/5a74558455429979e2882906/response.json"
+        }
+      ],
+      "analysis_origin": "model_assisted_draft",
+      "C_owner": "member C",
+      "human_review_status": "pending_member_c_review"
+    }
+  ],
+  "unique_skill_hashes": 5
+}

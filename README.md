@@ -2,7 +2,7 @@
 
 固定 Qwen3.5-9B，比较 SearchQA、HotpotQA 的无技能、初始技能和原始 GraphSkillEvo。两个数据集均已完成 seed 0、42、127 的 A 条件开发与冻结测试，审计通过。
 
-B 的 SearchQA 四策略实现及原始开发目录已找到，八组开发证据已完成离线验收，C 接续开发失败分类。见[初步探索结果](outputs/exploration/README.md)及[历史恢复记录](docs/searchqa-dev-ablation-recovery.md)。
+B 的 SearchQA 四策略原始开发材料已集中，八组证据离线验收通过。全部 159 条开发失败已有 AI 分析初稿及技能诊断，三条真实机制链已核验；B/C 人工复核另列。见[初步探索结果](outputs/exploration/README.md)及[历史恢复记录](docs/searchqa-dev-ablation-recovery.md)。
 
 SearchQA 固定 100/30/50；HotpotQA 按 [hotpot_split.md](hotpot_split.md) 使用 300/150/1000，测试取自官方 distractor dev。
 
@@ -48,7 +48,7 @@ python -m pip check
 - [基础复现](outputs/reproduction/README.md)保存 A 的正式复现与审计，默认写入位置为 `outputs/reproduction`。
 - [初步探索](outputs/exploration/README.md)保存 B 的比较、消融和额外面板，使用 `exploration` 预设写入 `outputs/exploration`。
 
-两组的 `summary/` 随 Git 提供汇总 CSV、审计摘要、开发技能图和来源索引，可直接开始分析。完整运行记录按组另外交接。
+两组的 `summary/` 随 Git 提供汇总 CSV、审计摘要、开发技能图和来源索引，可直接开始分析。完整运行记录按组另外交接。新增冻结测试及[统一研究结果和成本](outputs/exploration/summary/research-summary/report.md)保留负结果、相同技能和环境差异。
 
 ## 测试结果
 
