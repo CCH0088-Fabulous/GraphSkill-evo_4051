@@ -1,0 +1,13 @@
+phase,seed,baseline,better,worse,both_correct,both_wrong
+development,0,no_skill,2,0,18,10
+development,0,initial_skill,5,1,15,9
+development,42,no_skill,5,0,15,10
+development,42,initial_skill,0,0,20,10
+development,127,no_skill,2,0,15,13
+development,127,initial_skill,0,0,17,13
+test,0,no_skill,3,3,29,15
+test,0,initial_skill,4,3,28,15
+test,42,no_skill,1,2,31,16
+test,42,initial_skill,0,0,32,18
+test,127,no_skill,2,3,29,16
+test,127,initial_skill,0,0,31,19

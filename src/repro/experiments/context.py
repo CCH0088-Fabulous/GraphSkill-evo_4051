@@ -33,7 +33,8 @@ def prepare_run(config: dict[str, Any], *, offline: bool = False) -> tuple[RunSt
             if manifest["splits"][split]["count"] > limit:
                 raise ValueError(f"Course profile: {split} contains more than {limit} examples")
     identity = capture_model_identity(config["model"], synthetic=is_synthetic)
-    store = RunStore(resolve_path(config["experiment"]["output_root"]))
+    output_root = resolve_path(config["experiment"]["output_root"])
+    store = RunStore(output_root / "offline" if offline else output_root)
     store.save_snapshot(config, environment_snapshot(offline=offline), source_snapshot())
     store.save_json("data_manifest.json", manifest)
     store.save_json("model_identity.json", identity)

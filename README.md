@@ -2,7 +2,7 @@
 
 固定 Qwen3.5-9B，比较 SearchQA、HotpotQA 的无技能、初始技能和原始 GraphSkillEvo。两个数据集均已完成 seed 0、42、127 的 A 条件开发与冻结测试，审计通过。
 
-B 的 SearchQA 四策略实现及部分开发材料已恢复；新增四组仍缺原始运行目录，23/30、22/30 待逐题核验。见[恢复记录与缺件清单](docs/searchqa-dev-ablation-recovery.md)。
+B 的 SearchQA 四策略实现及原始开发目录已找到，新增四组指标待 C 逐题复核。见[初步探索结果](outputs/exploration/README.md)及[历史恢复记录](docs/searchqa-dev-ablation-recovery.md)。
 
 SearchQA 固定 100/30/50；HotpotQA 按 [hotpot_split.md](hotpot_split.md) 使用 300/150/1000，测试取自官方 distractor dev。
 
@@ -41,6 +41,15 @@ python -m pip check
 
 缺少 pilot 时，先取得两个 `*.course` 目录（HotpotQA 为历史 `data/processed/hotpotqa`），再运行 `python scripts/make_pilot_data.py`；它只从既有 train/val 生成 10/5/0，不重抽正式数据。详细准备步骤见 [环境说明](docs/environment.md#数据准备与路径检查)。
 
+## 结果目录
+
+结果集中在 [outputs/](outputs/README.md) 下的两个目录。
+
+- [基础复现](outputs/reproduction/README.md)保存 A 的正式复现与审计，默认写入位置为 `outputs/reproduction`。
+- [初步探索](outputs/exploration/README.md)保存 B 的比较、消融和额外面板，使用 `exploration` 预设写入 `outputs/exploration`。
+
+两组的 `summary/` 随 Git 提供汇总 CSV、审计摘要、开发技能图和来源索引，可直接开始分析。完整运行记录按组另外交接。
+
 ## 测试结果
 
 EM/F1 为三个种子的百分比均值 ± 样本标准差。各数据集重复使用同一份固定测试题，不增加独立题数。
@@ -72,7 +81,7 @@ python scripts/run_pilots.py --set evolution.generations=2
 
 pilot 使用两个真实数据集各 10 train / 5 val / 0 test，自动管理模型服务，完成八个子运行；它是流程验收，不是研究成绩。无需预先手动启动服务。
 
-保留打印的 `outputs/pilot-check/<batch>/`。分别对两个 `runs/<dataset>/selected_val/<run>/` 执行：
+保留打印的 `outputs/reproduction/pilot-check/<batch>/`。分别对两个 `runs/<dataset>/selected_val/<run>/` 执行：
 
 ```bash
 python -m repro summarize --run "本次 selected_val 子运行的实际目录"
@@ -91,4 +100,4 @@ python -m repro summarize --run "本次 selected_val 子运行的实际目录"
 - [配置](docs/configuration.md)、[实验协议](docs/experiment-protocol.md)、[模块职责](docs/architecture.md)。
 - [课程要求](nlp-project5.pdf)、[小组分工](group_div.md)、[HotpotQA 划分说明](hotpot_split.md)。
 
-HotpotQA 说明已修订为统一的 1000 题，历史清单仍锁定旧说明哈希；新的分层准备／正式开发预检会拒绝该哈希差异，详见 [协议版本说明](docs/configuration.md#hotpotqa-说明版本)。pilot 验收及已完成结果不受影响。数据、模型和 `outputs/` 不随 Git 提交，交接需另外复制完整文件。
+HotpotQA 说明已修订为统一的 1000 题，历史清单仍锁定旧说明哈希；新的分层准备／正式开发预检会拒绝该哈希差异，详见 [协议版本说明](docs/configuration.md#hotpotqa-说明版本)。pilot 验收及已完成结果不受影响。数据、模型和完整运行记录按需另外交接。两组 `summary/` 的精选小结果及来源索引随 Git 提交。

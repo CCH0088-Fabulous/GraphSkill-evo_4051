@@ -7,7 +7,7 @@ import json
 
 from dotenv import load_dotenv
 
-from repro.config import PROJECT_ROOT, load_config
+from repro.config import PROJECT_ROOT, load_config, resolve_path
 from repro.experiments.example import run_example
 
 
@@ -19,10 +19,12 @@ def main() -> None:
     load_dotenv(PROJECT_ROOT / ".env", override=False)
     config = load_config(args.config, [
         "experiment.condition=initial_skill", "experiment.allow_test=false",
-        "experiment.output_root=outputs/qwen35-example",
         f"model.max_completion_tokens={args.max_tokens}", "model.max_retries=0",
         "budget.max_calls=1", f"budget.max_completion_tokens={args.max_tokens}",
     ])
+    config["experiment"]["output_root"] = str(
+        resolve_path(config["experiment"]["output_root"]) / "qwen35-example"
+    )
     path = run_example(config)
     summary = json.loads((path / "run_summary.json").read_text(encoding="utf-8"))
     print(json.dumps({"path": str(path), **summary}, ensure_ascii=False, indent=2), flush=True)

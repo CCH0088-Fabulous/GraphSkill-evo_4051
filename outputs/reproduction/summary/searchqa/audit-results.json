@@ -1,0 +1,525 @@
+{
+  "status": "passed",
+  "problems": [],
+  "development_batch": "outputs/linux-transformers/formal/20261106T062905782349Z-a93345",
+  "heldout_batch": "outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604",
+  "recompute_argv": [
+    "python",
+    "outputs/reports/searchqa-linux/20261106T074952Z/audit.py",
+    "--development",
+    "outputs/linux-transformers/formal/20261106T062905782349Z-a93345",
+    "--heldout",
+    "outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604"
+  ],
+  "seeds": [
+    0,
+    42,
+    127
+  ],
+  "sizes": {
+    "train": 100,
+    "val": 30,
+    "test": 50
+  },
+  "runs": [
+    {
+      "phase": "development",
+      "seed": 0,
+      "condition": "no_skill",
+      "n": 30,
+      "em_percent": 60.0,
+      "f1_percent": 71.74074074074073,
+      "latency_mean_s": 1.2269202435664435,
+      "latency_median_s": 0.6599758200009092,
+      "calls": 30,
+      "prompt_tokens": 34523,
+      "completion_tokens": 1991,
+      "truncated": 0,
+      "path": "outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/no_skill/20261106T062918552938Z-36856c"
+    },
+    {
+      "phase": "development",
+      "seed": 0,
+      "condition": "initial_skill",
+      "n": 30,
+      "em_percent": 53.333333333333336,
+      "f1_percent": 63.661616161616166,
+      "latency_mean_s": 2.227669388999857,
+      "latency_median_s": 1.7283475915010058,
+      "calls": 30,
+      "prompt_tokens": 41873,
+      "completion_tokens": 3728,
+      "truncated": 0,
+      "path": "outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/initial_skill/20261106T063003368359Z-35c7c4"
+    },
+    {
+      "phase": "development",
+      "seed": 0,
+      "condition": "selected",
+      "n": 30,
+      "em_percent": 66.66666666666666,
+      "f1_percent": 76.55555555555556,
+      "latency_mean_s": 0.9428344897336501,
+      "latency_median_s": 0.39476043849936104,
+      "calls": 30,
+      "prompt_tokens": 48143,
+      "completion_tokens": 1425,
+      "truncated": 0,
+      "path": "outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/selected_val/20261106T064230866151Z-e78842"
+    },
+    {
+      "phase": "development",
+      "seed": 42,
+      "condition": "no_skill",
+      "n": 30,
+      "em_percent": 50.0,
+      "f1_percent": 64.33333333333333,
+      "latency_mean_s": 1.7820615887338742,
+      "latency_median_s": 0.30786535649895086,
+      "calls": 30,
+      "prompt_tokens": 34523,
+      "completion_tokens": 3003,
+      "truncated": 0,
+      "path": "outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/no_skill/20261106T064307191834Z-c69e93"
+    },
+    {
+      "phase": "development",
+      "seed": 42,
+      "condition": "initial_skill",
+      "n": 30,
+      "em_percent": 66.66666666666666,
+      "f1_percent": 72.51559934318556,
+      "latency_mean_s": 1.7535900768001738,
+      "latency_median_s": 1.3508880890003638,
+      "calls": 30,
+      "prompt_tokens": 41873,
+      "completion_tokens": 2885,
+      "truncated": 0,
+      "path": "outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/initial_skill/20261106T064408575274Z-b459f4"
+    },
+    {
+      "phase": "development",
+      "seed": 42,
+      "condition": "selected",
+      "n": 30,
+      "em_percent": 66.66666666666666,
+      "f1_percent": 72.51559934318556,
+      "latency_mean_s": 1.7535565042668169,
+      "latency_median_s": 1.367527083000823,
+      "calls": 30,
+      "prompt_tokens": 41873,
+      "completion_tokens": 2885,
+      "truncated": 0,
+      "path": "outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/selected_val/20261106T065821369670Z-21dba9"
+    },
+    {
+      "phase": "development",
+      "seed": 127,
+      "condition": "no_skill",
+      "n": 30,
+      "em_percent": 50.0,
+      "f1_percent": 64.80952380952381,
+      "latency_mean_s": 1.0504446933329745,
+      "latency_median_s": 0.3073280544995214,
+      "calls": 30,
+      "prompt_tokens": 34523,
+      "completion_tokens": 1703,
+      "truncated": 0,
+      "path": "outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/no_skill/20261106T065921932441Z-a9715b"
+    },
+    {
+      "phase": "development",
+      "seed": 127,
+      "condition": "initial_skill",
+      "n": 30,
+      "em_percent": 56.666666666666664,
+      "f1_percent": 67.66666666666666,
+      "latency_mean_s": 1.2388217396669157,
+      "latency_median_s": 1.107176059500489,
+      "calls": 30,
+      "prompt_tokens": 41873,
+      "completion_tokens": 1973,
+      "truncated": 0,
+      "path": "outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/initial_skill/20261106T070001567054Z-b82a2c"
+    },
+    {
+      "phase": "development",
+      "seed": 127,
+      "condition": "selected",
+      "n": 30,
+      "em_percent": 56.666666666666664,
+      "f1_percent": 67.66666666666666,
+      "latency_mean_s": 1.239562239766504,
+      "latency_median_s": 1.1077407355005562,
+      "calls": 30,
+      "prompt_tokens": 41873,
+      "completion_tokens": 1973,
+      "truncated": 0,
+      "path": "outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/selected_val/20261106T071245266854Z-171a5f"
+    },
+    {
+      "phase": "test",
+      "seed": 0,
+      "condition": "no_skill",
+      "n": 50,
+      "em_percent": 64.0,
+      "f1_percent": 70.50922761449078,
+      "latency_mean_s": 1.5318320244601638,
+      "latency_median_s": 0.5303536600022198,
+      "calls": 50,
+      "prompt_tokens": 58006,
+      "completion_tokens": 4224,
+      "truncated": 0,
+      "path": "outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-0/no_skill/20261106T071343746553Z-fca096"
+    },
+    {
+      "phase": "test",
+      "seed": 0,
+      "condition": "initial_skill",
+      "n": 50,
+      "em_percent": 62.0,
+      "f1_percent": 71.71721611721613,
+      "latency_mean_s": 3.7223819734200516,
+      "latency_median_s": 1.7211023724976258,
+      "calls": 50,
+      "prompt_tokens": 70256,
+      "completion_tokens": 10603,
+      "truncated": 0,
+      "path": "outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-0/initial_skill/20261106T071508486445Z-7a47d3"
+    },
+    {
+      "phase": "test",
+      "seed": 0,
+      "condition": "selected",
+      "n": 50,
+      "em_percent": 64.0,
+      "f1_percent": 69.0,
+      "latency_mean_s": 1.8897131385798276,
+      "latency_median_s": 0.3421482425001159,
+      "calls": 50,
+      "prompt_tokens": 80706,
+      "completion_tokens": 5169,
+      "truncated": 0,
+      "path": "outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-0/original/20261106T071822575374Z-f92125"
+    },
+    {
+      "phase": "test",
+      "seed": 42,
+      "condition": "no_skill",
+      "n": 50,
+      "em_percent": 66.0,
+      "f1_percent": 73.53333333333333,
+      "latency_mean_s": 1.284546273920132,
+      "latency_median_s": 0.2951125019990286,
+      "calls": 50,
+      "prompt_tokens": 58006,
+      "completion_tokens": 3519,
+      "truncated": 0,
+      "path": "outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-42/no_skill/20261106T072005139762Z-0faf9a"
+    },
+    {
+      "phase": "test",
+      "seed": 42,
+      "condition": "initial_skill",
+      "n": 50,
+      "em_percent": 64.0,
+      "f1_percent": 69.77391304347826,
+      "latency_mean_s": 5.729482649960264,
+      "latency_median_s": 1.5528750345019944,
+      "calls": 50,
+      "prompt_tokens": 70256,
+      "completion_tokens": 16490,
+      "truncated": 1,
+      "path": "outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-42/initial_skill/20261106T072117446174Z-54fa69"
+    },
+    {
+      "phase": "test",
+      "seed": 42,
+      "condition": "selected",
+      "n": 50,
+      "em_percent": 64.0,
+      "f1_percent": 69.77391304347826,
+      "latency_mean_s": 5.7291005039003355,
+      "latency_median_s": 1.5507731115012575,
+      "calls": 50,
+      "prompt_tokens": 70256,
+      "completion_tokens": 16490,
+      "truncated": 1,
+      "path": "outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-42/original/20261106T072611981962Z-9204a3"
+    },
+    {
+      "phase": "test",
+      "seed": 127,
+      "condition": "no_skill",
+      "n": 50,
+      "em_percent": 64.0,
+      "f1_percent": 71.5939393939394,
+      "latency_mean_s": 2.65768974084036,
+      "latency_median_s": 0.2940678859995387,
+      "calls": 50,
+      "prompt_tokens": 58006,
+      "completion_tokens": 7569,
+      "truncated": 1,
+      "path": "outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-127/no_skill/20261106T073106455043Z-89e4fa"
+    },
+    {
+      "phase": "test",
+      "seed": 127,
+      "condition": "initial_skill",
+      "n": 50,
+      "em_percent": 62.0,
+      "f1_percent": 70.40460430506513,
+      "latency_mean_s": 3.0752894070201,
+      "latency_median_s": 1.426954503502202,
+      "calls": 50,
+      "prompt_tokens": 70256,
+      "completion_tokens": 8922,
+      "truncated": 0,
+      "path": "outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-127/initial_skill/20261106T073327465163Z-2a7404"
+    },
+    {
+      "phase": "test",
+      "seed": 127,
+      "condition": "selected",
+      "n": 50,
+      "em_percent": 62.0,
+      "f1_percent": 70.40460430506513,
+      "latency_mean_s": 3.0431736708003156,
+      "latency_median_s": 1.426854799499779,
+      "calls": 50,
+      "prompt_tokens": 70256,
+      "completion_tokens": 8922,
+      "truncated": 0,
+      "path": "outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-127/original/20261106T073609385877Z-edae89"
+    }
+  ],
+  "selected_skills": {
+    "0": {
+      "id": "g0001_i0000",
+      "origin": "mutation_other",
+      "generation": 1,
+      "parent_ids": [
+        "g0000_i0000"
+      ],
+      "sha256": "9a8ec90020a5d5ccc7c4c534efc8f5ee80607e330c969ea0623cc28e5553d1c8"
+    },
+    "42": {
+      "id": "g0000_i0000",
+      "origin": "initial_skill",
+      "generation": 0,
+      "parent_ids": [],
+      "sha256": "e9f28cf458bf8a6d61a858f9dbbeefd4a0d4a3c29f20caa1a7df4bd906851f21"
+    },
+    "127": {
+      "id": "g0000_i0000",
+      "origin": "initial_skill",
+      "generation": 0,
+      "parent_ids": [],
+      "sha256": "e9f28cf458bf8a6d61a858f9dbbeefd4a0d4a3c29f20caa1a7df4bd906851f21"
+    }
+  },
+  "aggregates": [
+    {
+      "phase": "development",
+      "condition": "no_skill",
+      "em_percent_mean": 53.333333333333336,
+      "em_percent_sample_sd": 5.773502691896257,
+      "f1_percent_mean": 66.96119929453262,
+      "f1_percent_sample_sd": 4.146046510764135,
+      "latency_mean_s_mean": 1.3531421752110975,
+      "latency_mean_s_sample_sd": 0.38179156935439723
+    },
+    {
+      "phase": "development",
+      "condition": "initial_skill",
+      "em_percent_mean": 58.888888888888886,
+      "em_percent_sample_sd": 6.938886664887103,
+      "f1_percent_mean": 67.94796072382279,
+      "f1_percent_sample_sd": 4.433689130376861,
+      "latency_mean_s_mean": 1.740027068488982,
+      "latency_mean_s_sample_sd": 0.4945633273845302
+    },
+    {
+      "phase": "development",
+      "condition": "selected",
+      "em_percent_mean": 63.33333333333333,
+      "em_percent_sample_sd": 5.773502691896254,
+      "f1_percent_mean": 72.2459405218026,
+      "f1_percent_sample_sd": 4.450575617795453,
+      "latency_mean_s_mean": 1.311984411255657,
+      "latency_mean_s_sample_sd": 0.41018443949592026
+    },
+    {
+      "phase": "test",
+      "condition": "no_skill",
+      "em_percent_mean": 64.66666666666667,
+      "em_percent_sample_sd": 1.1547005383792515,
+      "f1_percent_mean": 71.87883344725451,
+      "f1_percent_sample_sd": 1.5320500370075338,
+      "latency_mean_s_mean": 1.8246893464068854,
+      "latency_mean_s_sample_sd": 0.7319185770628999
+    },
+    {
+      "phase": "test",
+      "condition": "initial_skill",
+      "em_percent_mean": 62.666666666666664,
+      "em_percent_sample_sd": 1.1547005383792515,
+      "f1_percent_mean": 70.63191115525318,
+      "f1_percent_sample_sd": 0.991391956900279,
+      "latency_mean_s_mean": 4.175718010133472,
+      "latency_mean_s_sample_sd": 1.3839510881366364
+    },
+    {
+      "phase": "test",
+      "condition": "selected",
+      "em_percent_mean": 63.333333333333336,
+      "em_percent_sample_sd": 1.1547005383792515,
+      "f1_percent_mean": 69.72617244951446,
+      "f1_percent_sample_sd": 0.7035180784357212,
+      "latency_mean_s_mean": 3.553995771093493,
+      "latency_mean_s_sample_sd": 1.9700071697475208
+    }
+  ],
+  "usage": {
+    "development": {
+      "calls": 1266,
+      "predictions": 1230,
+      "optimizer_calls": 36,
+      "retries": 0,
+      "truncated": 5,
+      "prompt_tokens": 2316795,
+      "completion_tokens": 138620,
+      "batch_elapsed_s": 2656.981109581
+    },
+    "test": {
+      "calls": 450,
+      "predictions": 450,
+      "optimizer_calls": 0,
+      "retries": 0,
+      "truncated": 3,
+      "prompt_tokens": 606004,
+      "completion_tokens": 81908,
+      "batch_elapsed_s": 1511.2299147759986
+    }
+  },
+  "paired_em": [
+    {
+      "phase": "development",
+      "seed": 0,
+      "baseline": "no_skill",
+      "better": 2,
+      "worse": 0,
+      "both_correct": 18,
+      "both_wrong": 10
+    },
+    {
+      "phase": "development",
+      "seed": 0,
+      "baseline": "initial_skill",
+      "better": 5,
+      "worse": 1,
+      "both_correct": 15,
+      "both_wrong": 9
+    },
+    {
+      "phase": "development",
+      "seed": 42,
+      "baseline": "no_skill",
+      "better": 5,
+      "worse": 0,
+      "both_correct": 15,
+      "both_wrong": 10
+    },
+    {
+      "phase": "development",
+      "seed": 42,
+      "baseline": "initial_skill",
+      "better": 0,
+      "worse": 0,
+      "both_correct": 20,
+      "both_wrong": 10
+    },
+    {
+      "phase": "development",
+      "seed": 127,
+      "baseline": "no_skill",
+      "better": 2,
+      "worse": 0,
+      "both_correct": 15,
+      "both_wrong": 13
+    },
+    {
+      "phase": "development",
+      "seed": 127,
+      "baseline": "initial_skill",
+      "better": 0,
+      "worse": 0,
+      "both_correct": 17,
+      "both_wrong": 13
+    },
+    {
+      "phase": "test",
+      "seed": 0,
+      "baseline": "no_skill",
+      "better": 3,
+      "worse": 3,
+      "both_correct": 29,
+      "both_wrong": 15
+    },
+    {
+      "phase": "test",
+      "seed": 0,
+      "baseline": "initial_skill",
+      "better": 4,
+      "worse": 3,
+      "both_correct": 28,
+      "both_wrong": 15
+    },
+    {
+      "phase": "test",
+      "seed": 42,
+      "baseline": "no_skill",
+      "better": 1,
+      "worse": 2,
+      "both_correct": 31,
+      "both_wrong": 16
+    },
+    {
+      "phase": "test",
+      "seed": 42,
+      "baseline": "initial_skill",
+      "better": 0,
+      "worse": 0,
+      "both_correct": 32,
+      "both_wrong": 18
+    },
+    {
+      "phase": "test",
+      "seed": 127,
+      "baseline": "no_skill",
+      "better": 2,
+      "worse": 3,
+      "both_correct": 29,
+      "both_wrong": 16
+    },
+    {
+      "phase": "test",
+      "seed": 127,
+      "baseline": "initial_skill",
+      "better": 0,
+      "worse": 0,
+      "both_correct": 31,
+      "both_wrong": 19
+    }
+  ],
+  "device_wide_sampled_peak_mib": 21499.0,
+  "model_fingerprint_sha256": "4ad832a15dda3d813ae76cf3c35204f0c8a358594c2858677752ddb3e49b0f69",
+  "files_preserved": 12343,
+  "limitations": [
+    "Validation selects skills; development scores are selection-biased.",
+    "The same 50 fixed test examples are reused across seeds, not 150 independent examples.",
+    "Only member A conditions; B improved selector/ablation are not included.",
+    "Test failures are final descriptive analysis and must not feed method development.",
+    "GPU samples are device-wide, not exclusive kernel time; local model source revision is unverified."
+  ]
+}

@@ -1,5 +1,9 @@
 # SearchQA 四策略开发材料恢复
 
+2026-12-05 更新。四组新增开发结果的完整 evolution/validation 目录现已在旧仓库中找到，并集中到 [初步探索](../outputs/exploration/README.md)。八份运行摘要为 completed，来源文件齐全。23/30、22/30 等指标待 C 重新核对。当前文件位置见[共享索引](../outputs/exploration/summary/index.json)。
+
+以下保留 2026-12-04 部分恢复时的检查结论和历史路径，缺件描述对应当时状态。
+
 2026-12-04 收到 `GraphSkill_B_SearchQA_DevAblation_Partial.zip`。当前状态为**部分证据恢复**：四策略实现和历史入口已找到，旧四组成绩可逐题重算；新增四组只有摘要与派生训练轨迹，尚不能独立验证组合策略的 23/30、22/30。
 
 ## 文件位置与来源

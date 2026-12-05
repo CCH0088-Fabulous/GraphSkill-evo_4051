@@ -40,7 +40,7 @@ def load_pilot_configs(overrides: list[str] | None = None) -> dict[str, dict[str
 
 def run_pilots(overrides: list[str] | None = None) -> Path:
     configs = load_pilot_configs(overrides)
-    report = RunStore(PROJECT_ROOT / "outputs/pilot-check")
+    report = RunStore(resolve_path(configs[_DATASETS[0]]["experiment"]["output_root"]) / "pilot-check")
     results: list[dict[str, Any]] = []
     started = time.perf_counter()
     server_stopped = False

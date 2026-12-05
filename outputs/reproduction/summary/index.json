@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-05T06:39:19.088189+00:00",
+  "group": "reproduction",
+  "result_root_config": "experiment.output_root",
+  "owner": "member_a",
+  "files": [
+    {
+      "summary_path": "outputs/reproduction/summary/hotpotqa/audit-results.json",
+      "raw_path": "outputs/reproduction/reports/linux-audit/20261106T031855Z/audit-results.json",
+      "owner": "member_a",
+      "dataset": "hotpotqa",
+      "split_scope": [
+        "validation",
+        "heldout_test"
+      ],
+      "stage": "audited_member_a_results",
+      "bytes": 12005,
+      "sha256": "51695585621f101d1fabf8f9ffb690ddb38db57ece63ac5f1ff2809fe627c1a7",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-test.zip",
+        "member": "outputs/reports/linux-audit/20261106T031855Z/audit-results.json",
+        "manifest_member": "_handoff/results-test.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/hotpotqa/development-summary.json",
+      "raw_path": "outputs/reproduction/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/summary.json",
+      "owner": "member_a",
+      "dataset": "hotpotqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "development_batch_summary",
+      "bytes": 104059,
+      "sha256": "1165f54e5ed52d602dc564fc71db7fc8816fcf3e2b771c80278472ed43f21227",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-dev.zip",
+        "member": "outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/summary.json",
+        "manifest_member": "_handoff/results-dev.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/hotpotqa/graphs/seed-0.mmd",
+      "raw_path": "outputs/reproduction/reports/lineage-linux-dev/20261106T031702Z/seed-0.mmd",
+      "owner": "member_a",
+      "dataset": "hotpotqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "development_lineage_graph",
+      "bytes": 1144,
+      "sha256": "94dc447788bf2bada2f92a5744d9c57ee378eefdf91188afedc850d14fd6018e",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-dev.zip",
+        "member": "outputs/reports/lineage-linux-dev/20261106T031702Z/seed-0.mmd",
+        "manifest_member": "_handoff/results-dev.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/hotpotqa/graphs/seed-127.mmd",
+      "raw_path": "outputs/reproduction/reports/lineage-linux-dev/20261106T031702Z/seed-127.mmd",
+      "owner": "member_a",
+      "dataset": "hotpotqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "development_lineage_graph",
+      "bytes": 1137,
+      "sha256": "7ca6702498234f602e56e18998b0c53f9f15709cfe87554b7b36dac3ace71030",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-dev.zip",
+        "member": "outputs/reports/lineage-linux-dev/20261106T031702Z/seed-127.mmd",
+        "manifest_member": "_handoff/results-dev.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/hotpotqa/graphs/seed-42.mmd",
+      "raw_path": "outputs/reproduction/reports/lineage-linux-dev/20261106T031702Z/seed-42.mmd",
+      "owner": "member_a",
+      "dataset": "hotpotqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "development_lineage_graph",
+      "bytes": 1150,
+      "sha256": "b58f8187359af548c6ca3a1e97b1494d2f8c6d744b0bd7db13db6ff281a4262d",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-dev.zip",
+        "member": "outputs/reports/lineage-linux-dev/20261106T031702Z/seed-42.mmd",
+        "manifest_member": "_handoff/results-dev.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/hotpotqa/heldout-summary.json",
+      "raw_path": "outputs/reproduction/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/summary.json",
+      "owner": "member_a",
+      "dataset": "hotpotqa",
+      "split_scope": [
+        "heldout_test"
+      ],
+      "stage": "heldout_batch_summary",
+      "bytes": 14924,
+      "sha256": "212168c54a3120832d208a44e377b9aede4f32a1c76a9c6d0a0de30d647d2223",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-test.zip",
+        "member": "outputs/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/summary.json",
+        "manifest_member": "_handoff/results-test.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/searchqa/aggregate.csv",
+      "raw_path": "outputs/reproduction/reports/searchqa-linux/20261106T074952Z/aggregate.csv",
+      "owner": "member_a",
+      "dataset": "searchqa",
+      "split_scope": [
+        "validation",
+        "heldout_test"
+      ],
+      "stage": "audited_member_a_results",
+      "bytes": 923,
+      "sha256": "b1a052c0930c5d18f2dd3e2997d44a8f67421f6a75b540f2e6d4e558c753affa",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-test.zip",
+        "member": "outputs/reports/searchqa-linux/20261106T074952Z/aggregate.csv",
+        "manifest_member": "_handoff/results-test.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/searchqa/audit-results.json",
+      "raw_path": "outputs/reproduction/reports/searchqa-linux/20261106T074952Z/audit-results.json",
+      "owner": "member_a",
+      "dataset": "searchqa",
+      "split_scope": [
+        "validation",
+        "heldout_test"
+      ],
+      "stage": "audited_member_a_results",
+      "bytes": 16009,
+      "sha256": "b1f1a05061b42842145edc7105d9c3c1c894f36b9adf4d08e27afa1d05361b5a",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-test.zip",
+        "member": "outputs/reports/searchqa-linux/20261106T074952Z/audit-results.json",
+        "manifest_member": "_handoff/results-test.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/searchqa/development-summary.json",
+      "raw_path": "outputs/reproduction/linux-transformers/formal/20261106T062905782349Z-a93345/summary.json",
+      "owner": "member_a",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "development_batch_summary",
+      "bytes": 99685,
+      "sha256": "1488e82c1db9f848c8fd05ff945026ce2970b32ddb3a48233b6123032dcf51d3",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-dev.zip",
+        "member": "outputs/linux-transformers/formal/20261106T062905782349Z-a93345/summary.json",
+        "manifest_member": "_handoff/results-dev.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/searchqa/graphs/seed-0-lineage.mmd",
+      "raw_path": "outputs/reproduction/reports/searchqa-linux/20261106T074952Z/seed-0-lineage.mmd",
+      "owner": "member_a",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "development_skill_graph",
+      "bytes": 1144,
+      "sha256": "63dc8f2599209cc3afa029aaaa5f742d99cc5ed78d9ded0a1dbae0b6e8e8b721",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-dev.zip",
+        "member": "outputs/reports/searchqa-linux/20261106T074952Z/seed-0-lineage.mmd",
+        "manifest_member": "_handoff/results-dev.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/searchqa/graphs/seed-0-selected.mmd",
+      "raw_path": "outputs/reproduction/reports/searchqa-linux/20261106T074952Z/seed-0-selected.mmd",
+      "owner": "member_a",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "development_skill_graph",
+      "bytes": 2317,
+      "sha256": "5c14d10a56e194d221f2dbf1965efad636ea29c6098a967f63a2549478faa890",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-dev.zip",
+        "member": "outputs/reports/searchqa-linux/20261106T074952Z/seed-0-selected.mmd",
+        "manifest_member": "_handoff/results-dev.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/searchqa/graphs/seed-127-lineage.mmd",
+      "raw_path": "outputs/reproduction/reports/searchqa-linux/20261106T074952Z/seed-127-lineage.mmd",
+      "owner": "member_a",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "development_skill_graph",
+      "bytes": 1133,
+      "sha256": "2f7e2b1a8dade69d7bcf0dad918977101731eb22fae45d4b7aa20df1a05acbfd",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-dev.zip",
+        "member": "outputs/reports/searchqa-linux/20261106T074952Z/seed-127-lineage.mmd",
+        "manifest_member": "_handoff/results-dev.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/searchqa/graphs/seed-127-selected.mmd",
+      "raw_path": "outputs/reproduction/reports/searchqa-linux/20261106T074952Z/seed-127-selected.mmd",
+      "owner": "member_a",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "development_skill_graph",
+      "bytes": 1248,
+      "sha256": "b1dbfa023707abb27aaaa47b48d30e897afa478acd16ccd13de86c63d27f099c",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-dev.zip",
+        "member": "outputs/reports/searchqa-linux/20261106T074952Z/seed-127-selected.mmd",
+        "manifest_member": "_handoff/results-dev.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/searchqa/graphs/seed-42-lineage.mmd",
+      "raw_path": "outputs/reproduction/reports/searchqa-linux/20261106T074952Z/seed-42-lineage.mmd",
+      "owner": "member_a",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "development_skill_graph",
+      "bytes": 1150,
+      "sha256": "268a25d40e74dfcf3e602fb8ad89c8240c22012d26a85029391e7b71ef5c63fa",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-dev.zip",
+        "member": "outputs/reports/searchqa-linux/20261106T074952Z/seed-42-lineage.mmd",
+        "manifest_member": "_handoff/results-dev.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/searchqa/graphs/seed-42-selected.mmd",
+      "raw_path": "outputs/reproduction/reports/searchqa-linux/20261106T074952Z/seed-42-selected.mmd",
+      "owner": "member_a",
+      "dataset": "searchqa",
+      "split_scope": [
+        "train",
+        "validation"
+      ],
+      "stage": "development_skill_graph",
+      "bytes": 1248,
+      "sha256": "b1dbfa023707abb27aaaa47b48d30e897afa478acd16ccd13de86c63d27f099c",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-dev.zip",
+        "member": "outputs/reports/searchqa-linux/20261106T074952Z/seed-42-selected.mmd",
+        "manifest_member": "_handoff/results-dev.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/searchqa/heldout-summary.json",
+      "raw_path": "outputs/reproduction/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/summary.json",
+      "owner": "member_a",
+      "dataset": "searchqa",
+      "split_scope": [
+        "heldout_test"
+      ],
+      "stage": "heldout_batch_summary",
+      "bytes": 14721,
+      "sha256": "50771b47afb39f8e12d83fa15ee8ca17968cb826187e9a1e3444680d92bf14d2",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-test.zip",
+        "member": "outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/summary.json",
+        "manifest_member": "_handoff/results-test.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/searchqa/paired-em.csv",
+      "raw_path": "outputs/reproduction/reports/searchqa-linux/20261106T074952Z/paired-em.csv",
+      "owner": "member_a",
+      "dataset": "searchqa",
+      "split_scope": [
+        "validation",
+        "heldout_test"
+      ],
+      "stage": "audited_member_a_results",
+      "bytes": 465,
+      "sha256": "fed74809ddaf24c1259db7367776a2f5b61ee601c46dfb65e4f6c2609f5633f5",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-test.zip",
+        "member": "outputs/reports/searchqa-linux/20261106T074952Z/paired-em.csv",
+        "manifest_member": "_handoff/results-test.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    },
+    {
+      "summary_path": "outputs/reproduction/summary/searchqa/per-seed.csv",
+      "raw_path": "outputs/reproduction/reports/searchqa-linux/20261106T074952Z/per-seed.csv",
+      "owner": "member_a",
+      "dataset": "searchqa",
+      "split_scope": [
+        "validation",
+        "heldout_test"
+      ],
+      "stage": "audited_member_a_results",
+      "bytes": 4349,
+      "sha256": "c5de54eaacf0db49f3e8ce295945524af07e70aac0b24ff062dd26d636e3a24b",
+      "source": {
+        "kind": "zip_member",
+        "archive_original_path": "/home/user01/graphskill-b-1127/results-test.zip",
+        "member": "outputs/reports/searchqa-linux/20261106T074952Z/per-seed.csv",
+        "manifest_member": "_handoff/results-test.manifest.json"
+      },
+      "verification_scope": {
+        "copy_integrity": "embedded_handoff_sha256_and_byte_exact_copy",
+        "metrics": "prior_member_a_audit_passed_metrics_not_rerun_during_this_copy"
+      },
+      "heldout_feedback_to_method_development_allowed": false
+    }
+  ],
+  "selected_source_file_count": 18,
+  "selected_source_bytes": 278811
+}

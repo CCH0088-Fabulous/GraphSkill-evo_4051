@@ -1,0 +1,1118 @@
+{
+  "status": "completed",
+  "runs": [
+    {
+      "dataset": "searchqa",
+      "seed": 0,
+      "condition": "no_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/no_skill/20261106T062918552938Z-36856c",
+      "status": "completed",
+      "summary": {
+        "condition": "no_skill",
+        "dataset": "searchqa",
+        "split": "val",
+        "n": 30,
+        "em": 0.6,
+        "f1": 0.7174074074074074,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 30,
+          "completed_calls": 30,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 34523,
+          "completion_tokens": 1991,
+          "charged_completion_tokens": 1991,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 36.78298702300526,
+          "by_role": {
+            "target": {
+              "calls": 30,
+              "prompt_tokens": 34523,
+              "completion_tokens": 1991,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 1991
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T062918552938Z-36856c",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 30,
+        "error": null
+      }
+    },
+    {
+      "dataset": "searchqa",
+      "seed": 0,
+      "condition": "initial_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/initial_skill/20261106T063003368359Z-35c7c4",
+      "status": "completed",
+      "summary": {
+        "condition": "initial_skill",
+        "dataset": "searchqa",
+        "split": "val",
+        "n": 30,
+        "em": 0.5333333333333333,
+        "f1": 0.6366161616161616,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 30,
+          "completed_calls": 30,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 41873,
+          "completion_tokens": 3728,
+          "charged_completion_tokens": 3728,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 66.7913969140136,
+          "by_role": {
+            "target": {
+              "calls": 30,
+              "prompt_tokens": 41873,
+              "completion_tokens": 3728,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 3728
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T063003368359Z-35c7c4",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 30,
+        "error": null
+      }
+    },
+    {
+      "dataset": "searchqa",
+      "seed": 0,
+      "condition": "original",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/original/20261106T063118133836Z-3fd381",
+      "status": "completed",
+      "summary": {
+        "out_root": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/original/20261106T063118133836Z-3fd381/upstream",
+        "population_size": 2,
+        "generations": 3,
+        "best": {
+          "id": "g0001_i0000",
+          "origin": "mutation_other",
+          "parent_ids": [
+            "g0000_i0000"
+          ],
+          "generation": 1,
+          "hash": "9a8ec90020a5d5cc",
+          "skill_len": 2103,
+          "train_hard": 0.8,
+          "train_soft": 0.8266666666666667,
+          "val_hard": 0.6666666666666666,
+          "val_soft": 0.7655555555555555,
+          "rank_score": 0.6666666666666666,
+          "survivor_score": 0.6666666666666666,
+          "train_eval_dir": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/original/20261106T063118133836Z-3fd381/upstream/generations/generation_0003/evaluations/g0001_i0000/eval_train",
+          "val_eval_dir": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/original/20261106T063118133836Z-3fd381/upstream/generations/generation_0001/evaluations/g0001_i0000/eval_val",
+          "train_examples": [
+            {
+              "id": "760a703c4a2e4ffdaf30f3e6d61b4a89",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.0,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted 'Dahlonega' but expected ['Denver']",
+              "task": "$20 gold coins were a specialty of this mint whose mark is a \"D\"",
+              "trajectory_snippet": "[agent] Based on the context provided, specifically the passage from \"[PAR] $20 gold coins were a specialty of this mint whose mark is a \"D\" ...\", the text describes a mint associated with the \"D\" mark. Other passages in the context confirm that \"D\" stands for the **Dahlonega** mint (located in Georgia), which was known for minting gold coins only between 1838 and 1861.\n\n<answer>Dahlonega</answer>\n\n[system] [EVALUATION RESULT]\nQuestion: $20 gold coins were a specialty of this mint whose mark is a \"D\"\nPredicted answer: 'Dahlonega'\nGold answers: ['Denver']\nExact Match: 0.0\nF1: 0.0000"
+            },
+            {
+              "id": "3c93b5a9314a453c98d709447a0d9272",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.4,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted 'Devereux Tower' but expected ['Tower of London']",
+              "task": "One of the buildings at this British site is named for Robert Devereux, held there before his 1601 execution",
+              "trajectory_snippet": "[agent] Based on the context provided, specifically the passage from \"GO BRITANNIA! Travel Guide: London's East End - Tower of London,\" it states: \"The **Devereux Tower** is named after its most famous prisoner Robert Devereux, Earl of Essex, who was held there before his execution for treason in 1601.\"\n\n<answer>Devereux Tower</answer>\n\n[system] [EVALUATION RESULT]\nQuestion: One of the buildings at this British site is named for Robert Devereux, held there before his 1601 execution\nPredicted answer: 'Devereux Tower'\nGold answers: ['Tower of London']\nExact Match: 0.0\nF1: 0.4000"
+            },
+            {
+              "id": "278992dfba6a4d959973da300131fd4a",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.0,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted 'Capital Cities' but expected ['Minsk']",
+              "task": "Minsk,Monrovia,Manama",
+              "trajectory_snippet": "[agent] Based on the provided context, the cities **Minsk**, **Monrovia**, and **Manama** are identified as capital cities of their respective countries (Belarus, Liberia, and Bahrain) and are frequently listed together in documents regarding air distances, time zones, and diplomatic missions.\n\n<answer>Capital Cities</answer>\n\n[system] [EVALUATION RESULT]\nQuestion: Minsk,Monrovia,Manama\nPredicted answer: 'Capital Cities'\nGold answers: ['Minsk']\nExact Match: 0.0\nF1: 0.0000"
+            }
+          ],
+          "val_examples": [],
+          "train_reflection_context": "### Trajectory 1 (id=760a703c4a2e4ffdaf30f3e6d61b4a89)\nTask: $20 gold coins were a specialty of this mint whose mark is a \"D\"\nTask type: qa\nFailure reason: EM=0: predicted 'Dahlonega' but expected ['Denver']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# Question Answering Skill\n\n## Global Guidance\n\n### General Principles\n1. **Direct Answer Extraction**: The goal is to extract the specific entity, fact, or answer explicitly supported by the provided context. Avoid answering with titles, roles, or descriptive phrases (e.g., do not answer \"Sultan of Brunei\" for \"Sultan Haji Hassanal Bolkiah\"; do not answer a location for a person's name). Match the grammatical category and specificity of the gold standard.\n2. **Conciseness**: Answers must be short phrases or single words. Do not include explanations, full sentences, or extra details inside the `<answer>` tags.\n3. **Context Adherence**: Base your reasoning and final answer strictly on the provided `CONTEXT`. If the context contains multiple potential answers, select the one that most directly completes the question or matches the expected entity type.\n4. **Token Efficiency**: Prioritize brevity in the reasoning trace to ensure the final answer is generated within the output limit. If the context is long, summarize relevant facts briefly before extracting the answer.\n\n### Graph-structured Skill Execution Guide\nThis skill represents task-solving workflows as graphs of reusable subtask nodes.\n\n- The **Global Guidance** section contains instructions that apply across all nodes and workflows.\n- The **Node Lists** section defines the available nodes. Each node represents one execution step and lists the instructions to follow while performing that step.\n- The **Task Graphs** section describes the workflow needed to solve each task type. Each task type appears as a subsection with a **Use when** condition and a numbered **Workflow**.\n- In a numbered workflow, each item is a node to execute in order: `1. A 2. B 3. C` means complete node `A`, then node `B`, then node `C`.\n- Before solving a task, first identify the most relevant task type in **Task Graphs** using its **Use when** description. Then execute its **Workflow** from top to bottom.\n- When executing a node, apply and follow the instructions under that node in **Node Lists**.\n\n---\n\n## Node Lists\n\n\n\n---\n\n## Task Graphs\n\n## Task Format\nYou will receive a CONTEXT containing document passages and a QUESTION.\nRead the context carefully and answer the question based on the information provided.\n\n## Answer Format\nThink step by step, then provide your final answer inside <answer>...</answer> tags.\nKeep your answer concise — typically a few words or a short phrase.\nDo not repeat the question. Do not include unnecessary explanation in the answer tags.\n\nExample:\n<answer>Abraham Lincoln</answer>\n\n#### Target User Prompt\n## Context\n[DOC] [TLE] J! Archive - Show #4246, aired 2003-02-03 [PAR] $20 gold coins were a specialty of this mint whose mark is a \"D\" ... If you like to \nroll your own coins, you know there are this many pennies in a standard roll... [DOC] [TLE] Mint Marks: Those Small Letters On U.S. Coins - The US Coin Guide [PAR] The only coins minted before 1979 to carry a mark from the Philadelphia mint are \nJefferson ... D  Dahlonega, Georgia (gold coins only 1838-1861) ... other mints \neither closed down a long time ago or only make gold and specialty coins. ... I'm \ngoing to cover the most common coins that were ever in circulation, starting with... [DOC] [TLE] 1850-1907 Liberty Head $20 | NGC [PAR] Specialty Services ... America's largest circulating gold coin was the double eagle \nor $20 piece, ... Longacre, whose initials JBL appear on Liberty's neck, survived \nthe ... name appears above, the denomination expressed as TWENTY D. below. \nThe Type 1 (or No Motto) double eagles were struck at the Philadelphia Mint... [DOC] [TLE] Gold dollar - Wikipedia [PAR] The gold dollar or gold one-dollar piece is a gold coin that was struck as a \nregular issue by the United States Bureau of the Mint from 1849 to 1889. The coin \nhad three types over its lifetime, all designed by Mint Chief ... In its early years, \nsilver coins were being hoarded or exported, and the gold dollar ..... The 1861-D \ndollar. [DOC] [TLE] Iccoin - International Coins and Currency [PAR] Coin mintmarks began in Ancient Greece, as a sort of signature for the official ... \nThese \"Magistrate Marks\" identified each coin's producer, so if a coin's silver or \ngold ... (\"S\") produced some gold coins, but silver dollars became its chief \nspecialty. ... are the initial 1932-D and 1932-S releases, whose mintages were \nless than... [DOC] [TLE] GOLD DOUBLE EAGLE: $20 Liberty Head Double Eagle Gold Coins [PAR] $20 Liberty US Mint Gold Double Eagle | Polished or Cleaned .... Liberty Head \nDouble Eagles were minted in three slight variations from 1849 through 1907 in... [DOC] [TLE] $20 ST. GAUDENS GOLD DOUBLE EAGLES: 1907-1933 Gold ... [PAR] Specialty Silver .... $20 Saint Gaudens PCGS MS62 | US Mint Gold Double Eagle \n... In comparison, he felt American coins were altogether bland and unworthy of \nour ... Saint-Gaudens was a colossal figure in the fine arts world whose influence \n... San Francisco (S mintmark), and Denver (D), are composed of .90% gold... [DOC] [TLE] The Rarest 20th Century, Regular U.S. Coins: 1927-D Saint ... [PAR] Apr 2, 2014 ... Double Eagles are U.S. $20 gold coins, and regular issues were minted from \n1850 to 1933. ... The 1927-Denver Mint issue is the rarest Saint. [DOC] [TLE] 1913 $20 Gold | eBay [PAR] 1913 -D GOLD UNITED STATES $20 SAINT GAUDENS DOUBLE EAGLE COIN \nNGC MINT STATE 62. $1,785.00. Buy It Now. Free Shipping. CERTIFIED BY... [DOC] [TLE] Recent Articles - Solid Rock Rarities LLC [PAR] Generic or common date, lower grade US pre-1933 $20 gold coins can be a ..... \nnicer PC\n\n[agent] Based on the context provided, specifically the passage from \"[PAR] $20 gold coins were a specialty of this mint whose mark is a \"D\" ...\", the text describes a mint associated with the \"D\" mark. Other passages in the context confirm that \"D\" stands for the **Dahlonega** mint (located in Georgia), which was known for minting gold coins only between 1838 and 1861.\n\n<answer>Dahlonega</answer>\n\n[verification] [EVALUATION RESULT]\nQuestion: $20 gold coins were a specialty of this mint whose mark is a \"D\"\nPredicted answer: 'Dahlonega'\nGold answers: ['Denver']\nExact Match: 0.0\nF1: 0.0000\n\n---\n\n### Trajectory 2 (id=3c93b5a9314a453c98d709447a0d9272)\nTask: One of the buildings at this British site is named for Robert Devereux, held there before his 1601 execution\nTask type: qa\nFailure reason: EM=0: predicted 'Devereux Tower' but expected ['Tower of London']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# Question Answering Skill\n\n## Global Guidance\n\n### General Principles\n1. **Direct Answer Extraction**: The goal is to extract the specific entity, fact, or answer explicitly supported by the provided context. Avoid answering with titles, roles, or descriptive phrases (e.g., do not answer \"Sultan of Brunei\" for \"Sultan Haji Hassanal Bolkiah\"; do not answer a location for a person's name). Match the grammatical category and specificity of the gold standard.\n2. **Conciseness**: Answers must be short phrases or single words. Do not include explanations, full sentences, or extra details inside the `<answer>` tags.\n3. **Context Adherence**: Base your reasoning and final answer strictly on the provided `CONTEXT`. If the context contains multiple potential answers, select the one that most directly completes the question or matches the expected entity type.\n4. **Token Efficiency**: Prioritize brevity in the reasoning trace to ensure the final answer is generated within the output limit. If the context is long, summarize relevant facts briefly before extracting the answer.\n\n### Graph-structured Skill Execution Guide\nThis skill represents task-solving workflows as graphs of reusable subtask nodes.\n\n- The **Global Guidance** section contains instructions that apply across all nodes and workflows.\n- The **Node Lists** section defines the available nodes. Each node represents one execution step and lists the instructions to follow while performing that step.\n- The **Task Graphs** section describes the workflow needed to solve each task type. Each task type appears as a subsection with a **Use when** condition and a numbered **Workflow**.\n- In a numbered workflow, each item is a node to execute in order: `1. A 2. B 3. C` means complete node `A`, then node `B`, then node `C`.\n- Before solving a task, first identify the most relevant task type in **Task Graphs** using its **Use when** description. Then execute its **Workflow** from top to bottom.\n- When executing a node, apply and follow the instructions under that node in **Node Lists**.\n\n---\n\n## Node Lists\n\n\n\n---\n\n## Task Graphs\n\n## Task Format\nYou will receive a CONTEXT containing document passages and a QUESTION.\nRead the context carefully and answer the question based on the information provided.\n\n## Answer Format\nThink step by step, then provide your final answer inside <answer>...</answer> tags.\nKeep your answer concise — typically a few words or a short phrase.\nDo not repeat the question. Do not include unnecessary explanation in the answer tags.\n\nExample:\n<answer>Abraham Lincoln</answer>\n\n#### Target User Prompt\n## Context\n[DOC] [TLE] Robert Devereux, 2nd Earl of Essex - Wikipedia [PAR] Robert Devereux, 2nd Earl of Essex, KG, PC was an English nobleman and a \nfavourite of ... His father died in 1576, and the new Earl of Essex became a ward \nof Lord ... On one occasion during a heated Privy Council debate on the \nproblems in Ireland, .... On 19 February 1601, Essex was tried before his peers \non charges of... [DOC] [TLE] The Execution of the Earl of Essex | History Today [PAR] Robert Devereux, second Earl of Essex, was thirty-four years old when his head \n... Robert Devereux was beheaded at the Tower of London on February 25th, \n1601 ... One day in 1598 the Queen refused a request of his and he turned his \nback on ... He surrendered and was imprisoned in the Tower of London before \nbeing... [DOC] [TLE] The Elizabeth Files  The Execution of Robert Devereux, 2nd Earl of ... [PAR] Feb 25, 2010 ... The Execution of Robert Devereux, 2nd Earl of Essex :The Elizabeth Files ... On \nthis day in history, 25th February 1601, one-time royal favourite Robert Devereux, \n2nd ... Essex first caught the Queen's attention in 1584 when his stepfather ... \nRaleigh and their associates impeached and himself named Lord... [DOC] [TLE] The Tower of London in the Tudor era. - English Monarchs [PAR] He had two of his famous six wives executed on Tower Green, along with many ... \nthe powerful Holy Roman Emperor and King of Spain held him in his power. ... \nIronically, she had spent the night before her coronation there also, when at the ... \nRobert Devereux, Earl of Essex, 25 Feb, 1601, executed on orders of Elizabeth I. [DOC] [TLE] The Tower of London - Haunted Castles and Hotels [PAR] The Tower of London is included in our 16 days \"Best Castles of Britain and \nIreland\" tour. ... before William the Conqueror chose this site to build the Tower of \nLondon. ... Prisoners held in the Tower who were condemned to death and were \nexecuted here were royalty. ... Robert Devereux, Earl of Essex, February 25, \n1601. [DOC] [TLE] Death of Queen Elizabeth I - Elizabethan Era [PAR] Visit this site dedicated to providing information about Death of Queen ... the \ndeath of Robert Devereux (1566-1601), Earl of Essex who was executed on ... \nShe had still not named James as her successor but she made a sign to Robert \nCecil and ... The cause of the death of Queen Elizabeth was not confirmed as \nthere was... [DOC] [TLE] GO BRITANNIA! Travel Guide: London's East End - Tower of London ... [PAR] Britain & England ... William the Conqueror chose the same site as Claudius, the \nRoman ... its name from the fact that in 1240 Henry III had the building \nwhitewashed ! ... The Devereux Tower is named after its most famous prisoner \nRobert Devereux, Earl of Essex, who was held there before his execution for \ntreason in 1601. [DOC] [TLE] Tower of London - Timeline | Facebook [PAR] London EC3N 4AB ... Today in 1601: Robert Devereux, Earl of Essex, is \nexecuted at the Tower. ... It has always been one of great hono\n\n[agent] Based on the context provided, specifically the passage from \"GO BRITANNIA! Travel Guide: London's East End - Tower of London,\" it states: \"The **Devereux Tower** is named after its most famous prisoner Robert Devereux, Earl of Essex, who was held there before his execution for treason in 1601.\"\n\n<answer>Devereux Tower</answer>\n\n[verification] [EVALUATION RESULT]\nQuestion: One of the buildings at this British site is named for Robert Devereux, held there before his 1601 execution\nPredicted answer: 'Devereux Tower'\nGold answers: ['Tower of London']\nExact Match: 0.0\nF1: 0.4000\n\n---\n\n### Trajectory 3 (id=278992dfba6a4d959973da300131fd4a)\nTask: Minsk,Monrovia,Manama\nTask type: qa\nFailure reason: EM=0: predicted 'Capital Cities' but expected ['Minsk']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# Question Answering Skill\n\n## Global Guidance\n\n### General Principles\n1. **Direct Answer Extraction**: The goal is to extract the specific entity, fact, or answer explicitly supported by the provided context. Avoid answering with titles, roles, or descriptive phrases (e.g., do not answer \"Sultan of Brunei\" for \"Sultan Haji Hassanal Bolkiah\"; do not answer a location for a person's name). Match the grammatical category and specificity of the gold standard.\n2. **Conciseness**: Answers must be short phrases or single words. Do not include explanations, full sentences, or extra details inside the `<answer>` tags.\n3. **Context Adherence**: Base your reasoning and final answer strictly on the provided `CONTEXT`. If the context contains multiple potential answers, select the one that most directly completes the question or matches the expected entity type.\n4. **Token Efficiency**: Prioritize brevity in the reasoning trace to ensure the final answer is generated within the output limit. If the context is long, summarize relevant facts briefly before extracting the answer.\n\n### Graph-structured Skill Execution Guide\nThis skill represents task-solving workflows as graphs of reusable subtask nodes.\n\n- The **Global Guidance** section contains instructions that apply across all nodes and workflows.\n- The **Node Lists** section defines the available nodes. Each node represents one execution step and lists the instructions to follow while performing that step.\n- The **Task Graphs** section describes the workflow needed to solve each task type. Each task type appears as a subsection with a **Use when** condition and a numbered **Workflow**.\n- In a numbered workflow, each item is a node to execute in order: `1. A 2. B 3. C` means complete node `A`, then node `B`, then node `C`.\n- Before solving a task, first identify the most relevant task type in **Task Graphs** using its **Use when** description. Then execute its **Workflow** from top to bottom.\n- When executing a node, apply and follow the instructions under that node in **Node Lists**.\n\n---\n\n## Node Lists\n\n\n\n---\n\n## Task Graphs\n\n## Task Format\nYou will receive a CONTEXT containing document passages and a QUESTION.\nRead the context carefully and answer the question based on the information provided.\n\n## Answer Format\nThink step by step, then provide your final answer inside <answer>...</answer> tags.\nKeep your answer concise — typically a few words or a short phrase.\nDo not repeat the question. Do not include unnecessary explanation in the answer tags.\n\nExample:\n<answer>Abraham Lincoln</answer>\n\n#### Target User Prompt\n## Context\n[DOC] [TLE] Official Addresses - US Department of State [PAR] 6210 Manama Pl, Washington, DC, 20521-6210. 8600 Manila ... 7010 Minsk Pl, \nWashington, DC, 20521-7010. 8800 Monrovia Pl, Washington, DC, 20521-8800. [DOC] [TLE] Airport Cities around the World - IATA code: M - Nations Online Project [PAR] Nicaragua, MGA. Manama (capital city), Bahrain International Airport official \nwebsite .... Minsk (capital city), Minsk International Airport  Belarus, MSQ. Miri, \nMiri International ... Monrovia, Spriggs Payne Airport, Liberia, MLW. Montego Bay\n... [DOC] [TLE] Air Distance Between Minsk Belarus to Monrovia Liberia - World Map [PAR] Know the Air Distance of Minsk Belarus to Monrovia Liberia in Miles and \nKilometers. ... Minsk Belarus to Manama Bahrain  Minsk Belarus to Castries \nSaint Lucia... [DOC] [TLE] Monrovia Flights - Best Travel Store [PAR] ... Monrovia flights and tickets. Search cheap flights to Monrovia with hundreds of \nairlines. Cheap Monrovia flights and tickets guaranteed by Best Travel Store. [DOC] [TLE] Find distance from Monrovia to other world cities [PAR] Find distance from Monrovia to other world cities. ... Monrovia, Liberia to Manama\n, Bahrain  Monrovia, Liberia to Riffa, ... Monrovia, Liberia to Minsk, Belarus [DOC] [TLE] J! Archive - Show #5193, aired 2007-03-21 [PAR] Minsk, Monrovia, Manama. $1000, 25. In 1986 Bruce Springsteen refused his \n$12 million offer to use \"Born in the U.S.A.\" in an automoble ad... [DOC] [TLE] The World Clock - Time Zone difference from Bahrain  Manama [PAR] Time zone difference or offset between the local current time in Bahrain  \nManama and other cities worldwide. The numbers of hours that Bahrain  \nManama is... [DOC] [TLE] The World Clock - Time Zone Converter [PAR] This World Clock Time Zone Converter can convert between time zones in \ncurrent, past or future time. [DOC] [TLE] Countries near Liberia [PAR] Distance from Liberia to Benin is : 1,477 kilometer, Distance from Monrovia to ... \nis : 2,458 kilometer, Distance from Monrovia to Las Palmas de Gran Canaria .... \nDistance from Liberia to Belarus is : 6,298 kilometer, Distance from Monrovia to \nMinsk ... Liberia to Bahrain is : 6,832 kilometer, Distance from Monrovia to \nManama. [DOC] [TLE] Antipodal Map Intersections - Math Forum Discussions [PAR] Jul 23, 2001 ... 19872, 143 Adamstown - Manama 19856, 159 Madrid ... Minsk, Mogadishu, \nMonaco, Monrovia, Montevideo, Moroni, Moscow, Muscat, Nairobi... [DOC] [TLE] Copyright 2013 Google Inc. All Rights Reserved. : capital-common [PAR] ... Spain Cairo Egypt Managua Nicaragua Cairo Egypt Manama Bahrain Cairo ... \nMinsk Belarus Dakar Senegal Mogadishu Somalia Dakar Senegal Monrovia... [DOC] [TLE] Contact Information - OSAC | United States Department of State ... [PAR] Manama  Manila  Maputo  Mbabane  Mexico City  Minsk  Monrovia  \nMontevideo  Moroni  Moscow  Muscat  Nairobi  Nassau  N'Djamena  New \nDelhi. [DOC] [TLE] Egyptian Embassy in Santiago, Chile - Overseas Embassies and ... [PAR] Egy\n\n[agent] Based on the provided context, the cities **Minsk**, **Monrovia**, and **Manama** are identified as capital cities of their respective countries (Belarus, Liberia, and Bahrain) and are frequently listed together in documents regarding air distances, time zones, and diplomatic missions.\n\n<answer>Capital Cities</answer>\n\n[verification] [EVALUATION RESULT]\nQuestion: Minsk,Monrovia,Manama\nPredicted answer: 'Capital Cities'\nGold answers: ['Minsk']\nExact Match: 0.0\nF1: 0.0000",
+          "token_cumulative_run": {
+            "optimizer": {
+              "calls": 6,
+              "prompt_tokens": 30454,
+              "completion_tokens": 7144,
+              "total_tokens": 37598
+            },
+            "target": {
+              "calls": 120,
+              "prompt_tokens": 210867,
+              "completion_tokens": 12655,
+              "total_tokens": 223522
+            },
+            "_total": {
+              "calls": 126,
+              "prompt_tokens": 241321,
+              "completion_tokens": 19799,
+              "total_tokens": 261120,
+              "usage_complete": true,
+              "unknown_usage_calls": 0
+            }
+          }
+        },
+        "wall_time_s": 664.8,
+        "assert_graph_skill_failure_count": 6,
+        "tokens": {
+          "optimizer": {
+            "calls": 14,
+            "prompt_tokens": 70253,
+            "completion_tokens": 14795,
+            "total_tokens": 85048
+          },
+          "target": {
+            "calls": 330,
+            "prompt_tokens": 585569,
+            "completion_tokens": 20922,
+            "total_tokens": 606491
+          },
+          "_total": {
+            "calls": 344,
+            "prompt_tokens": 655822,
+            "completion_tokens": 35717,
+            "total_tokens": 691539,
+            "usage_complete": true,
+            "unknown_usage_calls": 0
+          }
+        },
+        "best_skill_path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/original/20261106T063118133836Z-3fd381/upstream/best_skill.md",
+        "adaptations": {
+          "source": {
+            "repository": "https://github.com/ruisun7/GraphSkillEvo.git",
+            "commit": "722a8a913b05dc9d1b4078f0bec604cde4dc7529",
+            "tracked_source_clean": true
+          },
+          "initial_skill_origin": "upstream_searchqa_initial",
+          "population_size": 2,
+          "new_candidates_per_round": 2,
+          "operator_schedule": [
+            "mutation_other",
+            "mutation_graph",
+            "crossover_other",
+            "crossover_graph"
+          ],
+          "operator_schedule_policy": "rotate across generations, independent of retained population size",
+          "max_operator_attempts_per_phase_unit": 6,
+          "failure_selector": "original",
+          "optimizer_seed_policy": "optimizer_retry_v1",
+          "truncation_policy": "QA: explicit zero-score failure retained; optimizer: reject and bounded retry",
+          "model_routing": "one metered client, optimizer and target roles; no upstream Azure configuration",
+          "searchqa_prompt": "upstream prompt and 6000-character context truncation",
+          "hotpotqa_prompt": "same QA system prompt, all supplied context passages retained",
+          "test_access_during_evolution": false,
+          "training_feedback": "upstream failure reason and scored trajectory format; no added hidden reference",
+          "validation_cache": "upstream within-run skill-content cache; reuse is not a fresh independent run"
+        },
+        "accounting": {
+          "calls": 344,
+          "completed_calls": 344,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 655822,
+          "completion_tokens": 35717,
+          "charged_completion_tokens": 35717,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 663.3613706120523,
+          "by_role": {
+            "optimizer": {
+              "calls": 14,
+              "prompt_tokens": 70253,
+              "completion_tokens": 14795,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 14795
+            },
+            "target": {
+              "calls": 330,
+              "prompt_tokens": 585569,
+              "completion_tokens": 20922,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 20922
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 344,
+          "completed_calls": 344,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 655822,
+          "completion_tokens": 35717,
+          "charged_completion_tokens": 35717,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 663.3613706120523,
+          "by_role": {
+            "optimizer": {
+              "calls": 14,
+              "prompt_tokens": 70253,
+              "completion_tokens": 14795,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 14795
+            },
+            "target": {
+              "calls": 330,
+              "prompt_tokens": 585569,
+              "completion_tokens": 20922,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 20922
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T063118133836Z-3fd381",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 1,
+        "saved_predictions": 330,
+        "error": null
+      }
+    },
+    {
+      "dataset": "searchqa",
+      "seed": 0,
+      "condition": "selected_val",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-0/searchqa/selected_val/20261106T064230866151Z-e78842",
+      "status": "completed",
+      "summary": {
+        "condition": "original",
+        "dataset": "searchqa",
+        "split": "val",
+        "n": 30,
+        "em": 0.6666666666666666,
+        "f1": 0.7655555555555555,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 30,
+          "completed_calls": 30,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 48143,
+          "completion_tokens": 1425,
+          "charged_completion_tokens": 1425,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 28.258030712993786,
+          "by_role": {
+            "target": {
+              "calls": 30,
+              "prompt_tokens": 48143,
+              "completion_tokens": 1425,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 1425
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T064230866151Z-e78842",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 30,
+        "error": null
+      }
+    },
+    {
+      "dataset": "searchqa",
+      "seed": 42,
+      "condition": "no_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/no_skill/20261106T064307191834Z-c69e93",
+      "status": "completed",
+      "summary": {
+        "condition": "no_skill",
+        "dataset": "searchqa",
+        "split": "val",
+        "n": 30,
+        "em": 0.5,
+        "f1": 0.6433333333333333,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 30,
+          "completed_calls": 30,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 34523,
+          "completion_tokens": 3003,
+          "charged_completion_tokens": 3003,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 53.42831491800098,
+          "by_role": {
+            "target": {
+              "calls": 30,
+              "prompt_tokens": 34523,
+              "completion_tokens": 3003,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 3003
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T064307191834Z-c69e93",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 30,
+        "error": null
+      }
+    },
+    {
+      "dataset": "searchqa",
+      "seed": 42,
+      "condition": "initial_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/initial_skill/20261106T064408575274Z-b459f4",
+      "status": "completed",
+      "summary": {
+        "condition": "initial_skill",
+        "dataset": "searchqa",
+        "split": "val",
+        "n": 30,
+        "em": 0.6666666666666666,
+        "f1": 0.7251559934318554,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 30,
+          "completed_calls": 30,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 41873,
+          "completion_tokens": 2885,
+          "charged_completion_tokens": 2885,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 52.56917616899955,
+          "by_role": {
+            "target": {
+              "calls": 30,
+              "prompt_tokens": 41873,
+              "completion_tokens": 2885,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 2885
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T064408575274Z-b459f4",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 30,
+        "error": null
+      }
+    },
+    {
+      "dataset": "searchqa",
+      "seed": 42,
+      "condition": "original",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/original/20261106T064509060838Z-2f44b6",
+      "status": "completed",
+      "summary": {
+        "out_root": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/original/20261106T064509060838Z-2f44b6/upstream",
+        "population_size": 2,
+        "generations": 3,
+        "best": {
+          "id": "g0000_i0000",
+          "origin": "initial_skill",
+          "parent_ids": [],
+          "generation": 0,
+          "hash": "e9f28cf458bf8a6d",
+          "skill_len": 1093,
+          "train_hard": 0.6666666666666666,
+          "train_soft": 0.764957264957265,
+          "val_hard": 0.6666666666666666,
+          "val_soft": 0.7251559934318554,
+          "rank_score": 0.6666666666666666,
+          "survivor_score": 0.6666666666666666,
+          "train_eval_dir": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/original/20261106T064509060838Z-2f44b6/upstream/generations/generation_0003/evaluations/g0000_i0000/eval_train",
+          "val_eval_dir": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/original/20261106T064509060838Z-2f44b6/upstream/generations/generation_0000/evaluations/g0000_i0000/eval_val",
+          "train_examples": [
+            {
+              "id": "2be20bbbb7fb4e8d8cf61d3863457b3b",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.5,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted 'University of Guam' but expected ['Guam']",
+              "task": "The university of this U.S. territory is the home of the Micronesian Area Research Center",
+              "trajectory_snippet": "[agent] The context provided repeatedly states that the Micronesian Area Research Center (MARC) is located at the **University of Guam**. Multiple snippets confirm this, such as \"Micronesian Area Research Center (MARC) - University of Guam\" and \"collection at the University of Guam (Mangilao).\"\n\n<answer>University of Guam</answer>\n\n[system] [EVALUATION RESULT]\nQuestion: The university of this U.S. territory is the home of the Micronesian Area Research Center\nPredicted answer: 'University of Guam'\nGold answers: ['Guam']\nExact Match: 0.0\nF1: 0.5000"
+            },
+            {
+              "id": "bb9262401a7d4fddb761e356ac024c4c",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.6666666666666666,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted 'George H. W. Bush' but expected ['George Bush']",
+              "task": "As president of the Senate, on Jan. 4, 1989 he announced to Congress that George Bush won the election",
+              "trajectory_snippet": "[agent] Based on the context provided, specifically the passage titled \"Washington Talk - Electoral College - Bush Gets to Proclaim Own...\", the Vice President of the Senate, George H.W. Bush, presided over the joint session of Congress on January 4, 1989, and formally announced that **George H. W. Bush** (his father) had won the election. The text notes that he was the one making the announcement about his own election as P...[truncated]\n[system] [EVALUATION RESULT]\nQuestion: As president of the Senate, on Jan. 4, 1989 he announced to Congress that George Bush won the election\nPredicted answer: 'George H. W. Bush'\nGold answers: ['George Bush']\nExact Match: 0.0\nF1: 0.6667"
+            },
+            {
+              "id": "278992dfba6a4d959973da300131fd4a",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.0,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted 'Capital Cities of Belarus, Liberia, and Bahrain' but expected ['Minsk']",
+              "task": "Minsk,Monrovia,Manama",
+              "trajectory_snippet": "[agent] Based on the provided context, \"Minsk\", \"Monrovia\", and \"Manama\" are listed together in several documents as capital cities or major cities associated with specific countries:\n\n*   **Minsk**: Capital city of Belarus.\n*   **Monrovia**: Capital city of Liberia.\n*   **Manama**: Capital city of Bahrain.\n\nThey appear together in lists of capital cities, cities with embassies, and cities mentioned in song lyrics or distanc...[truncated]\n[system] [EVALUATION RESULT]\nQuestion: Minsk,Monrovia,Manama\nPredicted answer: 'Capital Cities of Belarus, Liberia, and Bahrain'\nGold answers: ['Minsk']\nExact Match: 0.0\nF1: 0.0000"
+            }
+          ],
+          "val_examples": [],
+          "train_reflection_context": "### Trajectory 1 (id=2be20bbbb7fb4e8d8cf61d3863457b3b)\nTask: The university of this U.S. territory is the home of the Micronesian Area Research Center\nTask type: qa\nFailure reason: EM=0: predicted 'University of Guam' but expected ['Guam']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# Question Answering Skill\n\n## Global Guidance\n\n### General Principles\n\n### Graph-structured Skill Execution Guide\n\nThis skill represents task-solving workflows as graphs of reusable subtask nodes.\n\n- The **Global Guidance** section contains instructions that apply across all nodes and workflows.\n- The **Node Lists** section defines the available nodes. Each node represents one execution step and lists the instructions to follow while performing that step.\n- The **Task Graphs** section describes the workflow needed to solve each task type. Each task type appears as a subsection with a **Use when** condition and a numbered **Workflow**.\n- In a numbered workflow, each item is a node to execute in order: `1. A 2. B 3. C` means complete node `A`, then node `B`, then node `C`.\n- Before solving a task, first identify the most relevant task type in **Task Graphs** using its **Use when** description. Then execute its **Workflow** from top to bottom.\n- When executing a node, apply and follow the instructions under that node in **Node Lists**.\n\n---\n\n## Node Lists\n\n\n\n---\n\n## Task Graphs\n\n## Task Format\nYou will receive a CONTEXT containing document passages and a QUESTION.\nRead the context carefully and answer the question based on the information provided.\n\n## Answer Format\nThink step by step, then provide your final answer inside <answer>...</answer> tags.\nKeep your answer concise — typically a few words or a short phrase.\nDo not repeat the question. Do not include unnecessary explanation in the answer tags.\n\nExample:\n<answer>Abraham Lincoln</answer>\n\n#### Target User Prompt\n## Context\n[DOC] [TLE] Micronesian Area Research Center (MARC) - University of Guam [PAR] Home  MARC Home. > UOG Events home page ... Richard F. Taitano \nMicronesia Area Research Center. Welcome to the Micronesian Area Research \nCenter (MARC)website! Throughout our history we ... Contact Us. This institution \nis an [DOC] [TLE] Micronesian Area Research Center (MARC) - Guampedia [PAR] Jul 10, 2014 ... Micronesian Area Research Center (MARC) ... Research Center (commonly \nreferred to as MARC) at the University ... the long-range interests of the United \nStates arrived in Micronesia. .... A Question of Sovereignty: What Legitimate Right \ndid Spain have to Its Territorial Expansion? by Omaira Brunal-Perry;. [DOC] [TLE] Micronesian Area Research Center - Collections | Facebook [PAR] UOG Station. Mangilao 96923 ... Micronesian Area Research Center - \nCollections at University of Guam - MARC. October 12, 2015 . October 2015 \nAmerican Archives Month. ... the premier holdings of materials related to the \nUnited States territory of Guam, the Marianas Islands, ... RFK and MARC Digital \nRepository: Home. [DOC] [TLE] Micronesian Area Research Center - Collections - Timeline | Facebook [PAR] UOG Station. Mangilao 96923 ... 05 American Association of University Women ... \nMicronesian Area Research Center - Collections at University of Guam - MARC. \nOctober 12, 2015  .... RFK and MARC Digital Repository: Home .... Recently \nmobilized Virgin Islands Archives Council to serve as SHRAB for the territory. [DOC] [TLE] University of Guam - Wikipedia [PAR] University of Guam (Chamorro: Unibetsedt Guhan), or U.O.G., is a four-year \nland-grant ... The University of Guam offers bachelor's degrees in thirty-four areas \nand master's degrees ... Vicente T. Blaz, Member of the U.S. House of \nRepresentatives. ... of Micronesian studies, Director of the Micronesian Area \nResearch Center... [DOC] [TLE] Guam Micronesia Family History Center Genealogy - FamilySearch ... [PAR] Feb 3, 2016 ... The Guam FHC serves the U.S. Territory of Guam in Micronesia. ... at University \nof Guam's Micronesia Area Research Center (MARC). [DOC] [TLE] University of Guam, Rftaitano Micronesian Area Research Center jobs [PAR] Jobs 1 - 10 of 93 ... 93 University of Guam, Rftaitano Micronesian Area Research Center ... territory or \ncommonwealth of the United States, District of Columbia,... [DOC] [TLE] pacific-studies.eu database: Federated States of Micronesia [PAR] PhD Student, Anthropology at New York University, United States Keywords: ... \nProfessor, Micronesian Area Research Center at University of Guam, Guam. [DOC] [TLE] Destination Guam - Guam Economic Development Authority [PAR] possession of the United States, and has been since 1898. ... sector breakdown: \nPrivate Sector 43,590, Territorial Government 14,060, and ... all the comforts of \nhome, a surgicenter for outpatient surgical procedures, and the ... Premier \nprograms at the university include the Micronesian Area Research Center, which \nh\n\n[agent] The context provided repeatedly states that the Micronesian Area Research Center (MARC) is located at the **University of Guam**. Multiple snippets confirm this, such as \"Micronesian Area Research Center (MARC) - University of Guam\" and \"collection at the University of Guam (Mangilao).\"\n\n<answer>University of Guam</answer>\n\n[verification] [EVALUATION RESULT]\nQuestion: The university of this U.S. territory is the home of the Micronesian Area Research Center\nPredicted answer: 'University of Guam'\nGold answers: ['Guam']\nExact Match: 0.0\nF1: 0.5000\n\n---\n\n### Trajectory 2 (id=bb9262401a7d4fddb761e356ac024c4c)\nTask: As president of the Senate, on Jan. 4, 1989 he announced to Congress that George Bush won the election\nTask type: qa\nFailure reason: EM=0: predicted 'George H. W. Bush' but expected ['George Bush']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# Question Answering Skill\n\n## Global Guidance\n\n### General Principles\n\n### Graph-structured Skill Execution Guide\n\nThis skill represents task-solving workflows as graphs of reusable subtask nodes.\n\n- The **Global Guidance** section contains instructions that apply across all nodes and workflows.\n- The **Node Lists** section defines the available nodes. Each node represents one execution step and lists the instructions to follow while performing that step.\n- The **Task Graphs** section describes the workflow needed to solve each task type. Each task type appears as a subsection with a **Use when** condition and a numbered **Workflow**.\n- In a numbered workflow, each item is a node to execute in order: `1. A 2. B 3. C` means complete node `A`, then node `B`, then node `C`.\n- Before solving a task, first identify the most relevant task type in **Task Graphs** using its **Use when** description. Then execute its **Workflow** from top to bottom.\n- When executing a node, apply and follow the instructions under that node in **Node Lists**.\n\n---\n\n## Node Lists\n\n\n\n---\n\n## Task Graphs\n\n## Task Format\nYou will receive a CONTEXT containing document passages and a QUESTION.\nRead the context carefully and answer the question based on the information provided.\n\n## Answer Format\nThink step by step, then provide your final answer inside <answer>...</answer> tags.\nKeep your answer concise — typically a few words or a short phrase.\nDo not repeat the question. Do not include unnecessary explanation in the answer tags.\n\nExample:\n<answer>Abraham Lincoln</answer>\n\n#### Target User Prompt\n## Context\n[DOC] [TLE] Electoral College Ballot Count | Video | C-SPAN.org [PAR] The House of Representatives and the Senate met in Joint Session to count the \nelectoral ... January 4, 1989 ... Vice President George Bush presides read more \n... Mr Speaker Mr Speaker and members of Congress Senate and House of \nRepresentatives. ..... VP George HW Bush Announces His Election As President. [DOC] [TLE] Washington Talk - Electoral College - Bush Gets to Proclaim Own ... [PAR] Published: January 4, 1989 ... WASHINGTON, Jan. ... make a not very surprising \nannouncement before a joint session of Congress. As President of the Senate, \nGeorge Bush will formally announce that George ... A total of 270 electoral votes \nare required for election. ... ''You'd have many more candidates running,'' he said. [DOC] [TLE] United States presidential election, 2000 - Wikipedia [PAR] The United States presidential election of 2000 was the 54th quadrennial \npresidential election. It was held on Tuesday, November 7, 2000. The contest \nwas between Republican candidate George W. Bush, the .... (19892013). \nCampaign .... On January 24, Bush won the Iowa caucus with 41% of the vote. \nForbes came in... [DOC] [TLE] United States presidential election, 1988 - Wikipedia [PAR] The United States presidential election of 1988 was the 51st quadrennial United \nStates presidential election. It was held on Tuesday, November 8, 1988. \nIncumbent Vice President George H. W. Bush won the Republican nomination, \nand chose Senator Dan .... Briefly, after he won 55% of the vote in the Michigan \nDemocratic caucus, he... [DOC] [TLE] George W. Bush - Wikipedia [PAR] George Walker Bush (born July 6, 1946) is an American politician who was the \n43rd President of the United States from 2001 to 2009 and 46th Governor of \nTexas from 1995 to 2000. The eldest son of Barbara and George H. W. Bush, he \nwas born in New ... He was elected president in 2000 after a close and \ncontroversial election... [DOC] [TLE] George H. W. Bush - Wikipedia [PAR] George Herbert Walker Bush (born June 12, 1924) is an American politician who \nwas the 41st President of the United States from 1989 to 1993 ... He failed to win \nthe Republican nomination for President in 1980, but was .... George Bush \nmarried Barbara Pierce on January 6, 1945, only weeks after his return from the \nPacific. [DOC] [TLE] United States presidential election, 1980 - Wikipedia [PAR] The United States presidential election of 1980 was the 49th quadrennial \npresidential election. It was held on Tuesday, November 4, 1980. .... (withdrew \nJan 9, 1980) ... He won the nomination on the first round at the 1980 Republican \nNational ..... Ronald Reagan and running mate George H. W. Bush beat Carter by \nalmost... [DOC] [TLE] United States presidential election, 2008 - Wikipedia [PAR] The United States presidential election of 2008 was the 56th quadrennial \npresidential election. It was held on Tuesday, November 4, 2008. Democratic \nParty nominee Senator Barac\n\n[agent] Based on the context provided, specifically the passage titled \"Washington Talk - Electoral College - Bush Gets to Proclaim Own...\", the Vice President of the Senate, George H.W. Bush, presided over the joint session of Congress on January 4, 1989, and formally announced that **George H. W. Bush** (his father) had won the election. The text notes that he was the one making the announcement about his own election as President.\n\n<answer>George H. W. Bush</answer>\n\n[verification] [EVALUATION RESULT]\nQuestion: As president of the Senate, on Jan. 4, 1989 he announced to Congress that George Bush won the election\nPredicted answer: 'George H. W. Bush'\nGold answers: ['George Bush']\nExact Match: 0.0\nF1: 0.6667\n\n---\n\n### Trajectory 3 (id=278992dfba6a4d959973da300131fd4a)\nTask: Minsk,Monrovia,Manama\nTask type: qa\nFailure reason: EM=0: predicted 'Capital Cities of Belarus, Liberia, and Bahrain' but expected ['Minsk']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# Question Answering Skill\n\n## Global Guidance\n\n### General Principles\n\n### Graph-structured Skill Execution Guide\n\nThis skill represents task-solving workflows as graphs of reusable subtask nodes.\n\n- The **Global Guidance** section contains instructions that apply across all nodes and workflows.\n- The **Node Lists** section defines the available nodes. Each node represents one execution step and lists the instructions to follow while performing that step.\n- The **Task Graphs** section describes the workflow needed to solve each task type. Each task type appears as a subsection with a **Use when** condition and a numbered **Workflow**.\n- In a numbered workflow, each item is a node to execute in order: `1. A 2. B 3. C` means complete node `A`, then node `B`, then node `C`.\n- Before solving a task, first identify the most relevant task type in **Task Graphs** using its **Use when** description. Then execute its **Workflow** from top to bottom.\n- When executing a node, apply and follow the instructions under that node in **Node Lists**.\n\n---\n\n## Node Lists\n\n\n\n---\n\n## Task Graphs\n\n## Task Format\nYou will receive a CONTEXT containing document passages and a QUESTION.\nRead the context carefully and answer the question based on the information provided.\n\n## Answer Format\nThink step by step, then provide your final answer inside <answer>...</answer> tags.\nKeep your answer concise — typically a few words or a short phrase.\nDo not repeat the question. Do not include unnecessary explanation in the answer tags.\n\nExample:\n<answer>Abraham Lincoln</answer>\n\n#### Target User Prompt\n## Context\n[DOC] [TLE] Official Addresses - US Department of State [PAR] 6210 Manama Pl, Washington, DC, 20521-6210. 8600 Manila ... 7010 Minsk Pl, \nWashington, DC, 20521-7010. 8800 Monrovia Pl, Washington, DC, 20521-8800. [DOC] [TLE] Airport Cities around the World - IATA code: M - Nations Online Project [PAR] Nicaragua, MGA. Manama (capital city), Bahrain International Airport official \nwebsite .... Minsk (capital city), Minsk International Airport  Belarus, MSQ. Miri, \nMiri International ... Monrovia, Spriggs Payne Airport, Liberia, MLW. Montego Bay\n... [DOC] [TLE] Air Distance Between Minsk Belarus to Monrovia Liberia - World Map [PAR] Know the Air Distance of Minsk Belarus to Monrovia Liberia in Miles and \nKilometers. ... Minsk Belarus to Manama Bahrain  Minsk Belarus to Castries \nSaint Lucia... [DOC] [TLE] Monrovia Flights - Best Travel Store [PAR] ... Monrovia flights and tickets. Search cheap flights to Monrovia with hundreds of \nairlines. Cheap Monrovia flights and tickets guaranteed by Best Travel Store. [DOC] [TLE] Find distance from Monrovia to other world cities [PAR] Find distance from Monrovia to other world cities. ... Monrovia, Liberia to Manama\n, Bahrain  Monrovia, Liberia to Riffa, ... Monrovia, Liberia to Minsk, Belarus [DOC] [TLE] J! Archive - Show #5193, aired 2007-03-21 [PAR] Minsk, Monrovia, Manama. $1000, 25. In 1986 Bruce Springsteen refused his \n$12 million offer to use \"Born in the U.S.A.\" in an automoble ad... [DOC] [TLE] The World Clock - Time Zone difference from Bahrain  Manama [PAR] Time zone difference or offset between the local current time in Bahrain  \nManama and other cities worldwide. The numbers of hours that Bahrain  \nManama is... [DOC] [TLE] The World Clock - Time Zone Converter [PAR] This World Clock Time Zone Converter can convert between time zones in \ncurrent, past or future time. [DOC] [TLE] Countries near Liberia [PAR] Distance from Liberia to Benin is : 1,477 kilometer, Distance from Monrovia to ... \nis : 2,458 kilometer, Distance from Monrovia to Las Palmas de Gran Canaria .... \nDistance from Liberia to Belarus is : 6,298 kilometer, Distance from Monrovia to \nMinsk ... Liberia to Bahrain is : 6,832 kilometer, Distance from Monrovia to \nManama. [DOC] [TLE] Antipodal Map Intersections - Math Forum Discussions [PAR] Jul 23, 2001 ... 19872, 143 Adamstown - Manama 19856, 159 Madrid ... Minsk, Mogadishu, \nMonaco, Monrovia, Montevideo, Moroni, Moscow, Muscat, Nairobi... [DOC] [TLE] Copyright 2013 Google Inc. All Rights Reserved. : capital-common [PAR] ... Spain Cairo Egypt Managua Nicaragua Cairo Egypt Manama Bahrain Cairo ... \nMinsk Belarus Dakar Senegal Mogadishu Somalia Dakar Senegal Monrovia... [DOC] [TLE] Contact Information - OSAC | United States Department of State ... [PAR] Manama  Manila  Maputo  Mbabane  Mexico City  Minsk  Monrovia  \nMontevideo  Moroni  Moscow  Muscat  Nairobi  Nassau  N'Djamena  New \nDelhi. [DOC] [TLE] Egyptian Embassy in Santiago, Chile - Overseas Embassies and ... [PAR] Egy\n\n[agent] Based on the provided context, \"Minsk\", \"Monrovia\", and \"Manama\" are listed together in several documents as capital cities or major cities associated with specific countries:\n\n*   **Minsk**: Capital city of Belarus.\n*   **Monrovia**: Capital city of Liberia.\n*   **Manama**: Capital city of Bahrain.\n\nThey appear together in lists of capital cities, cities with embassies, and cities mentioned in song lyrics or distance calculations.\n\n<answer>Capital Cities of Belarus, Liberia, and Bahrain</answer...[truncated]\n[verification] [EVALUATION RESULT]\nQuestion: Minsk,Monrovia,Manama\nPredicted answer: 'Capital Cities of Belarus, Liberia, and Bahrain'\nGold answers: ['Minsk']\nExact Match: 0.0\nF1: 0.0000",
+          "token_cumulative_run": {
+            "optimizer": {
+              "calls": 1,
+              "prompt_tokens": 1385,
+              "completion_tokens": 2131,
+              "total_tokens": 3516
+            },
+            "target": {
+              "calls": 30,
+              "prompt_tokens": 41873,
+              "completion_tokens": 2885,
+              "total_tokens": 44758
+            },
+            "_total": {
+              "calls": 31,
+              "prompt_tokens": 43258,
+              "completion_tokens": 5016,
+              "total_tokens": 48274,
+              "usage_complete": true,
+              "unknown_usage_calls": 0
+            }
+          }
+        },
+        "wall_time_s": 784.3,
+        "assert_graph_skill_failure_count": 6,
+        "tokens": {
+          "optimizer": {
+            "calls": 13,
+            "prompt_tokens": 55033,
+            "completion_tokens": 12999,
+            "total_tokens": 68032
+          },
+          "target": {
+            "calls": 300,
+            "prompt_tokens": 534672,
+            "completion_tokens": 30111,
+            "total_tokens": 564783
+          },
+          "_total": {
+            "calls": 313,
+            "prompt_tokens": 589705,
+            "completion_tokens": 43110,
+            "total_tokens": 632815,
+            "usage_complete": true,
+            "unknown_usage_calls": 0
+          }
+        },
+        "best_skill_path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/original/20261106T064509060838Z-2f44b6/upstream/best_skill.md",
+        "adaptations": {
+          "source": {
+            "repository": "https://github.com/ruisun7/GraphSkillEvo.git",
+            "commit": "722a8a913b05dc9d1b4078f0bec604cde4dc7529",
+            "tracked_source_clean": true
+          },
+          "initial_skill_origin": "upstream_searchqa_initial",
+          "population_size": 2,
+          "new_candidates_per_round": 2,
+          "operator_schedule": [
+            "mutation_other",
+            "mutation_graph",
+            "crossover_other",
+            "crossover_graph"
+          ],
+          "operator_schedule_policy": "rotate across generations, independent of retained population size",
+          "max_operator_attempts_per_phase_unit": 6,
+          "failure_selector": "original",
+          "optimizer_seed_policy": "optimizer_retry_v1",
+          "truncation_policy": "QA: explicit zero-score failure retained; optimizer: reject and bounded retry",
+          "model_routing": "one metered client, optimizer and target roles; no upstream Azure configuration",
+          "searchqa_prompt": "upstream prompt and 6000-character context truncation",
+          "hotpotqa_prompt": "same QA system prompt, all supplied context passages retained",
+          "test_access_during_evolution": false,
+          "training_feedback": "upstream failure reason and scored trajectory format; no added hidden reference",
+          "validation_cache": "upstream within-run skill-content cache; reuse is not a fresh independent run"
+        },
+        "accounting": {
+          "calls": 313,
+          "completed_calls": 313,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 589705,
+          "completion_tokens": 43110,
+          "charged_completion_tokens": 43110,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 782.8353902620111,
+          "by_role": {
+            "optimizer": {
+              "calls": 13,
+              "prompt_tokens": 55033,
+              "completion_tokens": 12999,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 12999
+            },
+            "target": {
+              "calls": 300,
+              "prompt_tokens": 534672,
+              "completion_tokens": 30111,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 30111
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 313,
+          "completed_calls": 313,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 589705,
+          "completion_tokens": 43110,
+          "charged_completion_tokens": 43110,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 782.8353902620111,
+          "by_role": {
+            "optimizer": {
+              "calls": 13,
+              "prompt_tokens": 55033,
+              "completion_tokens": 12999,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 12999
+            },
+            "target": {
+              "calls": 300,
+              "prompt_tokens": 534672,
+              "completion_tokens": 30111,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 30111
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T064509060838Z-2f44b6",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 2,
+        "saved_predictions": 300,
+        "error": null
+      }
+    },
+    {
+      "dataset": "searchqa",
+      "seed": 42,
+      "condition": "selected_val",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-42/searchqa/selected_val/20261106T065821369670Z-21dba9",
+      "status": "completed",
+      "summary": {
+        "condition": "original",
+        "dataset": "searchqa",
+        "split": "val",
+        "n": 30,
+        "em": 0.6666666666666666,
+        "f1": 0.7251559934318554,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 30,
+          "completed_calls": 30,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 41873,
+          "completion_tokens": 2885,
+          "charged_completion_tokens": 2885,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 52.57959971501259,
+          "by_role": {
+            "target": {
+              "calls": 30,
+              "prompt_tokens": 41873,
+              "completion_tokens": 2885,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 2885
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T065821369670Z-21dba9",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 30,
+        "error": null
+      }
+    },
+    {
+      "dataset": "searchqa",
+      "seed": 127,
+      "condition": "no_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/no_skill/20261106T065921932441Z-a9715b",
+      "status": "completed",
+      "summary": {
+        "condition": "no_skill",
+        "dataset": "searchqa",
+        "split": "val",
+        "n": 30,
+        "em": 0.5,
+        "f1": 0.6480952380952381,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 30,
+          "completed_calls": 30,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 34523,
+          "completion_tokens": 1703,
+          "charged_completion_tokens": 1703,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 31.488990658999683,
+          "by_role": {
+            "target": {
+              "calls": 30,
+              "prompt_tokens": 34523,
+              "completion_tokens": 1703,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 1703
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T065921932441Z-a9715b",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 30,
+        "error": null
+      }
+    },
+    {
+      "dataset": "searchqa",
+      "seed": 127,
+      "condition": "initial_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/initial_skill/20261106T070001567054Z-b82a2c",
+      "status": "completed",
+      "summary": {
+        "condition": "initial_skill",
+        "dataset": "searchqa",
+        "split": "val",
+        "n": 30,
+        "em": 0.5666666666666667,
+        "f1": 0.6766666666666666,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 30,
+          "completed_calls": 30,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 41873,
+          "completion_tokens": 1973,
+          "charged_completion_tokens": 1973,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 37.13434378399688,
+          "by_role": {
+            "target": {
+              "calls": 30,
+              "prompt_tokens": 41873,
+              "completion_tokens": 1973,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 1973
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T070001567054Z-b82a2c",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 30,
+        "error": null
+      }
+    },
+    {
+      "dataset": "searchqa",
+      "seed": 127,
+      "condition": "original",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/original/20261106T070046693226Z-56a880",
+      "status": "completed",
+      "summary": {
+        "out_root": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/original/20261106T070046693226Z-56a880/upstream",
+        "population_size": 2,
+        "generations": 3,
+        "best": {
+          "id": "g0000_i0000",
+          "origin": "initial_skill",
+          "parent_ids": [],
+          "generation": 0,
+          "hash": "e9f28cf458bf8a6d",
+          "skill_len": 1093,
+          "train_hard": 0.6,
+          "train_soft": 0.7688888888888888,
+          "val_hard": 0.5666666666666667,
+          "val_soft": 0.6766666666666666,
+          "rank_score": 0.5666666666666667,
+          "survivor_score": 0.5666666666666667,
+          "train_eval_dir": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/original/20261106T070046693226Z-56a880/upstream/generations/generation_0003/evaluations/g0000_i0000/eval_train",
+          "val_eval_dir": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/original/20261106T070046693226Z-56a880/upstream/generations/generation_0000/evaluations/g0000_i0000/eval_val",
+          "train_examples": [
+            {
+              "id": "24e447c6f2564bfcab303c390cb606dd",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.6666666666666666,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted 'University of Wisconsin-Superior' but expected ['the University of Wisconsin']",
+              "task": "Arnold graduated from this state university at Superior, not Madison, with a degree in business & international economics",
+              "trajectory_snippet": "[agent] Based on the provided context, specifically the snippets from \"Arnold Schwarzenegger - Wikipedia\" and \"20 Rich and Famous Community College Graduates | Huffington Post,\" Arnold Schwarzenegger graduated from the **University of Wisconsin-Superior** (often referred to as UW-Superior) with a degree in international marketing of fitness and business administration (also described in some texts as business and internation...[truncated]\n[system] [EVALUATION RESULT]\nQuestion: Arnold graduated from this state university at Superior, not Madison, with a degree in business & international economics\nPredicted answer: 'University of Wisconsin-Superior'\nGold answers: ['the University of Wisconsin']\nExact Match: 0.0\nF1: 0.6667"
+            },
+            {
+              "id": "80437ec671f24947ba2ee4c4c40957b7",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.0,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted '20th Century Limited stamps' but expected ['Trains']",
+              "task": "A series on these of the '30s & '40s features the Daylight & the 20th Century Limited",
+              "trajectory_snippet": "[agent] Based on the context provided, specifically the sections discussing \"20th Century Trains commemorative stamps\" and the \"All Aboard!\" stamps, the series that features the Daylight and the 20th Century Limited (along with other trains like the Hiawatha, Super Chief, and Congressional) is the **20th Century Limited** stamps issue (often referred to as the **Arago** issue or the **All Aboard!** stamps). The text explicit...[truncated]\n[system] [EVALUATION RESULT]\nQuestion: A series on these of the '30s & '40s features the Daylight & the 20th Century Limited\nPredicted answer: '20th Century Limited stamps'\nGold answers: ['Trains']\nExact Match: 0.0\nF1: 0.0000"
+            },
+            {
+              "id": "56ac9a3893af46c9938c0e356255b880",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.4,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted 'The Outcasts of Poker Flat' but expected ['The Outcasts']",
+              "task": "Bret Harte wrote about these exiles \"of Poker Flat\"",
+              "trajectory_snippet": "[agent] <answer>The Outcasts of Poker Flat</answer>\n\n[system] [EVALUATION RESULT]\nQuestion: Bret Harte wrote about these exiles \"of Poker Flat\"\nPredicted answer: 'The Outcasts of Poker Flat'\nGold answers: ['The Outcasts']\nExact Match: 0.0\nF1: 0.4000"
+            }
+          ],
+          "val_examples": [],
+          "train_reflection_context": "### Trajectory 1 (id=24e447c6f2564bfcab303c390cb606dd)\nTask: Arnold graduated from this state university at Superior, not Madison, with a degree in business & international economics\nTask type: qa\nFailure reason: EM=0: predicted 'University of Wisconsin-Superior' but expected ['the University of Wisconsin']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# Question Answering Skill\n\n## Global Guidance\n\n### General Principles\n\n### Graph-structured Skill Execution Guide\n\nThis skill represents task-solving workflows as graphs of reusable subtask nodes.\n\n- The **Global Guidance** section contains instructions that apply across all nodes and workflows.\n- The **Node Lists** section defines the available nodes. Each node represents one execution step and lists the instructions to follow while performing that step.\n- The **Task Graphs** section describes the workflow needed to solve each task type. Each task type appears as a subsection with a **Use when** condition and a numbered **Workflow**.\n- In a numbered workflow, each item is a node to execute in order: `1. A 2. B 3. C` means complete node `A`, then node `B`, then node `C`.\n- Before solving a task, first identify the most relevant task type in **Task Graphs** using its **Use when** description. Then execute its **Workflow** from top to bottom.\n- When executing a node, apply and follow the instructions under that node in **Node Lists**.\n\n---\n\n## Node Lists\n\n\n\n---\n\n## Task Graphs\n\n## Task Format\nYou will receive a CONTEXT containing document passages and a QUESTION.\nRead the context carefully and answer the question based on the information provided.\n\n## Answer Format\nThink step by step, then provide your final answer inside <answer>...</answer> tags.\nKeep your answer concise — typically a few words or a short phrase.\nDo not repeat the question. Do not include unnecessary explanation in the answer tags.\n\nExample:\n<answer>Abraham Lincoln</answer>\n\n#### Target User Prompt\n## Context\n[DOC] [TLE] A degree of fame for each - latimes [PAR] Aug 22, 2003 ... Arnold Schwarzenegger was unlike any other big man on campus when he \nroamed the University of Wisconsin-Superior halls here on the ... to win the one \ntitle that had eluded him for nearly a decade: college graduate. ... in international \nbusiness and international economics, obtained mostly through... [DOC] [TLE] Campus Connection: Superior list of famous alumni? - Madison.com [PAR] Nov 11, 2009 ... The University of Wisconsin-Madison's men's basketball team hosts ... Arnold \nSchwarzenegger got UW-Superior all pumped up in 1979 ... a bachelor's degree \nin international marketing of fitness and business ... He paid in-state tuition even \nthough he was completing most of his ... Do not abuse this feature. [DOC] [TLE] University of WisconsinSuperior - Wikipedia [PAR] The University of WisconsinSuperior is a public university located in Superior, \nWisconsin. UWSuperior grants bachelor's, master's, and specialist's degrees. \nThe university currently enrolls about 2,450 undergraduates and 150 graduate ... \nWisconsin's state colleges eventually were reclassified as universities, resulting \nin... [DOC] [TLE] Arnold Schwarzenegger - Wikipedia [PAR] Arnold Alois Schwarzenegger is an Austrian-American actor, producer, \nbusinessman, investor, ... Schwarzenegger has said his father had \"no patience \nfor listening or .... from the University of WisconsinSuperior, where he graduated \nwith a degree in international marketing of fitness and business administration in \n1979. [DOC] [TLE] Sen. Jerry Springer (D-OH) [PAR] Anybody catch that recent news clip in which Arnold couldn't ... for: a B.A. in \nbusiness and international economics from the University of ... Not saying that \nany of this necessarily qualifies him to be governor, .... Look at the state of \nCalifornia. ... UW-Superior, actually (although I'm sure Madison would like to... [DOC] [TLE] 20 Rich and Famous Community College Graduates | Huffington Post [PAR] Jun 9, 2015 ... Palin later graduated in 1987 from the University of Idaho with an ... he attended \nPalm Beach State College, reports PalmBeachPost.com. ... degree in business \nand international economics from the University of Wisconsin-Superior in 1979. \nArnold Schwarzenegger's net worth is estimated at $300 million... [DOC] [TLE] 40 Under 40: Latinos in Foreign Policy | Huffington Post [PAR] Oct 13, 2015 ... For instance, not many would give a year of their life to volunteer for peace, but ... \nHe holds a B.S. from Arizona State University in Political Science, Justice .... \nDiana Rodriguez (Small Business Administration): Diana serves as the ... Gabriel \ngraduated with a B.A., with honors, in Economics and International... [DOC] [TLE] Reducing congestion and funding transportation using road pricing ... [PAR] Government Accession No. 3. Recipient's ... FHWA COTR: Hana Maier, Office of \nInternational Programs. 16. ... bob arnold (cochair) ... FHWA, State department\n\n[agent] Based on the provided context, specifically the snippets from \"Arnold Schwarzenegger - Wikipedia\" and \"20 Rich and Famous Community College Graduates | Huffington Post,\" Arnold Schwarzenegger graduated from the **University of Wisconsin-Superior** (often referred to as UW-Superior) with a degree in international marketing of fitness and business administration (also described in some texts as business and international economics) in 1979. The text explicitly clarifies he attended Superior, not M...[truncated]\n[verification] [EVALUATION RESULT]\nQuestion: Arnold graduated from this state university at Superior, not Madison, with a degree in business & international economics\nPredicted answer: 'University of Wisconsin-Superior'\nGold answers: ['the University of Wisconsin']\nExact Match: 0.0\nF1: 0.6667\n\n---\n\n### Trajectory 2 (id=80437ec671f24947ba2ee4c4c40957b7)\nTask: A series on these of the '30s & '40s features the Daylight & the 20th Century Limited\nTask type: qa\nFailure reason: EM=0: predicted '20th Century Limited stamps' but expected ['Trains']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# Question Answering Skill\n\n## Global Guidance\n\n### General Principles\n\n### Graph-structured Skill Execution Guide\n\nThis skill represents task-solving workflows as graphs of reusable subtask nodes.\n\n- The **Global Guidance** section contains instructions that apply across all nodes and workflows.\n- The **Node Lists** section defines the available nodes. Each node represents one execution step and lists the instructions to follow while performing that step.\n- The **Task Graphs** section describes the workflow needed to solve each task type. Each task type appears as a subsection with a **Use when** condition and a numbered **Workflow**.\n- In a numbered workflow, each item is a node to execute in order: `1. A 2. B 3. C` means complete node `A`, then node `B`, then node `C`.\n- Before solving a task, first identify the most relevant task type in **Task Graphs** using its **Use when** description. Then execute its **Workflow** from top to bottom.\n- When executing a node, apply and follow the instructions under that node in **Node Lists**.\n\n---\n\n## Node Lists\n\n\n\n---\n\n## Task Graphs\n\n## Task Format\nYou will receive a CONTEXT containing document passages and a QUESTION.\nRead the context carefully and answer the question based on the information provided.\n\n## Answer Format\nThink step by step, then provide your final answer inside <answer>...</answer> tags.\nKeep your answer concise — typically a few words or a short phrase.\nDo not repeat the question. Do not include unnecessary explanation in the answer tags.\n\nExample:\n<answer>Abraham Lincoln</answer>\n\n#### Target User Prompt\n## Context\n[DOC] [TLE] 20th Century Limited - Wikipedia [PAR] The 20th Century Limited was an express passenger train on the New York \nCentral Railroad .... These traveled in as many as seven sections, of which the \nfirst was named The Advance ... 20th Century American Trains commemorative \nstamps featuring five celebrated American passenger trains from the 1930s and \n1940s. [DOC] [TLE] 1999 33c All Aboard! for sale at Mystic Stamp Company [PAR] The All Aboard stamps feature five luxury trains from America's past: the ... During \nthe 1930s and 1940s, before automobiles and airplanes dominated travel ... The \nDaylight and other trains were used mostly by the military during those years. ... \nThe 20th Century Limited was considered the ultimate passenger train of its time. [DOC] [TLE] Streamliners, The Classic Passenger Train - American-Rails.com [PAR] However, that all began to change in the early 1930s when a new concept ... for a \nway to bring those passengers back so that they not only wanted to ride the rails \nbut ... A Train Of Trains, The Flagship 20th Century Limited: New York - Chicago \n... The Streamlined, San Joaquin Daylight: Los Angeles - San Francisco/Oakland [DOC] [TLE] Arago: Famous Trains Issue [PAR] 20th Century Trains commemorative stamps were issued in Cleveland, Ohio, on \nAugust ... with stamps of five celebrated passenger trains from the 1930s and \n1940s. ... On the back of each stamp is text describing the train's unique features. \n... the Daylight, the Congressional, the 20th Century Limited, the Hiawatha, and \nthe... [DOC] [TLE] \"All Aboard!\" by Dixon, Susan Hensel - American Heritage, Vol. 50 ... [PAR] In the 1930s and 1940s, the rising popularity of air and automobile travel ... trains \nwere the Daylight, the Super Chief, the Hiawatha, the 20th Century Limited and \nthe Congressional. ... the rich heritage of these five aerodynamic wonders with its \nAll Aboard! stamps. ... \"This issue is different because it features the entire trains. [DOC] [TLE] Vinatage Railroad Ads from 1930s to 1950s when traveling by ... [PAR] Jun 22, 2011 ... 1950s : The Shasta Daylight on the friendly Southern Pacific ... The 20th \nCentury in the 1930s  before the train was streamlined. On the Chesapeake and \nOhio 1930s. Arriving on the 20th Century Limited  Late 1940s  An event! ... \nMichael Grace worked as a writer on the TV Hit Series THE LOVE... [DOC] [TLE] _Streamlined Locomotives of the Swing Era_ - Jitterbuzz [PAR] 490 (Chesapeake and Ohio RR); The Twentieth Century Limited (New York ... \nThe M-1 (Chesapeake and Ohio RR); The Daylight (Southern Pacific Railroad) .... \nThis Website shows all the streamlined trains of the 1930s and gives more details\n. ... These cars have some aerodynamic features, but were constructed of heavy... [DOC] [TLE] related article - National Model Railroad Association [PAR] stamps issue is a series of six stamps ... 20th Century Limited, Daylight, Super \nChief and. Congressional. These five stamps highlighted passen\n\n[agent] Based on the context provided, specifically the sections discussing \"20th Century Trains commemorative stamps\" and the \"All Aboard!\" stamps, the series that features the Daylight and the 20th Century Limited (along with other trains like the Hiawatha, Super Chief, and Congressional) is the **20th Century Limited** stamps issue (often referred to as the **Arago** issue or the **All Aboard!** stamps). The text explicitly mentions \"20th Century Trains commemorative stamps\" and \"All Aboard! stamps\" ...[truncated]\n[verification] [EVALUATION RESULT]\nQuestion: A series on these of the '30s & '40s features the Daylight & the 20th Century Limited\nPredicted answer: '20th Century Limited stamps'\nGold answers: ['Trains']\nExact Match: 0.0\nF1: 0.0000\n\n---\n\n### Trajectory 3 (id=56ac9a3893af46c9938c0e356255b880)\nTask: Bret Harte wrote about these exiles \"of Poker Flat\"\nTask type: qa\nFailure reason: EM=0: predicted 'The Outcasts of Poker Flat' but expected ['The Outcasts']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# Question Answering Skill\n\n## Global Guidance\n\n### General Principles\n\n### Graph-structured Skill Execution Guide\n\nThis skill represents task-solving workflows as graphs of reusable subtask nodes.\n\n- The **Global Guidance** section contains instructions that apply across all nodes and workflows.\n- The **Node Lists** section defines the available nodes. Each node represents one execution step and lists the instructions to follow while performing that step.\n- The **Task Graphs** section describes the workflow needed to solve each task type. Each task type appears as a subsection with a **Use when** condition and a numbered **Workflow**.\n- In a numbered workflow, each item is a node to execute in order: `1. A 2. B 3. C` means complete node `A`, then node `B`, then node `C`.\n- Before solving a task, first identify the most relevant task type in **Task Graphs** using its **Use when** description. Then execute its **Workflow** from top to bottom.\n- When executing a node, apply and follow the instructions under that node in **Node Lists**.\n\n---\n\n## Node Lists\n\n\n\n---\n\n## Task Graphs\n\n## Task Format\nYou will receive a CONTEXT containing document passages and a QUESTION.\nRead the context carefully and answer the question based on the information provided.\n\n## Answer Format\nThink step by step, then provide your final answer inside <answer>...</answer> tags.\nKeep your answer concise — typically a few words or a short phrase.\nDo not repeat the question. Do not include unnecessary explanation in the answer tags.\n\nExample:\n<answer>Abraham Lincoln</answer>\n\n#### Target User Prompt\n## Context\n[DOC] [TLE] The Outcasts of Poker Flat - Wikipedia [PAR] \"The Outcasts of Poker Flat\" (1869) is a short story written by renowned author of \nthe American West Bret Harte. ... On November 23rd of 1850, four \"immoral\" \nindividuals are exiled from Poker Flat. The first of them is a ... These four set out \nfor a camp which is a day's journey away, over a mountain range. Once halfway \nthere... [DOC] [TLE] The Outcasts of Poker Flat. Harte, Francis Bret. 1917. The Luck of ... [PAR] The Luck of Roaring Camp, The Outcasts of Poker Flat & The Idyl of Red Gulch. \nVol. X, Part 4. ... Mr. Oakhurst's calm, handsome face betrayed small concern in \nthese indications. ... The exiles were forbidden to return at the peril of their lives. 6\n. [DOC] [TLE] The Outcasts of Poker Flat Summary | GradeSaver [PAR] The The Outcasts of Poker Flat Community Note includes chapter-by-chapter \nsummary and analysis, character list, ... by Bret Harte ... These notes were \ncontributed by members of the GradeSaver community. ... decides to spent some \ntime with the group, obviously unaware of the fact that they were exiled for being \nimmoral. [DOC] [TLE] The Outcasts of Poker Flat: Study Guide - Cummings Study Guides [PAR] By Bret Harte (1836-1902) ... The Outcasts of Poker Flat\" is a short story. ... When \nJohn Oakhurst steps into the main street of Poker Flat on the morning of Nov. ... \nOn their way into exile, Uncle Billy and the women bitterly bemoan their fate while \n.... These character types include the roving gambler, like John Oakhurst, and the\n... [DOC] [TLE] The Outcasts of Poker Flat Summary - eNotes.com [PAR] Complete summary of Bret Harte's The Outcasts of Poker Flat. ... The other exiles \nare two prostitutes, known as the Duchess and Mother Shipton, and a thief... [DOC] [TLE] Poker & Pop Culture: Bret Harte's \"The Outcasts of Poker Flat ... [PAR] Aug 30, 2016 ... Bret Harte's classic Old West tale \"The Outcasts of Poker Flat\" explores ... Shipton\n\" (a madam) and the \"Duchess\"  are forcibly exiled from Poker Flat. .... E. \nSimpson wrote a one-act chamber opera dramatizing the story. [DOC] [TLE] The Outcasts of Poker Flat - Dictionary definition of The Outcasts ... [PAR] A small group of ne'er-do-wells are exiled from the town of Poker Flat. ... Francis \nBret Harte was born in 1836 in Albany, New York. ... Harte wrote articles for \nseveral small newspapers, then left San Francisco to teach school in a Sierra \nmining town. ... Many of these gamblers were seeking a new base of operations, \nas the... [DOC] [TLE] The Outcasts of Poker Flat - Dictionary definition of The Outcasts of ... [PAR] The son of an academic, Francis Brett Harte was born August 25, 1836, in Albany\n, New ... these experiences provided Harte with a valuable glimpse of frontier life \nand .... The Outcasts of Poker Flat tells the story of four individuals exiled from a \n..... and, as there was nothing to dispute what he wrote, the character types with... [DOC] [TLE] The Outcasts of Poker Flat \n\n[agent] <answer>The Outcasts of Poker Flat</answer>\n\n[verification] [EVALUATION RESULT]\nQuestion: Bret Harte wrote about these exiles \"of Poker Flat\"\nPredicted answer: 'The Outcasts of Poker Flat'\nGold answers: ['The Outcasts']\nExact Match: 0.0\nF1: 0.4000",
+          "token_cumulative_run": {
+            "optimizer": {
+              "calls": 1,
+              "prompt_tokens": 1385,
+              "completion_tokens": 3618,
+              "total_tokens": 5003
+            },
+            "target": {
+              "calls": 30,
+              "prompt_tokens": 41873,
+              "completion_tokens": 1973,
+              "total_tokens": 43846
+            },
+            "_total": {
+              "calls": 31,
+              "prompt_tokens": 43258,
+              "completion_tokens": 5591,
+              "total_tokens": 48849,
+              "usage_complete": true,
+              "unknown_usage_calls": 0
+            }
+          }
+        },
+        "wall_time_s": 710.5,
+        "assert_graph_skill_failure_count": 2,
+        "tokens": {
+          "optimizer": {
+            "calls": 9,
+            "prompt_tokens": 40431,
+            "completion_tokens": 12612,
+            "total_tokens": 53043
+          },
+          "target": {
+            "calls": 330,
+            "prompt_tokens": 669760,
+            "completion_tokens": 25615,
+            "total_tokens": 695375
+          },
+          "_total": {
+            "calls": 339,
+            "prompt_tokens": 710191,
+            "completion_tokens": 38227,
+            "total_tokens": 748418,
+            "usage_complete": true,
+            "unknown_usage_calls": 0
+          }
+        },
+        "best_skill_path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/original/20261106T070046693226Z-56a880/upstream/best_skill.md",
+        "adaptations": {
+          "source": {
+            "repository": "https://github.com/ruisun7/GraphSkillEvo.git",
+            "commit": "722a8a913b05dc9d1b4078f0bec604cde4dc7529",
+            "tracked_source_clean": true
+          },
+          "initial_skill_origin": "upstream_searchqa_initial",
+          "population_size": 2,
+          "new_candidates_per_round": 2,
+          "operator_schedule": [
+            "mutation_other",
+            "mutation_graph",
+            "crossover_other",
+            "crossover_graph"
+          ],
+          "operator_schedule_policy": "rotate across generations, independent of retained population size",
+          "max_operator_attempts_per_phase_unit": 6,
+          "failure_selector": "original",
+          "optimizer_seed_policy": "optimizer_retry_v1",
+          "truncation_policy": "QA: explicit zero-score failure retained; optimizer: reject and bounded retry",
+          "model_routing": "one metered client, optimizer and target roles; no upstream Azure configuration",
+          "searchqa_prompt": "upstream prompt and 6000-character context truncation",
+          "hotpotqa_prompt": "same QA system prompt, all supplied context passages retained",
+          "test_access_during_evolution": false,
+          "training_feedback": "upstream failure reason and scored trajectory format; no added hidden reference",
+          "validation_cache": "upstream within-run skill-content cache; reuse is not a fresh independent run"
+        },
+        "accounting": {
+          "calls": 339,
+          "completed_calls": 339,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 710191,
+          "completion_tokens": 38227,
+          "charged_completion_tokens": 38227,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 708.9451531179657,
+          "by_role": {
+            "optimizer": {
+              "calls": 9,
+              "prompt_tokens": 40431,
+              "completion_tokens": 12612,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 12612
+            },
+            "target": {
+              "calls": 330,
+              "prompt_tokens": 669760,
+              "completion_tokens": 25615,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 25615
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 339,
+          "completed_calls": 339,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 710191,
+          "completion_tokens": 38227,
+          "charged_completion_tokens": 38227,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 708.9451531179657,
+          "by_role": {
+            "optimizer": {
+              "calls": 9,
+              "prompt_tokens": 40431,
+              "completion_tokens": 12612,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 12612
+            },
+            "target": {
+              "calls": 330,
+              "prompt_tokens": 669760,
+              "completion_tokens": 25615,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 25615
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T070046693226Z-56a880",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 2,
+        "saved_predictions": 330,
+        "error": null
+      }
+    },
+    {
+      "dataset": "searchqa",
+      "seed": 127,
+      "condition": "selected_val",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345/runs/seed-127/searchqa/selected_val/20261106T071245266854Z-171a5f",
+      "status": "completed",
+      "summary": {
+        "condition": "original",
+        "dataset": "searchqa",
+        "split": "val",
+        "n": 30,
+        "em": 0.5666666666666667,
+        "f1": 0.6766666666666666,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 30,
+          "completed_calls": 30,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 41873,
+          "completion_tokens": 1973,
+          "charged_completion_tokens": 1973,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 37.152440167006716,
+          "by_role": {
+            "target": {
+              "calls": 30,
+              "prompt_tokens": 41873,
+              "completion_tokens": 1973,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 1973
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T071245266854Z-171a5f",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 30,
+        "error": null
+      }
+    }
+  ],
+  "purpose": "member_a_formal_development_comparison",
+  "research_results": true,
+  "split": "val",
+  "test_examples_sent_to_model": false,
+  "experiment_seeds": [
+    0,
+    42,
+    127
+  ],
+  "protocol": {},
+  "temporary_server_stopped": true,
+  "elapsed_s": 2656.981109581,
+  "error": null
+}

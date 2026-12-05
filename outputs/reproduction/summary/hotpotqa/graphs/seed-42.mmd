@@ -1,0 +1,16 @@
+flowchart LR
+    s0["g0000_i0000<br/>generation: 0<br/>operator: initial_skill<br/>val_hard: 0.6733<br/>retained: False<br/>selected: False"]
+    s1["g0000_i0001<br/>generation: 0<br/>operator: llm_initialization<br/>val_hard: 0.7267<br/>retained: True<br/>selected: True"]
+    s2["g0001_i0000<br/>generation: 1<br/>operator: mutation_other<br/>val_hard: 0.7133<br/>retained: False<br/>selected: False"]
+    s3["g0001_i0001<br/>generation: 1<br/>operator: mutation_graph<br/>val_hard: 0.7267<br/>retained: True<br/>selected: False"]
+    s4["g0002_i0000<br/>generation: 2<br/>operator: crossover_other<br/>val_hard: 0.7267<br/>retained: False<br/>selected: False"]
+    s5["g0002_i0001<br/>generation: 2<br/>operator: crossover_graph<br/>val_hard: 0.7267<br/>retained: False<br/>selected: False"]
+    s6["g0003_i0000<br/>generation: 3<br/>operator: mutation_other<br/>val_hard: 0.7<br/>retained: False<br/>selected: False"]
+    s7["g0003_i0001<br/>generation: 3<br/>operator: mutation_graph<br/>val_hard: 0.7133<br/>retained: False<br/>selected: False"]
+    s1 --> s2
+    s1 --> s3
+    s3 --> s4
+    s1 --> s4
+    s1 --> s5
+    s1 --> s6
+    s1 --> s7

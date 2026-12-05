@@ -27,13 +27,23 @@ _presets_: [searchqa.pilot]
 
 CLI 与服务启动器使用同一配置加载函数；仓库 `.env` 的模型设置也参与加载，进程环境变量优先于 `.env`。
 `.env` 适合凭据和本机路径覆盖；修改后应检查实际生效配置。组员也可以调整根 `config.yaml`，或参考 `configs/team.local.example.yaml` 创建不提交的本机配置。
-每个实验的 `outputs/<run_id>/config.json` 保存最后实际生效的完整配置。
+每个实验的 `<experiment.output_root>/<run_id>/config.json` 保存最后实际生效的完整配置。
 
 不启动模型即可查看实际生效值：
 
 ```bash
 python -m repro show-config --config configs/searchqa.pilot.yaml
 ```
+
+## 结果目录
+
+`experiment.output_root` 默认使用 `outputs/reproduction`。根配置中的 `exploration` 预设将它设为 `outputs/exploration`，其余实验设置继续由所选数据和方法预设决定。
+
+普通运行、正式批次、离线检查、pilot 和示例都读取生效的输出根。离线、pilot 和示例分别追加 `offline/`、`pilot-check/`、`qwen35-example/`。显式 `--set experiment.output_root=...` 继续具有最高优先级。
+
+`--test-from-batch` 和 `--resume-heldout` 沿用冻结源计划中的模型、数据与输出路径。历史批次迁移重跑前，需要核对这些路径和来源身份。当前两组目录用于集中现有证据及从当前配置新建的运行。
+
+当前结果和共享小文件见 [结果索引](../outputs/README.md)。原始证据保留历史路径字符串，当前文件位置由各组 `summary/index.json` 映射。
 
 ## 模型设置
 

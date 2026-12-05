@@ -229,7 +229,9 @@ def test_standalone_config_keeps_builtin_defaults_without_implicit_project_base(
         monkeypatch.delenv(name, raising=False)
     path = tmp_path / "standalone.yaml"
     path.write_text("experiment:\n  seed: 9\n")
-    assert load_config(path)["model"] == DEFAULTS["model"]
+    config = load_config(path)
+    assert config["model"] == DEFAULTS["model"]
+    assert config["experiment"]["output_root"] == "outputs/reproduction"
 
 
 @pytest.mark.parametrize("field,value", [("backend", "unknown"), ("max_context_tokens", 0)])
@@ -259,3 +261,62 @@ def test_dotenv_precedence_is_shared_by_cli_and_server(tmp_path, monkeypatch):
     monkeypatch.setenv("REPRO_MODEL_NAME", "process-model")
     assert load_config(tmp_path / "config.yaml")["model"]["name"] == "process-model"
     assert load_config(tmp_path / "config.yaml", ["model.name=cli-model"])["model"]["name"] == "cli-model"
+
+
+def test_team_local_example_inherits_shared_output_root(tmp_path):
+    from repro.config import PROJECT_ROOT
+
+    (tmp_path / "config.yaml").write_text(
+        "experiment:\n  output_root: shared-results\npresets:\n"
+        "  searchqa.pilot:\n    data:\n      split_dir: data/pilot/searchqa\n",
+        encoding="utf-8",
+    )
+    config_directory = tmp_path / "configs"
+    config_directory.mkdir()
+    entry = config_directory / "team.local.example.yaml"
+    entry.write_text(
+        (PROJECT_ROOT / "configs/team.local.example.yaml").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+
+    config = load_config(entry)
+    assert config["experiment"]["output_root"] == "shared-results"
+    assert config["data"]["split_dir"] == "data/pilot/searchqa"
+
+
+@pytest.mark.parametrize("dataset", ["searchqa", "hotpotqa"])
+@pytest.mark.parametrize("relative_output", [False, True])
+def test_offline_entrypoints_inherit_shared_output_root(tmp_path, dataset, relative_output):
+    import yaml
+
+    from repro.config import PROJECT_ROOT
+
+    configured_root = "central-results" if relative_output else (tmp_path / "central-results").as_posix()
+    shared = yaml.safe_load((PROJECT_ROOT / "config.yaml").read_text(encoding="utf-8"))
+    shared["experiment"]["output_root"] = configured_root
+    (tmp_path / "config.yaml").write_text(yaml.safe_dump(shared), encoding="utf-8")
+    config_directory = tmp_path / "configs"
+    config_directory.mkdir()
+    entry = config_directory / f"offline.{dataset}.yaml"
+    entry.write_text(
+        (PROJECT_ROOT / "configs" / entry.name).read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+
+    config = load_config(entry)
+
+    assert config["experiment"]["output_root"] == configured_root
+    assert config["experiment"]["profile"] == "synthetic"
+
+
+@pytest.mark.parametrize("dataset", ["searchqa", "hotpotqa"])
+def test_exploration_preset_changes_only_reproduction_output_root(dataset):
+    presets = ["course", f"{dataset}.course"]
+    reproduction = load_config("config.yaml", presets=presets)
+    exploration = load_config("config.yaml", presets=[*presets, "exploration"])
+
+    assert reproduction["experiment"]["output_root"] == "outputs/reproduction"
+    assert exploration["experiment"]["output_root"] == "outputs/exploration"
+    expected = deepcopy(reproduction)
+    expected["experiment"]["output_root"] = "outputs/exploration"
+    assert exploration == expected

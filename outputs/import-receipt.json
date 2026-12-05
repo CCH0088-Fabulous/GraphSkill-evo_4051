@@ -1,0 +1,65 @@
+{
+  "status": "completed",
+  "captured_at": "20261205T144043+0800",
+  "unique_imported_files": 210398,
+  "raw_source_files": 210396,
+  "counts": {
+    "copied": 210398,
+    "reused": 30,
+    "covered": 1469
+  },
+  "groups": {
+    "reproduction": {
+      "files": 107238,
+      "bytes": 1052337694
+    },
+    "exploration": {
+      "files": 103160,
+      "bytes": 1065078815
+    }
+  },
+  "sources": {
+    "old_outputs": {
+      "files": 103109
+    },
+    "results-dev.zip": {
+      "files": 40774,
+      "archive_sha256": "6917eeb11682c3f8276d6132633aaa29163d9eaaf2b9529166d7c3b28145f318",
+      "manifest_sha256": "ec5d7d7e9dcf7bcd53fba22b960bffac1489737dc929eaa79cf82ec317ce42fa"
+    },
+    "results-test.zip": {
+      "files": 66456,
+      "archive_sha256": "29562ba6e306847d61fedd979a8ee5905ea17f631472f244b0e83576b25a3bd9",
+      "manifest_sha256": "9b9e7a3d75de48e62766dbe33653abc242bd58dccde5f6d6dd58174b53d249d1"
+    },
+    "b_to_c": {
+      "extra_files": 87,
+      "covered_files": 1469,
+      "archive_sha256": "11f2d103bfe2606683f2dc549a913245c8e3b451db793a724bfc933f30e67f24"
+    }
+  },
+  "protected_files": {
+    "manifests/experiment-v1-activation.json": "007b2c4d9ed539c038a46196bbf50c24a42d6e870ef7025b52d307dbc2295728",
+    "manifests/README.md": "20fde47038d0bfcd2cc7fb5a0701793eb46a3d95b7c323134995cc87fc9fa4e2",
+    "manifests/frozen-settings-v1-original.md": "3ad8b2820ef59c9089a6b6c7b8862ee8a02e9c35039f1cf4b4be483529f3631c",
+    "manifests/data-v1/hotpotqa.json": "90e1d0f20e8cec9714b768b4cac4dbe1dd01c3297789efd41d28d9c96e3e7b4c",
+    "manifests/data-v1/searchqa.json": "6e411ca1d2f7678a92522efa8cbb238eabe03eb97023757e6ed45a23afa23eab",
+    "manifests/experiment-v1/manifest.sha256": "67949fcaede287d152c11df6264fb4f783be1c18e0d74b8dd8c11378bd5b0785",
+    "manifests/experiment-v1/manifest.json": "9fefe05e56dd8bb944e6fbe9643c5f9d544ce3c11214899bafcf4e8536f82a56",
+    "manifests/hotpotqa-stratified-v2/ids.json": "0975ac37593eaa2beb1d6ff8261998bf4fd35cb58b315a4235712b7f31a639d4",
+    "manifests/hotpotqa-stratified-v2/hotpotqa.json": "f676ea63dbe17cb666dee1708e6a79d78aeb043ce7f6287fd5e64d3f9f28cfc4",
+    "manifests/hotpotqa-stratified-v1/ids.json": "1ae60d93ba783053eb8a27c0fe832302967216ea0abc5e1fef97fb030643203c",
+    "manifests/hotpotqa-stratified-v1/hotpotqa.json": "b74f93c9806a6841015bb4dd8334d9359318534543c26e755c3c04ea18d0dbd8",
+    "manifests/experiment-v1/configs/hotpotqa.original.json": "fc1dfa9b9af6ab99093cf7153ee43a568b043bd2fa2ffbc1704bccb6d3cd6708",
+    "manifests/experiment-v1/configs/searchqa.no_skill.json": "89247527b52e1d744a6e233d3fafa60d38445436c0e28d8cc953abe73465af3f",
+    "manifests/experiment-v1/configs/searchqa.initial_skill.json": "a79d26c400fda07bc9b2f2782972b0f3588140e8755341093b3b3b6250e7c626",
+    "manifests/experiment-v1/configs/hotpotqa.initial_skill.json": "30a0f948fb001c052fe7371be264536ca783b76aa634853f5a5290732c60e9c0",
+    "manifests/experiment-v1/configs/hotpotqa.no_skill.json": "a4af96ecfe319fb6c2da28774e19d8a525ebc6e4ab6674ac1c6eb089e7a386ae",
+    "manifests/experiment-v1/configs/searchqa.original.json": "e9381878b772dda6a3b40322261bb4a78e934f47e1cebdbd1f4c81c21d08c35d",
+    "requirements/lock.linux.txt": "b39161175400a61b0927429e257323bdde87c47543e10f78a24887b9040ee711",
+    "requirements/archive/lock.windows.txt": "f8cfd9e9a27200cc8811a1653b242f64c26be2066e5e53ed842aec4e3f36395e",
+    "third_party/upstream.lock.json": "5357b1996b37e0c8a36508fd6559126f023cb1abcf95ed7370585d4ccd9977a1"
+  },
+  "file_receipt": ".cache/consolidation/20261205T144043+0800/files.jsonl.gz",
+  "verification_scope": "Source and destination bytes, archive handoff SHA-256, original preservation. Existing research metric audits are recorded separately."
+}

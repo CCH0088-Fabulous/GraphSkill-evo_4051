@@ -6,7 +6,7 @@ from copy import deepcopy
 import httpx
 import pytest
 
-from repro.config import DEFAULTS, PROJECT_ROOT, load_config
+from repro.config import DEFAULTS, PROJECT_ROOT, load_config, resolve_path
 from repro.contracts import QAExample
 from repro.datasets.manifests import freeze_splits
 from repro.experiments.baselines import run_baseline
@@ -119,3 +119,32 @@ def test_preflight_failure_is_saved_without_fake_predictions(tmp_path, monkeypat
     assert summary["status"] == "failed"
     assert summary["saved_predictions"] == 0
     assert summary["usage"]["calls"] == 0
+
+
+@pytest.mark.parametrize("offline", [False, True])
+@pytest.mark.parametrize("relative_output", [False, True])
+def test_prepare_run_uses_single_output_root_outside_cwd(
+    tmp_path, monkeypatch, offline, relative_output
+):
+    from repro.experiments import context
+    from repro.inference.offline import OfflineClient
+
+    cfg = config(tmp_path)
+    cfg["data"]["split_dir"] = str(PROJECT_ROOT / "tests/fixtures/searchqa")
+    configured_root = "central-results" if relative_output else str(tmp_path / "central-results")
+    cfg["experiment"]["output_root"] = configured_root
+    working_directory = tmp_path / "elsewhere"
+    working_directory.mkdir()
+    monkeypatch.chdir(working_directory)
+    monkeypatch.setattr(context, "resolve_path", lambda path: resolve_path(path, root=tmp_path))
+    monkeypatch.setattr(context, "capture_model_identity", lambda *args, **kwargs: {})
+    monkeypatch.setattr(context, "source_snapshot", lambda: {})
+    monkeypatch.setattr(context, "environment_snapshot", lambda **kwargs: {})
+    monkeypatch.setattr(context, "ChatClient", lambda settings, ledger, seed: OfflineClient(ledger))
+
+    store, client = context.prepare_run(cfg, offline=offline)
+    client.close()
+    expected_root = tmp_path / "central-results" / "offline" if offline else tmp_path / "central-results"
+    assert store.path.parent == expected_root
+    assert cfg["experiment"]["output_root"] == configured_root
+    assert not (working_directory / "central-results").exists()

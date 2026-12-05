@@ -36,7 +36,7 @@ DEFAULTS: dict[str, Any] = {
     "experiment": {
         "condition": "original",
         "seed": 42,
-        "output_root": "outputs",
+        "output_root": "outputs/reproduction",
         "allow_test": False,
         "profile": "course",
         "initial_skill": None,

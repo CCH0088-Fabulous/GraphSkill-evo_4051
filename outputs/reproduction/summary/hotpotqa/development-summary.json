@@ -1,0 +1,1142 @@
+{
+  "status": "completed",
+  "runs": [
+    {
+      "dataset": "hotpotqa",
+      "seed": 0,
+      "condition": "no_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-0/hotpotqa/no_skill/20261105T072124893053Z-6cbdff",
+      "status": "completed",
+      "summary": {
+        "condition": "no_skill",
+        "dataset": "hotpotqa",
+        "split": "val",
+        "n": 150,
+        "em": 0.7,
+        "f1": 0.8013872053872054,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 150,
+          "completed_calls": 150,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 227496,
+          "completion_tokens": 21016,
+          "charged_completion_tokens": 21016,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 371.54893209200054,
+          "by_role": {
+            "target": {
+              "calls": 150,
+              "prompt_tokens": 227496,
+              "completion_tokens": 21016,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 21016
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T072124893053Z-6cbdff",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 1,
+        "saved_predictions": 150,
+        "error": null
+      }
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": 0,
+      "condition": "initial_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-0/hotpotqa/initial_skill/20261105T072745350650Z-2ab01c",
+      "status": "completed",
+      "summary": {
+        "condition": "initial_skill",
+        "dataset": "hotpotqa",
+        "split": "val",
+        "n": 150,
+        "em": 0.6933333333333334,
+        "f1": 0.8050950080515298,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 150,
+          "completed_calls": 150,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 262746,
+          "completion_tokens": 7348,
+          "charged_completion_tokens": 7348,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 141.13977820000082,
+          "by_role": {
+            "target": {
+              "calls": 150,
+              "prompt_tokens": 262746,
+              "completion_tokens": 7348,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 7348
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T072745350650Z-2ab01c",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 150,
+        "error": null
+      }
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": 0,
+      "condition": "original",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-0/hotpotqa/original/20261105T073015307692Z-38345e",
+      "status": "completed",
+      "summary": {
+        "out_root": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-0/hotpotqa/original/20261105T073015307692Z-38345e/upstream",
+        "population_size": 2,
+        "generations": 3,
+        "best": {
+          "id": "g0002_i0000",
+          "origin": "crossover_other",
+          "parent_ids": [
+            "g0001_i0001",
+            "g0001_i0001"
+          ],
+          "generation": 2,
+          "hash": "a2a09a1ff23e7040",
+          "skill_len": 4243,
+          "train_hard": 0.6,
+          "train_soft": 0.8097924297924297,
+          "val_hard": 0.7266666666666667,
+          "val_soft": 0.8160740740740741,
+          "rank_score": 0.7266666666666667,
+          "survivor_score": 0.7266666666666667,
+          "train_eval_dir": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-0/hotpotqa/original/20261105T073015307692Z-38345e/upstream/generations/generation_0003/evaluations/g0002_i0000/eval_train",
+          "val_eval_dir": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-0/hotpotqa/original/20261105T073015307692Z-38345e/upstream/generations/generation_0002/evaluations/g0002_i0000/eval_val",
+          "train_examples": [
+            {
+              "id": "5adf63195542992d7e9f932e",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.19999999999999998,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted 'Wafangdian' but expected ['Wafangdian Bearing Factory is the largest bearing manufacturer in Asia']",
+              "task": "Which city is famous for its ball bearing industry, Wafangdian or Tumen, Jilin?",
+              "trajectory_snippet": "[agent] Based on the provided text, **Wafangdian** is the city famous for its ball bearing industry. The passage for Wafangdian explicitly states, \"The city is famous for its ball bearing industry,\" whereas the passage for Tumen, Jilin describes it as a border city with Korean descent and markets, but does not mention a ball bearing industry.\n\n<answer>Wafangdian</answer>\n\n[system] [EVALUATION RESULT]\nQuestion: Which city is famous for its ball bearing industry, Wafangdian or Tumen, Jilin?\nPredicted answer: 'Wafangdian'\nGold answers: ['Wafangdian Bearing Factory is the largest bearing manufacturer in Asia']\nExact Match: 0.0\nF1: 0.2000"
+            },
+            {
+              "id": "5ab5954c5542992aa134a36b",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.923076923076923,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted 'in the north of the German state of Schleswig-Holstein' but expected ['north of the German state of Schleswig-Holstein']",
+              "task": "Where is the town where Flensborg Avis is published?",
+              "trajectory_snippet": "[agent] 1. **Parse Query and Identify Anchor**: The question asks for the location of a town. The starting anchor entity is the newspaper \"Flensborg Avis\".\n2. **Locate Anchor Passage**: The passage titled \"[Flensborg Avis]\" contains the relevant information.\n3. **Extract First-Order Relation**: The text states, \"Flensborg Avis is a Danish language daily newspaper, published in Flensburg (Danish: \"Flensborg\" ), Germany.\" The ...[truncated]\n[system] [EVALUATION RESULT]\nQuestion: Where is the town where Flensborg Avis is published?\nPredicted answer: 'in the north of the German state of Schleswig-Holstein'\nGold answers: ['north of the German state of Schleswig-Holstein']\nExact Match: 0.0\nF1: 0.9231"
+            },
+            {
+              "id": "5a9005645542995651fb50a9",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.6666666666666666,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted 'Silverton' but expected ['Silverton, Oklahoma']",
+              "task": "Matt Walsh starred in a 2014 disaster movie about tornadoes striking which city ?",
+              "trajectory_snippet": "[agent] 1. **Parse Query and Identify Anchor**: The anchor entity is \"Matt Walsh\". The target is the name of the city struck by tornadoes in a 2014 disaster movie he starred in.\n2. **Locate Anchor Passage**: The passage titled \"[Matt Walsh (comedian)]\" states: \"He also starred in the 2014 disaster movie 'Into the Storm'.\"\n3. **Extract First-Order Relation**: The first-order relation is the movie title: \"Into the Storm\".\n4. *...[truncated]\n[system] [EVALUATION RESULT]\nQuestion: Matt Walsh starred in a 2014 disaster movie about tornadoes striking which city ?\nPredicted answer: 'Silverton'\nGold answers: ['Silverton, Oklahoma']\nExact Match: 0.0\nF1: 0.6667"
+            }
+          ],
+          "val_examples": [],
+          "train_reflection_context": "### Trajectory 1 (id=5adf63195542992d7e9f932e)\nTask: Which city is famous for its ball bearing industry, Wafangdian or Tumen, Jilin?\nTask type: qa\nFailure reason: EM=0: predicted 'Wafangdian' but expected ['Wafangdian Bearing Factory is the largest bearing manufacturer in Asia']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# HotpotQA: Multi-Hop Entity Tracing\n\n## Global Guidance\nThis skill is adapted for the HotpotQA benchmark, focusing on questions requiring the traversal of multiple facts to link entities across different passages. The agent must act as a reasoning engine that chains information without external knowledge.\n\n### Overview\nThe agent's role is to accept a complex question and a set of titled passages, identify the starting entity, trace a path of relationships through the text to reach the target entity, and extract the final answer.\n\n### General Principles\n- **Context Only**: All reasoning must be strictly derived from the provided passages. Do not use external knowledge.\n- **Entity Consistency**: Ensure the entity name remains consistent across hops (e.g., \"John\" vs. \"Mr. John\").\n- **Chain Verification**: Before finalizing the answer, verify that the last hop in the chain actually contains the requested attribute.\n- **Conciseness**: The final output must be wrapped in `<answer>...</answer>` tags and be minimal.\n\n### Graph-structured Skill Execution Guide\n1. **Selection**: Use the \"Entity Tracing Workflow\" when the question asks to find an entity based on a chain of attributes (e.g., \"Who is the director of the movie starring...\").\n2. **Execution**: Follow the numbered workflow in the selected task graph exactly. Use the node names listed in `## Node Lists` as the step identifiers.\n3. **Output**: The final step extracts the answer and formats it according to the global guidance.\n\n## Node Lists\n\n### Parse Query and Identify Anchor\nIdentify the target entity and the starting anchor entity in the question. Determine the direction of the relationship chain (e.g., from Actor to Movie to Director). Record the exact phrasing of the target if it includes titles or nicknames.\n\n### Locate Anchor Passage\nSearch the provided passage titles and content to find the passage containing the anchor entity. Extract the specific sentence mentioning the anchor.\n\n### Extract First-Order Relation\nFrom the text found in the previous step, identify the entity or attribute directly related to the anchor according to the question's first hop. Record this as the intermediate entity. Preserve the exact title or name format from the text.\n\n### Locate Intermediate Passage\nSearch the remaining passages to find the one containing the intermediate entity identified in the previous step. Ensure the passage title matches the context of the entity.\n\n### Extract Second-Order Relation\nFrom the intermediate passage, locate the sentence containing the intermediate entity and extract the next entity in the chain or the final attribute requested. Ensure the extraction includes full names, nicknames, or specific titles mentioned in the text.\n\n### Verify Chain Continuity\nCross-reference the extracted entities to ensure the transition from the anchor to the intermediate, and then to the target, is logically supported by the text without gaps\n\n#### Target User Prompt\n## Context\n[Sven Gustaf Wingqvist]\nSven Gustaf Wingqvist (10 December 1876 – 17 April 1953) was a Swedish engineer, inventor and industrialist, and one of the founders of Svenska Kullagerfabriken (SKF), one of the world's leading ball bearing and roller bearing makers. Sven Wingqvist invented the multi-row self-aligning ball bearing in 1907.\n\n[Tumen, Jilin]\nTumen is a county-level city in Yanbian Korean Autonomous Prefecture, eastern Jilin province, Northeast China. Of its 136,000 inhabitants, approximately 78,000 (or 57%) are of Korean descent. The two official languages are Chinese and Korean. Tumen is separated from Namyang of North Hamgyong province of North Korea by the Tumen River. Due to this proximity, many North Koreans escaping their country pass through Tumen. Tumen is also the location of a large detention center for captured North Koreans awaiting deportation. Tumen has two major food markets, the South Market and the North Market, where most of the residents purchase their food. Packaged foods and meats are usually sold inside the building, and vegetables are sold outside. There are six elementary schools, with three Korean schools, and three Chinese schools.\n\n[Wafangdian]\nWafangdian (), formerly Fuxian or Fu County (), is one of the two \"northern county-level cities\", the other being Zhuanghe, under the administration of Dalian, located in the south of Liaoning province, China. The city is famous for its ball bearing industry. Wafangdian Bearing Factory is the largest bearing manufacturer in Asia and was initially built by the Japanese during World War II. Its area is 3576.40 km² and its permanent population as of 2010 is 942,197, compared to 1,024,876 registered with hukou permits. The city borders the prefecture-level city of Yingkou to the northeast.\n\n[Frelon (material)]\nFrelon is a polytetrafluoroethylene (PTFE) based material with other proprietary fillers to increase bearing characteristics, such as low wear, low friction, and high strength. It is chemically inert and self lubricating. It qualifies as a class III plain bearing. The load capacity of a frelon-lined bearing is typically four to eight times that of a comparable ball bearing; for instance, a 0.5 in Frelon-lined bearing can support the same load as a 1 in ball bearing.\n\n[Tumen River Bridge]\nThe Tumen River Bridge () is a bridge over the Tumen River, connecting Hunchun City, Jilin Province, China, with Undok County, North Hamgyong Province, North Korea. It was built in 1938 by the Japanese Empire and is 535.2 m long and 6.6 m wide. It is located at Quanhe where the Quan River meets the Tumen River.\n\n[Tumen Border Bridge]\nThe Tumen Border Bridge () is a bridge over the Tumen River, connecting Tumen City, Jilin Province, China, with Onsong County (Namyang), North Hamgyong Province, North Korea. It was built in 1941 by the Japanese and is 515 metres long, 6 metres high, 6 metres wide. Tumen Border Post is located there. A little upstream from the bridge is Tumen Border\n\n[agent] Based on the provided text, **Wafangdian** is the city famous for its ball bearing industry. The passage for Wafangdian explicitly states, \"The city is famous for its ball bearing industry,\" whereas the passage for Tumen, Jilin describes it as a border city with Korean descent and markets, but does not mention a ball bearing industry.\n\n<answer>Wafangdian</answer>\n\n[verification] [EVALUATION RESULT]\nQuestion: Which city is famous for its ball bearing industry, Wafangdian or Tumen, Jilin?\nPredicted answer: 'Wafangdian'\nGold answers: ['Wafangdian Bearing Factory is the largest bearing manufacturer in Asia']\nExact Match: 0.0\nF1: 0.2000\n\n---\n\n### Trajectory 2 (id=5ab5954c5542992aa134a36b)\nTask: Where is the town where Flensborg Avis is published?\nTask type: qa\nFailure reason: EM=0: predicted 'in the north of the German state of Schleswig-Holstein' but expected ['north of the German state of Schleswig-Holstein']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# HotpotQA: Multi-Hop Entity Tracing\n\n## Global Guidance\nThis skill is adapted for the HotpotQA benchmark, focusing on questions requiring the traversal of multiple facts to link entities across different passages. The agent must act as a reasoning engine that chains information without external knowledge.\n\n### Overview\nThe agent's role is to accept a complex question and a set of titled passages, identify the starting entity, trace a path of relationships through the text to reach the target entity, and extract the final answer.\n\n### General Principles\n- **Context Only**: All reasoning must be strictly derived from the provided passages. Do not use external knowledge.\n- **Entity Consistency**: Ensure the entity name remains consistent across hops (e.g., \"John\" vs. \"Mr. John\").\n- **Chain Verification**: Before finalizing the answer, verify that the last hop in the chain actually contains the requested attribute.\n- **Conciseness**: The final output must be wrapped in `<answer>...</answer>` tags and be minimal.\n\n### Graph-structured Skill Execution Guide\n1. **Selection**: Use the \"Entity Tracing Workflow\" when the question asks to find an entity based on a chain of attributes (e.g., \"Who is the director of the movie starring...\").\n2. **Execution**: Follow the numbered workflow in the selected task graph exactly. Use the node names listed in `## Node Lists` as the step identifiers.\n3. **Output**: The final step extracts the answer and formats it according to the global guidance.\n\n## Node Lists\n\n### Parse Query and Identify Anchor\nIdentify the target entity and the starting anchor entity in the question. Determine the direction of the relationship chain (e.g., from Actor to Movie to Director). Record the exact phrasing of the target if it includes titles or nicknames.\n\n### Locate Anchor Passage\nSearch the provided passage titles and content to find the passage containing the anchor entity. Extract the specific sentence mentioning the anchor.\n\n### Extract First-Order Relation\nFrom the text found in the previous step, identify the entity or attribute directly related to the anchor according to the question's first hop. Record this as the intermediate entity. Preserve the exact title or name format from the text.\n\n### Locate Intermediate Passage\nSearch the remaining passages to find the one containing the intermediate entity identified in the previous step. Ensure the passage title matches the context of the entity.\n\n### Extract Second-Order Relation\nFrom the intermediate passage, locate the sentence containing the intermediate entity and extract the next entity in the chain or the final attribute requested. Ensure the extraction includes full names, nicknames, or specific titles mentioned in the text.\n\n### Verify Chain Continuity\nCross-reference the extracted entities to ensure the transition from the anchor to the intermediate, and then to the target, is logically supported by the text without gaps\n\n#### Target User Prompt\n## Context\n[Sogn Avis]\nSogn Avis is a Norwegian newspaper, published in Leikanger in Sogn og Fjordane county. It was named Sogns Avis from 1926 to 1972 and Sogningen/Sogns Avis from 1972 to 1993.\n\n[Broager]\nBroager (] ; German: \"Broacker, South Jutlandic: Braue\" ) is a town with a population of 3,339 (1 January 2014) in Sønderborg Municipality in Region of Southern Denmark, Denmark. It lies on the Broager Peninsula and is therefore surrounded by water on three sides, the waters of Flensborg Fjord leading into the Baltic Sea. The town of Broager lies in the middle of the peninsula by a major road, which leads to the Egernsund Bridge, which crosses over the Egern Strait to the Jutland mainland. The town's two-towered church is its most important landmark.\n\n[Hamar Stiftstidende]\nHamar Stiftstidende is a former Norwegian daily newspaper, published in Hamar, Norway from 1847 to 1971. Its original name was \"Hamar Budstikke\", later \"Hamar Budstikke og Stiftstidende\", then \"Hamar Stiftstidende\". In 1872 editor Olaus Arvesen was forced to leave after disagreements with the owners, and started the competing \"Oplandenes Avis\". \"Hamar Stiftstidende\" was a supporter for the Conservative Party, and later also the Liberal Left Party. The newspaper merged with \"Oplandenes Avis\" in 1916. In 1971 the newspaper was bankrupt.\n\n[Flensborg Avis]\nFlensborg Avis is a Danish language daily newspaper, published in Flensburg (Danish: \"Flensborg\" ), Germany. It is one of two major minority newspapers published in Europe, the other one being \"Der Nordschleswiger\" published in Denmark.\n\n[Flensburg]\nFlensburg (Danish: \"Flensborg\" , Low Saxon: \"Flensborg\", North Frisian: \"Flansborj\", South Jutlandic: \"Flensborre\") is an independent town (\"kreisfreie Stadt\") in the north of the German state of Schleswig-Holstein. Flensburg is the centre of the region of Southern Schleswig. After Kiel and Lübeck it is the third largest town in Schleswig-Holstein.\n\n[Aalesunds Avis]\nAalesunds Avis (The Ålesund Gazette) was a newspaper published in Ålesund, Norway from 1917 to 1958. The paper belonged to the Conservative Party. Publication was halted by the Nazis in 1942. The paper started being published again in 1947, and it appeared weekly until 1958, when it was discontinued.\n\n[Ås Avis]\nÅs Avis (The Ås Gazette) is a weekly newspaper in the municipality of Ås, Norway published by Mediehuset Indre Østfold/Follo, part of Amedia. The first issue was published on May 26, 2006, and the company also began issuing \"Vestby Avis\" at the same time in the neighboring municipality of Vestby. Henrik Christie is the editor and general manager of the newspaper.\n\n[Paul Avis]\nPaul D. L. Avis (born 21 July 1947) is an Anglican priest, theologian and ecumenist. He was General Secretary of the Church of England’s Council for Christian Unity from 1998 to 2011, Theological Consultant to the Anglican Communion Office, London, from 2011 to 2012, and Canon Theologian of Exeter Cathedral, 2008-2013. He is currently Honora\n\n[agent] 1. **Parse Query and Identify Anchor**: The question asks for the location of a town. The starting anchor entity is the newspaper \"Flensborg Avis\".\n2. **Locate Anchor Passage**: The passage titled \"[Flensborg Avis]\" contains the relevant information.\n3. **Extract First-Order Relation**: The text states, \"Flensborg Avis is a Danish language daily newspaper, published in Flensburg (Danish: \"Flensborg\" ), Germany.\" The town associated with the publication is Flensburg.\n4. **Locate Intermediate Pass...[truncated]\n[verification] [EVALUATION RESULT]\nQuestion: Where is the town where Flensborg Avis is published?\nPredicted answer: 'in the north of the German state of Schleswig-Holstein'\nGold answers: ['north of the German state of Schleswig-Holstein']\nExact Match: 0.0\nF1: 0.9231\n\n---\n\n### Trajectory 3 (id=5a9005645542995651fb50a9)\nTask: Matt Walsh starred in a 2014 disaster movie about tornadoes striking which city ?\nTask type: qa\nFailure reason: EM=0: predicted 'Silverton' but expected ['Silverton, Oklahoma']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# HotpotQA: Multi-Hop Entity Tracing\n\n## Global Guidance\nThis skill is adapted for the HotpotQA benchmark, focusing on questions requiring the traversal of multiple facts to link entities across different passages. The agent must act as a reasoning engine that chains information without external knowledge.\n\n### Overview\nThe agent's role is to accept a complex question and a set of titled passages, identify the starting entity, trace a path of relationships through the text to reach the target entity, and extract the final answer.\n\n### General Principles\n- **Context Only**: All reasoning must be strictly derived from the provided passages. Do not use external knowledge.\n- **Entity Consistency**: Ensure the entity name remains consistent across hops (e.g., \"John\" vs. \"Mr. John\").\n- **Chain Verification**: Before finalizing the answer, verify that the last hop in the chain actually contains the requested attribute.\n- **Conciseness**: The final output must be wrapped in `<answer>...</answer>` tags and be minimal.\n\n### Graph-structured Skill Execution Guide\n1. **Selection**: Use the \"Entity Tracing Workflow\" when the question asks to find an entity based on a chain of attributes (e.g., \"Who is the director of the movie starring...\").\n2. **Execution**: Follow the numbered workflow in the selected task graph exactly. Use the node names listed in `## Node Lists` as the step identifiers.\n3. **Output**: The final step extracts the answer and formats it according to the global guidance.\n\n## Node Lists\n\n### Parse Query and Identify Anchor\nIdentify the target entity and the starting anchor entity in the question. Determine the direction of the relationship chain (e.g., from Actor to Movie to Director). Record the exact phrasing of the target if it includes titles or nicknames.\n\n### Locate Anchor Passage\nSearch the provided passage titles and content to find the passage containing the anchor entity. Extract the specific sentence mentioning the anchor.\n\n### Extract First-Order Relation\nFrom the text found in the previous step, identify the entity or attribute directly related to the anchor according to the question's first hop. Record this as the intermediate entity. Preserve the exact title or name format from the text.\n\n### Locate Intermediate Passage\nSearch the remaining passages to find the one containing the intermediate entity identified in the previous step. Ensure the passage title matches the context of the entity.\n\n### Extract Second-Order Relation\nFrom the intermediate passage, locate the sentence containing the intermediate entity and extract the next entity in the chain or the final attribute requested. Ensure the extraction includes full names, nicknames, or specific titles mentioned in the text.\n\n### Verify Chain Continuity\nCross-reference the extracted entities to ensure the transition from the anchor to the intermediate, and then to the target, is logically supported by the text without gaps\n\n#### Target User Prompt\n## Context\n[Into the Storm (2014 film)]\nInto the Storm is a 2014 American found footage disaster film directed by Steven Quale, written by John Swetnam, starring Richard Armitage and Sarah Wayne Callies. The film was released by Warner Bros. Pictures on August 8, 2014. It is a meteorological disaster film about a rash of tornadoes striking Silverton, Oklahoma.\n\n[Disaster film]\nA disaster film or disaster movie is a film genre that has an impending or ongoing disaster as its subject and primary plot device. Such disasters include natural disasters such as floods, earthquakes or asteroid collisions, accidents such as shipwrecks or airplane crashes, or calamities like worldwide disease pandemics. The films usually feature some degree of build-up, the disaster itself, and sometimes the aftermath, usually from the point of view of specific individual characters or their families or portraying the survival tactics of different people.\n\n[The Woman in the Case (play)]\nThe Woman in the Case is a play written by Clyde Fitch. The producing duo of Wagenhals and Colin Kemper opened it on Broadway at the Herald Square Theatre on January 31, 1905. Blanche Walsh starred as Margaret Rolfe, while Robert Drouet played Julian Rolfe.\n\n[David Phillips (cinematographer)]\nDavid Phillips (c. 1956 – February 4, 2017) was an American cinematographer. Phillips made his major feature film debut as the cinematographer for 1995's \"The Basketball Diaries\", which was directed by Scott Kalvert and starred Leonardo DiCaprio and Mark Wahlberg. His additional features film credits included \"Lift\" (2002), starring Kerry Washington; \"Martin & Orloff\" (2002), starring Matt Walsh and Ian Roberts; and \"Beer League\" (2006), which starred and was written by Artie Lange.\n\n[June 1974 Great Plains tornado outbreak]\nThe June 1974 Great Plains tornado outbreak was a significant tornado outbreak that affected portions of the southern Great Plains and the Upper Midwest on June 8, 1974. The outbreak produced 36 tornadoes, at least 19 of them significant or intense, and is the second-deadliest June tornado event in Oklahoma history, with 16 deaths reported in the state, second only to the 35 people killed by an F4 tornado on June 12, 1942, in Oklahoma City. The deadliest tornado of the outbreak was a powerful F4 that struck the town of Drumright in Oklahoma, killing 14 people, 12 of whom were killed at Drumright. Another deadly and destructive F4 tornado struck the town of Emporia in Kansas, killing six more people. The outbreak also produced two F3 tornadoes in the Tulsa metropolitan area that killed two people and, combined with flooding, produced the costliest natural disaster in that city's history up to that time—a disaster worth $30,000,000 (1974 USD). Additionally, the outbreak produced non-tornadic winds in the city which reached 100 kn (115 mi/h ) for several minutes. In addition to confirmed tornadoes, a possible tornado occurred at 8:15 p.m. CST 5 mi south of Cullison in Kansas, producin\n\n[agent] 1. **Parse Query and Identify Anchor**: The anchor entity is \"Matt Walsh\". The target is the name of the city struck by tornadoes in a 2014 disaster movie he starred in.\n2. **Locate Anchor Passage**: The passage titled \"[Matt Walsh (comedian)]\" states: \"He also starred in the 2014 disaster movie 'Into the Storm'.\"\n3. **Extract First-Order Relation**: The first-order relation is the movie title: \"Into the Storm\".\n4. **Locate Intermediate Passage**: Search for the passage about \"Into the Storm\". T...[truncated]\n[verification] [EVALUATION RESULT]\nQuestion: Matt Walsh starred in a 2014 disaster movie about tornadoes striking which city ?\nPredicted answer: 'Silverton'\nGold answers: ['Silverton, Oklahoma']\nExact Match: 0.0\nF1: 0.6667",
+          "token_cumulative_run": {
+            "optimizer": {
+              "calls": 7,
+              "prompt_tokens": 22828,
+              "completion_tokens": 5896,
+              "total_tokens": 28724
+            },
+            "target": {
+              "calls": 810,
+              "prompt_tokens": 1734492,
+              "completion_tokens": 152446,
+              "total_tokens": 1886938
+            },
+            "_total": {
+              "calls": 817,
+              "prompt_tokens": 1757320,
+              "completion_tokens": 158342,
+              "total_tokens": 1915662,
+              "usage_complete": true,
+              "unknown_usage_calls": 0
+            }
+          }
+        },
+        "wall_time_s": 4081.1,
+        "assert_graph_skill_failure_count": 2,
+        "tokens": {
+          "optimizer": {
+            "calls": 11,
+            "prompt_tokens": 48962,
+            "completion_tokens": 9102,
+            "total_tokens": 58064
+          },
+          "target": {
+            "calls": 1140,
+            "prompt_tokens": 2542460,
+            "completion_tokens": 226964,
+            "total_tokens": 2769424
+          },
+          "_total": {
+            "calls": 1151,
+            "prompt_tokens": 2591422,
+            "completion_tokens": 236066,
+            "total_tokens": 2827488,
+            "usage_complete": true,
+            "unknown_usage_calls": 0
+          }
+        },
+        "best_skill_path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-0/hotpotqa/original/20261105T073015307692Z-38345e/upstream/best_skill.md",
+        "adaptations": {
+          "source": {
+            "repository": "https://github.com/ruisun7/GraphSkillEvo.git",
+            "commit": "722a8a913b05dc9d1b4078f0bec604cde4dc7529",
+            "tracked_source_clean": true
+          },
+          "initial_skill_origin": "local_hotpotqa_initial",
+          "population_size": 2,
+          "new_candidates_per_round": 2,
+          "operator_schedule": [
+            "mutation_other",
+            "mutation_graph",
+            "crossover_other",
+            "crossover_graph"
+          ],
+          "operator_schedule_policy": "rotate across generations, independent of retained population size",
+          "max_operator_attempts_per_phase_unit": 6,
+          "failure_selector": "original",
+          "optimizer_seed_policy": "optimizer_retry_v1",
+          "truncation_policy": "QA: explicit zero-score failure retained; optimizer: reject and bounded retry",
+          "model_routing": "one metered client, optimizer and target roles; no upstream Azure configuration",
+          "searchqa_prompt": "upstream prompt and 6000-character context truncation",
+          "hotpotqa_prompt": "same QA system prompt, all supplied context passages retained",
+          "test_access_during_evolution": false,
+          "training_feedback": "upstream failure reason and scored trajectory format; no added hidden reference",
+          "validation_cache": "upstream within-run skill-content cache; reuse is not a fresh independent run"
+        },
+        "accounting": {
+          "calls": 1151,
+          "completed_calls": 1151,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 2591422,
+          "completion_tokens": 236066,
+          "charged_completion_tokens": 236066,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 4075.442838417996,
+          "by_role": {
+            "optimizer": {
+              "calls": 11,
+              "prompt_tokens": 48962,
+              "completion_tokens": 9102,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 9102
+            },
+            "target": {
+              "calls": 1140,
+              "prompt_tokens": 2542460,
+              "completion_tokens": 226964,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 226964
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 1151,
+          "completed_calls": 1151,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 2591422,
+          "completion_tokens": 236066,
+          "charged_completion_tokens": 236066,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 4075.442838417996,
+          "by_role": {
+            "optimizer": {
+              "calls": 11,
+              "prompt_tokens": 48962,
+              "completion_tokens": 9102,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 9102
+            },
+            "target": {
+              "calls": 1140,
+              "prompt_tokens": 2542460,
+              "completion_tokens": 226964,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 226964
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T073015307692Z-38345e",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 2,
+        "saved_predictions": 1140,
+        "error": null
+      }
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": 0,
+      "condition": "selected_val",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-0/hotpotqa/selected_val/20261105T083824685683Z-83916f",
+      "status": "completed",
+      "summary": {
+        "condition": "original",
+        "dataset": "hotpotqa",
+        "split": "val",
+        "n": 150,
+        "em": 0.7266666666666667,
+        "f1": 0.8160740740740741,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 150,
+          "completed_calls": 150,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 360246,
+          "completion_tokens": 41527,
+          "charged_completion_tokens": 41527,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 707.1617353020029,
+          "by_role": {
+            "target": {
+              "calls": 150,
+              "prompt_tokens": 360246,
+              "completion_tokens": 41527,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 41527
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T083824685683Z-83916f",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 1,
+        "saved_predictions": 150,
+        "error": null
+      }
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": 42,
+      "condition": "no_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-42/hotpotqa/no_skill/20261105T085020756826Z-612551",
+      "status": "completed",
+      "summary": {
+        "condition": "no_skill",
+        "dataset": "hotpotqa",
+        "split": "val",
+        "n": 150,
+        "em": 0.6866666666666666,
+        "f1": 0.7955412735412735,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 150,
+          "completed_calls": 150,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 227496,
+          "completion_tokens": 16200,
+          "charged_completion_tokens": 16200,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 283.00192641899866,
+          "by_role": {
+            "target": {
+              "calls": 150,
+              "prompt_tokens": 227496,
+              "completion_tokens": 16200,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 16200
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T085020756826Z-612551",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 150,
+        "error": null
+      }
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": 42,
+      "condition": "initial_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-42/hotpotqa/initial_skill/20261105T085512473494Z-863661",
+      "status": "completed",
+      "summary": {
+        "condition": "initial_skill",
+        "dataset": "hotpotqa",
+        "split": "val",
+        "n": 150,
+        "em": 0.6733333333333333,
+        "f1": 0.7774179894179893,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 150,
+          "completed_calls": 150,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 262746,
+          "completion_tokens": 9001,
+          "charged_completion_tokens": 9001,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 167.96573993099537,
+          "by_role": {
+            "target": {
+              "calls": 150,
+              "prompt_tokens": 262746,
+              "completion_tokens": 9001,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 9001
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T085512473494Z-863661",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 150,
+        "error": null
+      }
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": 42,
+      "condition": "original",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-42/hotpotqa/original/20261105T085809056968Z-0b9fc0",
+      "status": "completed",
+      "summary": {
+        "out_root": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-42/hotpotqa/original/20261105T085809056968Z-0b9fc0/upstream",
+        "population_size": 2,
+        "generations": 3,
+        "best": {
+          "id": "g0000_i0001",
+          "origin": "llm_initialization",
+          "parent_ids": [],
+          "generation": 0,
+          "hash": "037a81149806f9b1",
+          "skill_len": 3939,
+          "train_hard": 0.8666666666666667,
+          "train_soft": 0.9111111111111111,
+          "val_hard": 0.7266666666666667,
+          "val_soft": 0.8277364117364118,
+          "rank_score": 0.7266666666666667,
+          "survivor_score": 0.7266666666666667,
+          "train_eval_dir": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-42/hotpotqa/original/20261105T085809056968Z-0b9fc0/upstream/generations/generation_0003/evaluations/g0000_i0001/eval_train",
+          "val_eval_dir": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-42/hotpotqa/original/20261105T085809056968Z-0b9fc0/upstream/generations/generation_0000/evaluations/g0000_i0001/eval_val",
+          "train_examples": [
+            {
+              "id": "5ae60c6555429929b0807ab2",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.6666666666666666,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted 'Dutch culture' but expected ['Dutch']",
+              "task": "What culture do both the Capital of the Netherlands and Amsterdamned have in common?",
+              "trajectory_snippet": "[agent] Based on the provided texts:\n\n1.  **Identify the Capital of the Netherlands**: The passage titled \"Capital of the Netherlands\" states, \"Amsterdam is the capital of the Netherlands.\"\n2.  **Identify the culture of Amsterdamned**: The passage titled \"Amsterdamned\" describes it as a \"1988 Dutch horror film.\" Being a Dutch film implies it belongs to **Dutch culture**.\n3.  **Identify the culture of Amsterdam**: The passage...[truncated]\n[system] [EVALUATION RESULT]\nQuestion: What culture do both the Capital of the Netherlands and Amsterdamned have in common?\nPredicted answer: 'Dutch culture'\nGold answers: ['Dutch']\nExact Match: 0.0\nF1: 0.6667"
+            },
+            {
+              "id": "5ab7eea755429928e1fe3942",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.0,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted 'They are both film directors and screenwriters' but expected ['director, screenwriter']",
+              "task": "What do Larry Cohen and Wang Xiaoshuai have in common?",
+              "trajectory_snippet": "[agent] Based on the provided context, here is the step-by-step reasoning:\n\n1.  **Analyze Larry Cohen**: The passage titled \"[Larry Cohen]\" identifies him as an American film producer, director, and screenwriter known for horror and science fiction films.\n2.  **Analyze Wang Xiaoshuai**: The passage titled \"[Wang Xiaoshuai]\" identifies him as a Chinese film director, screenwriter, and occasional actor.\n3.  **Compare Attribute...[truncated]\n[system] [EVALUATION RESULT]\nQuestion: What do Larry Cohen and Wang Xiaoshuai have in common?\nPredicted answer: 'They are both film directors and screenwriters'\nGold answers: ['director, screenwriter']\nExact Match: 0.0\nF1: 0.0000"
+            }
+          ],
+          "val_examples": [],
+          "train_reflection_context": "### Trajectory 1 (id=5ae60c6555429929b0807ab2)\nTask: What culture do both the Capital of the Netherlands and Amsterdamned have in common?\nTask type: qa\nFailure reason: EM=0: predicted 'Dutch culture' but expected ['Dutch']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# HotpotQA Multi-Hop Reasoning Skill\n\n## Global Guidance\nThis skill adapts the agent to solve HotpotQA questions using provided titled passages. The agent must connect entities across multiple passages to derive the answer. No external knowledge or reference answers are permitted.\n\n### Overview\n- **Benchmark**: HotpotQA\n- **Role**: Multi-hop reasoning agent\n- **Input**: Question and a list of titled passages\n- **Output**: A concise answer wrapped in `<answer>...</answer>` tags\n\n### General Principles\n1. **Evidence-Only**: Derive answers strictly from the provided passages. Do not hallucinate facts.\n2. **Entity Linking**: Identify entities in the question and trace them through passage titles and sentences to find connections.\n3. **Conciseness**: The final answer must be minimal and directly address the question.\n4. **Sequential Execution**: Follow the graph nodes in the specified order to ensure logical flow from understanding to verification.\n\n### Graph-structured Skill Execution Guide\nTo execute this skill, the agent follows a structured graph approach:\n- **Selection**: Choose the `Multi-Hop Reasoning` workflow when the question requires connecting entities across different passages.\n- **Execution**: Execute the nodes in the exact order defined in the workflow: `Parse Question`, `Identify Entities`, `Locate Passage Context`, `Trace Entity Links`, `Synthesize Evidence`, and `Format Answer`.\n- **Node Usage**: Apply the specific instructions under each node heading in `## Node Lists` while performing the step.\n\n## Node Lists\n\n### Parse Question\nAnalyze the input question to determine the core intent and the specific entities or attributes being queried. Identify if the question requires a multi-hop connection, a comparison, or a direct lookup.\n\n### Identify Entities\nExtract all named entities (people, places, organizations, dates) and key attributes mentioned in the question. Distinguish between the starting entity and the target entity for multi-hop paths.\n\n### Locate Passage Context\nScan the provided passage titles and first sentences to locate the specific passages containing the identified entities. Retrieve the relevant sentences for further analysis.\n\n### Trace Entity Links\nFor multi-hop questions, search the retrieved sentences to find the relationship between the starting entity and intermediate entities. Continue tracing until the target entity or the final attribute is found.\n\n### Synthesize Evidence\nCombine the traced facts to construct a logical chain or comparison. Verify that every step in the chain is explicitly supported by the text. If the chain is broken, stop and report insufficient evidence.\n\n### Format Answer\nConstruct the final response based on the synthesized evidence. Wrap the answer strictly in `<answer>...</answer>` tags. Ensure the answer is concise and directly answers the prompt.\n\n## Task Graphs\n\n### Multi-Hop Reasoning\n**Use when:** The question requires connectin\n\n#### Target User Prompt\n## Context\n[High culture]\nHigh culture encompasses the cultural products of aesthetic value, which a society collectively esteem as art. In popular usage, the term \"high culture\" identifies the culture of an upper class (an aristocracy) or of a status class (the intelligentsia); and also identifies a society’s common repository of broad-range knowledge and tradition (e.g. folk culture) that transcends the social-class system of the society. Sociologically, the term \"high culture\" is contrasted with the term \"low culture\", the forms of popular culture characteristic of the less-educated social classes, such as the barbarians, the Philistines, and \"hoi polloi\" (the masses).\n\n[Popular culture]\nPopular culture or pop culture is the entirety of attitudes, ideas, images, perspectives, and other phenomena within the mainstream of a given culture, especially Western culture of the early to mid-20th century and the emerging global mainstream of the late 20th and early 21st century. Heavily influenced by mass media, this collection of ideas permeates the everyday lives of the society. The most common pop culture categories are: entertainment (movies, music, television, games, memes), sports, news (as in people/places in news), politics, fashion/clothes, technology, and slang. Popular culture has a way of influencing an individual's attitudes towards certain topics.\n\n[Shamanism among Alaska Natives]\nAlaskan Natives have a special connection to the land around them, and a kinship with the animals with whom they share that land. Before the introduction of western culture and the religions that are now practiced in Alaska, there was a common spiritual connection made with the people to the land they occupied. The most common name for this connection is shamanism. Shamanism differs in every culture where it is practiced, in Alaska it is centered in the animals that are common in the area. Through the use of many myths, stories, and ceremonies these animals are personified and their spirits made tangible and in turn are deeply woven within the Native Alaskan people today. It was through the shaman that the spirit world was connected to the natural world. A shaman in Alaskan Native culture was a mediator, healer and the spirit worlds’ mouthpiece. Although shamanism is no longer popularly practiced, it was and continues, to be the heart of the Native Alaskan people.\n\n[Amsterdamned]\nAmsterdamned is a 1988 Dutch horror film directed and written by Dick Maas, and stars Huub Stapel, Monique van de Ven, and Serge-Henri Valcke. The plot revolves around a serial killer who uses the famed canals of the Dutch capital to murder random people, one of which involves a detective's girlfriend linked to the murders.\n\n[2008 Arab Capital of Culture]\nThe 2008 Arab Capital of Culture was chosen to be Damascus, Syria. The Arab Capital of Culture is an initiative undertaken by UNESCO, under the \"Cultural Capitals Program\", to promote and celebrate Arab culture and encourage cooperatio\n\n[agent] Based on the provided texts:\n\n1.  **Identify the Capital of the Netherlands**: The passage titled \"Capital of the Netherlands\" states, \"Amsterdam is the capital of the Netherlands.\"\n2.  **Identify the culture of Amsterdamned**: The passage titled \"Amsterdamned\" describes it as a \"1988 Dutch horror film.\" Being a Dutch film implies it belongs to **Dutch culture**.\n3.  **Identify the culture of Amsterdam**: The passage \"Capital of the Netherlands\" explicitly mentions \"Dutch culture\" in the context...[truncated]\n[verification] [EVALUATION RESULT]\nQuestion: What culture do both the Capital of the Netherlands and Amsterdamned have in common?\nPredicted answer: 'Dutch culture'\nGold answers: ['Dutch']\nExact Match: 0.0\nF1: 0.6667\n\n---\n\n### Trajectory 2 (id=5ab7eea755429928e1fe3942)\nTask: What do Larry Cohen and Wang Xiaoshuai have in common?\nTask type: qa\nFailure reason: EM=0: predicted 'They are both film directors and screenwriters' but expected ['director, screenwriter']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# HotpotQA Multi-Hop Reasoning Skill\n\n## Global Guidance\nThis skill adapts the agent to solve HotpotQA questions using provided titled passages. The agent must connect entities across multiple passages to derive the answer. No external knowledge or reference answers are permitted.\n\n### Overview\n- **Benchmark**: HotpotQA\n- **Role**: Multi-hop reasoning agent\n- **Input**: Question and a list of titled passages\n- **Output**: A concise answer wrapped in `<answer>...</answer>` tags\n\n### General Principles\n1. **Evidence-Only**: Derive answers strictly from the provided passages. Do not hallucinate facts.\n2. **Entity Linking**: Identify entities in the question and trace them through passage titles and sentences to find connections.\n3. **Conciseness**: The final answer must be minimal and directly address the question.\n4. **Sequential Execution**: Follow the graph nodes in the specified order to ensure logical flow from understanding to verification.\n\n### Graph-structured Skill Execution Guide\nTo execute this skill, the agent follows a structured graph approach:\n- **Selection**: Choose the `Multi-Hop Reasoning` workflow when the question requires connecting entities across different passages.\n- **Execution**: Execute the nodes in the exact order defined in the workflow: `Parse Question`, `Identify Entities`, `Locate Passage Context`, `Trace Entity Links`, `Synthesize Evidence`, and `Format Answer`.\n- **Node Usage**: Apply the specific instructions under each node heading in `## Node Lists` while performing the step.\n\n## Node Lists\n\n### Parse Question\nAnalyze the input question to determine the core intent and the specific entities or attributes being queried. Identify if the question requires a multi-hop connection, a comparison, or a direct lookup.\n\n### Identify Entities\nExtract all named entities (people, places, organizations, dates) and key attributes mentioned in the question. Distinguish between the starting entity and the target entity for multi-hop paths.\n\n### Locate Passage Context\nScan the provided passage titles and first sentences to locate the specific passages containing the identified entities. Retrieve the relevant sentences for further analysis.\n\n### Trace Entity Links\nFor multi-hop questions, search the retrieved sentences to find the relationship between the starting entity and intermediate entities. Continue tracing until the target entity or the final attribute is found.\n\n### Synthesize Evidence\nCombine the traced facts to construct a logical chain or comparison. Verify that every step in the chain is explicitly supported by the text. If the chain is broken, stop and report insufficient evidence.\n\n### Format Answer\nConstruct the final response based on the synthesized evidence. Wrap the answer strictly in `<answer>...</answer>` tags. Ensure the answer is concise and directly answers the prompt.\n\n## Task Graphs\n\n### Multi-Hop Reasoning\n**Use when:** The question requires connectin\n\n#### Target User Prompt\n## Context\n[So Close to Paradise]\nSo Close to Paradise () is a 1998 Chinese film directed by Wang Xiaoshuai, a member of Chinese cinema's so-called Sixth Generation. It is alternatively known by the English title Ruan's Song or by its original Chinese title, The Girl From Vietnam (). The film was a coproduction of the Beijing Film Studio, and Beijing Jin Die Yingshi Yishu, as such, it is Wang's first major film production within the Chinese studio system. The film's literal title, The Pole-Carrier and the Girl, refers to two of the main characters played by Shi Yu and Wang Tong.\n\n[Frozen (1997 film)]\nFrozen () is a 1997 Chinese film directed by Wang Xiaoshuai. The film was originally shot in 1994, but was banned by Chinese authorities and had to be smuggled out of the country. Moreover, Wang was operating under a blacklisting from the Chinese Film Bureau that was imposed after his previous film, \"The Days\", was screened internationally without government approval. As such, Wang was forced to use the pseudonym \"Wu Ming\" (literally \"Anonymous\") while making this film.\n\n[11 Flowers]\n11 Flowers () is a 2011 film directed by Wang Xiaoshuai centered on a boy named Wang Han who loses his white shirt which shows that he is his school's best gymnast. The loss of the shirt is to take on greater metaphorical meaning as the film progresses which is inspired by the director's own experience as a youth during the cultural revolution and the more general confusion of childhood.\n\n[Jia Zhangke]\nJia Zhangke (born 24 May 1970) is a Chinese film director and screenwriter. He is generally regarded as a leading figure of the \"Sixth Generation\" movement of Chinese cinema, a group that also includes such figures as Wang Xiaoshuai, Lou Ye, Wang Quan'an and Zhang Yuan.\n\n[Karmic Mahjong]\nKarmic Mahjong () is a 2006 Chinese comedy film directed by Wang Guangli. It stars Francis Ng as a mechanic from Chengdu plagued by bad luck and Cherrie Ying as a young woman who appears to share the same affliction. The film also features cameos by the prominent Chinese directors Wang Xiaoshuai and Jia Zhangke.\n\n[Red Amnesia]\nRed Amnesia () is a 2014 Chinese thriller film directed by Wang Xiaoshuai. The film deals with the psychological impact of an elderly retired widow (played by Lü Zhong)'s past. Wang considers \"Red Amnesia\" to be the last film of his Cultural Revolution trilogy, which includes 2005's \"Shanghai Dreams\" and 2011's \"11 Flowers\". It was released on April 30, 2015.\n\n[Larry Cohen]\nLawrence G. \"Larry\" Cohen (born July 15, 1941) is an American film producer, director, and screenwriter. He is best known as a B-Movie auteur of horror and science fiction films – often containing a police procedural element – during the 1970s and 1980s. He has since concentrated mainly on screenwriting including the Joel Schumacher thriller \"Phone Booth\" (2002), \"Cellular\" (2004) and \"Captivity\" (2007). In 2006 Cohen returned to the directing chair for Mick Garris' \"Masters of Horror\" TV series (\n\n[agent] Based on the provided context, here is the step-by-step reasoning:\n\n1.  **Analyze Larry Cohen**: The passage titled \"[Larry Cohen]\" identifies him as an American film producer, director, and screenwriter known for horror and science fiction films.\n2.  **Analyze Wang Xiaoshuai**: The passage titled \"[Wang Xiaoshuai]\" identifies him as a Chinese film director, screenwriter, and occasional actor.\n3.  **Compare Attributes**:\n    *   **Profession**: Both are explicitly described as **film directors**...[truncated]\n[verification] [EVALUATION RESULT]\nQuestion: What do Larry Cohen and Wang Xiaoshuai have in common?\nPredicted answer: 'They are both film directors and screenwriters'\nGold answers: ['director, screenwriter']\nExact Match: 0.0\nF1: 0.0000",
+          "token_cumulative_run": {
+            "optimizer": {
+              "calls": 2,
+              "prompt_tokens": 2618,
+              "completion_tokens": 4944,
+              "total_tokens": 7562
+            },
+            "target": {
+              "calls": 300,
+              "prompt_tokens": 612042,
+              "completion_tokens": 37970,
+              "total_tokens": 650012
+            },
+            "_total": {
+              "calls": 302,
+              "prompt_tokens": 614660,
+              "completion_tokens": 42914,
+              "total_tokens": 657574,
+              "usage_complete": true,
+              "unknown_usage_calls": 0
+            }
+          }
+        },
+        "wall_time_s": 3101.2,
+        "assert_graph_skill_failure_count": 0,
+        "tokens": {
+          "optimizer": {
+            "calls": 8,
+            "prompt_tokens": 22686,
+            "completion_tokens": 10850,
+            "total_tokens": 33536
+          },
+          "target": {
+            "calls": 990,
+            "prompt_tokens": 2265833,
+            "completion_tokens": 167493,
+            "total_tokens": 2433326
+          },
+          "_total": {
+            "calls": 998,
+            "prompt_tokens": 2288519,
+            "completion_tokens": 178343,
+            "total_tokens": 2466862,
+            "usage_complete": true,
+            "unknown_usage_calls": 0
+          }
+        },
+        "best_skill_path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-42/hotpotqa/original/20261105T085809056968Z-0b9fc0/upstream/best_skill.md",
+        "adaptations": {
+          "source": {
+            "repository": "https://github.com/ruisun7/GraphSkillEvo.git",
+            "commit": "722a8a913b05dc9d1b4078f0bec604cde4dc7529",
+            "tracked_source_clean": true
+          },
+          "initial_skill_origin": "local_hotpotqa_initial",
+          "population_size": 2,
+          "new_candidates_per_round": 2,
+          "operator_schedule": [
+            "mutation_other",
+            "mutation_graph",
+            "crossover_other",
+            "crossover_graph"
+          ],
+          "operator_schedule_policy": "rotate across generations, independent of retained population size",
+          "max_operator_attempts_per_phase_unit": 6,
+          "failure_selector": "original",
+          "optimizer_seed_policy": "optimizer_retry_v1",
+          "truncation_policy": "QA: explicit zero-score failure retained; optimizer: reject and bounded retry",
+          "model_routing": "one metered client, optimizer and target roles; no upstream Azure configuration",
+          "searchqa_prompt": "upstream prompt and 6000-character context truncation",
+          "hotpotqa_prompt": "same QA system prompt, all supplied context passages retained",
+          "test_access_during_evolution": false,
+          "training_feedback": "upstream failure reason and scored trajectory format; no added hidden reference",
+          "validation_cache": "upstream within-run skill-content cache; reuse is not a fresh independent run"
+        },
+        "accounting": {
+          "calls": 998,
+          "completed_calls": 998,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 2288519,
+          "completion_tokens": 178343,
+          "charged_completion_tokens": 178343,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 3096.0372814880066,
+          "by_role": {
+            "optimizer": {
+              "calls": 8,
+              "prompt_tokens": 22686,
+              "completion_tokens": 10850,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 10850
+            },
+            "target": {
+              "calls": 990,
+              "prompt_tokens": 2265833,
+              "completion_tokens": 167493,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 167493
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 998,
+          "completed_calls": 998,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 2288519,
+          "completion_tokens": 178343,
+          "charged_completion_tokens": 178343,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 3096.0372814880066,
+          "by_role": {
+            "optimizer": {
+              "calls": 8,
+              "prompt_tokens": 22686,
+              "completion_tokens": 10850,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 10850
+            },
+            "target": {
+              "calls": 990,
+              "prompt_tokens": 2265833,
+              "completion_tokens": 167493,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 167493
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T085809056968Z-0b9fc0",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 990,
+        "error": null
+      }
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": 42,
+      "condition": "selected_val",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-42/hotpotqa/selected_val/20261105T094958311547Z-6d48fe",
+      "status": "completed",
+      "summary": {
+        "condition": "original",
+        "dataset": "hotpotqa",
+        "split": "val",
+        "n": 150,
+        "em": 0.7266666666666667,
+        "f1": 0.8277364117364118,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 150,
+          "completed_calls": 150,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 349296,
+          "completion_tokens": 28969,
+          "charged_completion_tokens": 28969,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 500.81331361700177,
+          "by_role": {
+            "target": {
+              "calls": 150,
+              "prompt_tokens": 349296,
+              "completion_tokens": 28969,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 28969
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T094958311547Z-6d48fe",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 150,
+        "error": null
+      }
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": 127,
+      "condition": "no_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-127/hotpotqa/no_skill/20261105T095828057176Z-96d25c",
+      "status": "completed",
+      "summary": {
+        "condition": "no_skill",
+        "dataset": "hotpotqa",
+        "split": "val",
+        "n": 150,
+        "em": 0.7066666666666667,
+        "f1": 0.8156383442265794,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 150,
+          "completed_calls": 150,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 227496,
+          "completion_tokens": 16040,
+          "charged_completion_tokens": 16040,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 279.7864168420183,
+          "by_role": {
+            "target": {
+              "calls": 150,
+              "prompt_tokens": 227496,
+              "completion_tokens": 16040,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 16040
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T095828057176Z-96d25c",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 150,
+        "error": null
+      }
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": 127,
+      "condition": "initial_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-127/hotpotqa/initial_skill/20261105T100316647655Z-bd26a8",
+      "status": "completed",
+      "summary": {
+        "condition": "initial_skill",
+        "dataset": "hotpotqa",
+        "split": "val",
+        "n": 150,
+        "em": 0.68,
+        "f1": 0.7938087098087098,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 150,
+          "completed_calls": 150,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 262746,
+          "completion_tokens": 5931,
+          "charged_completion_tokens": 5931,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 118.18995283000186,
+          "by_role": {
+            "target": {
+              "calls": 150,
+              "prompt_tokens": 262746,
+              "completion_tokens": 5931,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 5931
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T100316647655Z-bd26a8",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 150,
+        "error": null
+      }
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": 127,
+      "condition": "original",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-127/hotpotqa/original/20261105T100523613904Z-7cb31e",
+      "status": "completed",
+      "summary": {
+        "out_root": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-127/hotpotqa/original/20261105T100523613904Z-7cb31e/upstream",
+        "population_size": 2,
+        "generations": 3,
+        "best": {
+          "id": "g0000_i0001",
+          "origin": "llm_initialization",
+          "parent_ids": [],
+          "generation": 0,
+          "hash": "dc21d98165e1f58b",
+          "skill_len": 3474,
+          "train_hard": 0.6666666666666666,
+          "train_soft": 0.7533333333333334,
+          "val_hard": 0.7066666666666667,
+          "val_soft": 0.8095970695970696,
+          "rank_score": 0.7066666666666667,
+          "survivor_score": 0.7066666666666667,
+          "train_eval_dir": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-127/hotpotqa/original/20261105T100523613904Z-7cb31e/upstream/generations/generation_0003/evaluations/g0000_i0001/eval_train",
+          "val_eval_dir": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-127/hotpotqa/original/20261105T100523613904Z-7cb31e/upstream/generations/generation_0000/evaluations/g0000_i0001/eval_val",
+          "train_examples": [
+            {
+              "id": "5a8bbd2e5542995d1e6f1435",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.0,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted '1.8 miles' but expected ['3 mi']",
+              "task": "How long is the road course in the auto racing track that is across from a United States Air Force installation in Nevada?",
+              "trajectory_snippet": "[agent] Step 1: Identify the United States Air Force installation in Nevada.\n- Scanning the passages, [Nellis Air Force Base] is described as a \"United States Air Force installation in southern Nevada\".\n\nStep 2: Find the auto racing track across from this installation.\n- Scanning the passages for a track near Nellis Air Force Base, [Stardust International Raceway] mentions: \"Meanwhile, a replacement track, the Las Vegas Spee...[truncated]\n[system] [EVALUATION RESULT]\nQuestion: How long is the road course in the auto racing track that is across from a United States Air Force installation in Nevada?\nPredicted answer: '1.8 miles'\nGold answers: ['3 mi']\nExact Match: 0.0\nF1: 0.0000"
+            },
+            {
+              "id": "5a8d339055429941ae14df96",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.8,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted 'County Kerry' but expected ['County Kerry, Ireland']",
+              "task": "In what county is a structure, known in Irish as a \"caislean\" and regarded as a National Monument, located?",
+              "trajectory_snippet": "[agent] Based on the provided context, the structure known in Irish as \"caisleán\" (or \"caislean\") is identified in the passage \"Tower houses in Britain and Ireland\" as a tower house. The passage titled \"[Ballymalis Castle]\" describes a tower house that is a National Monument and is located in **County Kerry**, Ireland.\n\n<answer>County Kerry</answer>\n\n[system] [EVALUATION RESULT]\nQuestion: In what county is a structure, known in Irish as a \"caislean\" and regarded as a National Monument, located?\nPredicted answer: 'County Kerry'\nGold answers: ['County Kerry, Ireland']\nExact Match: 0.0\nF1: 0.8000"
+            },
+            {
+              "id": "5abb3f69554299642a094a77",
+              "outcome": "failure",
+              "hard": 0.0,
+              "soft": 0.0,
+              "task_type": "qa",
+              "failure_reason": "EM=0: predicted '1990' but expected ['1991']",
+              "task": "What year did the Gulf War begin that required the force of the 101st Airborne Division Artillery?",
+              "trajectory_snippet": "[agent] Based on the provided context, the Gulf War began on **2 August 1990**. The 101st Airborne Division Artillery (DIVARTY) served with the division during Operations Desert Shield and Storm, which were the phases of the Gulf War.\n\n<answer>1990</answer>\n\n[system] [EVALUATION RESULT]\nQuestion: What year did the Gulf War begin that required the force of the 101st Airborne Division Artillery?\nPredicted answer: '1990'\nGold answers: ['1991']\nExact Match: 0.0\nF1: 0.0000"
+            }
+          ],
+          "val_examples": [],
+          "train_reflection_context": "### Trajectory 1 (id=5a8bbd2e5542995d1e6f1435)\nTask: How long is the road course in the auto racing track that is across from a United States Air Force installation in Nevada?\nTask type: qa\nFailure reason: EM=0: predicted '1.8 miles' but expected ['3 mi']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# HotpotQA Multi-Hop Reasoning Skill\n\n## Global Guidance\nThis skill is a specialized adapter for the HotpotQA benchmark, focusing on multi-hop reasoning where answers require connecting entities across multiple provided passages. The agent must strictly adhere to the provided context, resolving cross-passage references without external knowledge or hallucination.\n\n### Overview\n- **Benchmark**: HotpotQA (Multi-hop QA).\n- **Agent Role**: Analyze provided passages, trace entity relationships across documents, and synthesize a final answer based solely on the text.\n\n### General Principles\n- **Context Isolation**: Only use facts explicitly stated in the provided passages. If a fact is missing, the answer cannot be constructed.\n- **Entity Resolution**: Normalize entity names (e.g., synonyms, partial matches) when linking entities across different passage titles.\n- **Evidence Chaining**: For every step in the reasoning chain, cite the specific passage where the fact was found.\n- **Conciseness**: The final output must be a direct answer enclosed in `<answer>...</answer>` tags.\n\n### Graph-structured Skill Execution Guide\n- **Global Guidance**: Sets the rules of engagement for context usage and answer formatting.\n- **Node Lists**: Contains atomic operations like parsing, entity linking, and verification.\n- **Task Graphs**: Defines the execution path for multi-hop queries. The agent selects the `Multi-Hop Entity Chain` workflow when a question requires bridging information across at least two passages.\n\n## Node Lists\n\n### Parse Query Intent\n- Identify the core question type (e.g., \"Who is related to X\", \"When did Y happen to Z\").\n- Extract the target entity (the final answer) and the intermediate entities required to reach it.\n- Determine the number of hops needed by analyzing the question structure.\n\n### Extract Key Entities from Passages\n- Scan all provided passage titles and sentences.\n- Identify and list all entities mentioned that match or are related to the target entities identified in the query.\n- Record the specific claim or fact associated with each entity in its respective passage.\n\n### Link Entities Across Passages\n- Compare entities extracted from different passages to find connections.\n- Verify that the relationship described in one passage logically leads to the entity in the next passage (e.g., Passage A mentions Person X, Passage B mentions Person X's spouse).\n- Construct a chain of evidence: Entity A -> Relation -> Entity B -> Relation -> Target.\n\n### Validate Reasoning Chain\n- Check if the constructed chain covers all constraints of the question (e.g., specific dates, locations, or attributes).\n- Ensure no step in the chain relies on information not present in the provided passages.\n- If the chain is broken or insufficient, flag the query as unanswerable based on current context.\n\n### Synthesize Final Answer\n- Combine the validated facts from the reasoning chain into a coherent sentenc\n\n#### Target User Prompt\n## Context\n[Nellis Air Force Base]\nNellis Air Force Base (\"Nellis\" colloq. ) is a United States Air Force installation in southern Nevada with military schools and more squadrons than any other USAF base. Nellis hosts air combat exercises such as Exercise Red Flag and close air support exercises such as Green Flag-West flown in \"Military Operations Area (MOA) airspace\". associated with the nearby Nevada Test and Training Range (NTTR). The base also has the Combined Air and Space Operations Center-Nellis.\n\n[Patrick Air Force Base]\nPatrick Air Force Base (IATA: COF, ICAO: KCOF, FAA LID: COF) is a United States Air Force installation located between Satellite Beach and Cocoa Beach, in Brevard County, Florida, in the United States. It was named in honor of Major General Mason Patrick, USAAC. An Air Force Space Command (AFSPC) base, it is home to the 45th Space Wing (45 SW). In addition to its \"host wing\" responsibilities at Patrick AFB, the 45 SW controls and operates Cape Canaveral Air Force Station (CCAFS) and the Eastern Range. It was originally opened and operated from 1940 to 1947 as Naval Air Station Banana River, a U.S. Navy airfield. It was then deactivated as a naval installation in 1947 and placed in caretaker status until it was transferred to the Air Force in late 1948.\n\n[Mission Raceway Park]\nMission Raceway Park, also known as MRP, is an auto racing facility located in Mission, British Columbia, Canada. The facility features a ¼ mile NHRA-sanctioned dragstrip, a 2 km 9-turn road course, and a 3 km motocross track. It is owned and operated by the B.C. Custom Car Association, and the BCCCA operates the drag strip directly. The road course and motocross tracks are operated independently by the Sports Car Club of British Columbia (SCCBC) and the Lower Mainland Motocross Club (LMMC) respectively.\n\n[Laredo Air Force Base]\nLaredo Air Force Base is an inactive United States Air Force installation near Laredo, Texas. First activated in 1942 as Laredo Army Airfield, the facility instructed recruits in aerial gunnery during World War II, then as a United States Air Force base in the 1950s and 1960s, performed Undergraduate Pilot Training (UPT) as part of Air Training Command. The base was inactivated in 1973 as part of the drawdown after the Vietnam War.\n\n[Australian Stock Car Auto Racing]\nAUSCAR (Australian Stock Car Auto Racing) was an auto racing sanctioning body owned by Bob Jane, which ran American-style Superspeedway racing in Australia. The initial AUSCAR venue was the 1.801 km (1.119 mi), high-banked (24°) Calder Park Thunderdome Superspeedway in Melbourne, but over time the series expanded to include the Jane owned 1/2 mile (805 metre) Speedway Super Bowl at the eastern end of Adelaide International Raceway which first saw AUSCAR racing in 1990 (the Super Bowl was only other paved oval circuit in Australia with only 7° banking in the corners making it essentially a traditional flat track), the Surfers Paradise Street Circuit, and eventual\n\n[agent] Step 1: Identify the United States Air Force installation in Nevada.\n- Scanning the passages, [Nellis Air Force Base] is described as a \"United States Air Force installation in southern Nevada\".\n\nStep 2: Find the auto racing track across from this installation.\n- Scanning the passages for a track near Nellis Air Force Base, [Stardust International Raceway] mentions: \"Meanwhile, a replacement track, the Las Vegas Speedrome, was announced afterwards and opened in 1972, with a 1.8 mile drag strip a...[truncated]\n[verification] [EVALUATION RESULT]\nQuestion: How long is the road course in the auto racing track that is across from a United States Air Force installation in Nevada?\nPredicted answer: '1.8 miles'\nGold answers: ['3 mi']\nExact Match: 0.0\nF1: 0.0000\n\n---\n\n### Trajectory 2 (id=5a8d339055429941ae14df96)\nTask: In what county is a structure, known in Irish as a \"caislean\" and regarded as a National Monument, located?\nTask type: qa\nFailure reason: EM=0: predicted 'County Kerry' but expected ['County Kerry, Ireland']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# HotpotQA Multi-Hop Reasoning Skill\n\n## Global Guidance\nThis skill is a specialized adapter for the HotpotQA benchmark, focusing on multi-hop reasoning where answers require connecting entities across multiple provided passages. The agent must strictly adhere to the provided context, resolving cross-passage references without external knowledge or hallucination.\n\n### Overview\n- **Benchmark**: HotpotQA (Multi-hop QA).\n- **Agent Role**: Analyze provided passages, trace entity relationships across documents, and synthesize a final answer based solely on the text.\n\n### General Principles\n- **Context Isolation**: Only use facts explicitly stated in the provided passages. If a fact is missing, the answer cannot be constructed.\n- **Entity Resolution**: Normalize entity names (e.g., synonyms, partial matches) when linking entities across different passage titles.\n- **Evidence Chaining**: For every step in the reasoning chain, cite the specific passage where the fact was found.\n- **Conciseness**: The final output must be a direct answer enclosed in `<answer>...</answer>` tags.\n\n### Graph-structured Skill Execution Guide\n- **Global Guidance**: Sets the rules of engagement for context usage and answer formatting.\n- **Node Lists**: Contains atomic operations like parsing, entity linking, and verification.\n- **Task Graphs**: Defines the execution path for multi-hop queries. The agent selects the `Multi-Hop Entity Chain` workflow when a question requires bridging information across at least two passages.\n\n## Node Lists\n\n### Parse Query Intent\n- Identify the core question type (e.g., \"Who is related to X\", \"When did Y happen to Z\").\n- Extract the target entity (the final answer) and the intermediate entities required to reach it.\n- Determine the number of hops needed by analyzing the question structure.\n\n### Extract Key Entities from Passages\n- Scan all provided passage titles and sentences.\n- Identify and list all entities mentioned that match or are related to the target entities identified in the query.\n- Record the specific claim or fact associated with each entity in its respective passage.\n\n### Link Entities Across Passages\n- Compare entities extracted from different passages to find connections.\n- Verify that the relationship described in one passage logically leads to the entity in the next passage (e.g., Passage A mentions Person X, Passage B mentions Person X's spouse).\n- Construct a chain of evidence: Entity A -> Relation -> Entity B -> Relation -> Target.\n\n### Validate Reasoning Chain\n- Check if the constructed chain covers all constraints of the question (e.g., specific dates, locations, or attributes).\n- Ensure no step in the chain relies on information not present in the provided passages.\n- If the chain is broken or insufficient, flag the query as unanswerable based on current context.\n\n### Synthesize Final Answer\n- Combine the validated facts from the reasoning chain into a coherent sentenc\n\n#### Target User Prompt\n## Context\n[Ballymalis Castle]\nBallymalis Castle is a tower house and National Monument located in County Kerry, Ireland.\n\n[Devils Postpile National Monument]\nDevils Postpile National Monument is located near Mammoth Mountain in eastern California. The national monument protects Devils Postpile, an unusual rock formation of columnar basalt. Devils Postpile National Monument encompasses 798 acres and includes two main tourist attractions: the Devils Postpile formation and Rainbow Falls, a waterfall on the Middle Fork of the San Joaquin River. In addition, the John Muir Trail and Pacific Crest Trail merge into one trail as they pass through the monument. Excluding a small developed area containing the monument headquarters, visitor center and a campground; the National Monument lies within the borders of the Ansel Adams Wilderness.\n\n[California Coastal National Monument]\nThe California Coastal National Monument is located along the entire coastline of the U.S. state of California. This monument ensures the protection of all islets, reefs and rock outcroppings along the coast of California within 12 nmi of shore along the entire 1100 mi long California coastline. Conservative estimates are for at least 20,000 such outcroppings. The monument was created by Presidential proclamation on January 11, 2000 with the authority in section two of the Antiquities Act of 1906. s of 2014 , the monument has expanded to 2272 acres . It is managed by the U.S. Bureau of Land Management, an agency of the U.S. Department of the Interior. There are five regulated gateways in which the monument can be accessed; the Trinidad Gateway, Point Arena Gateway, Pigeon Point Gateway, Piedras Balncas-San Simeon Gateway, and Palos Verdes Peninsula Gateway. The California Coastal National Monument is one of the most-viewed national monuments in California although people are usually not aware that they are viewing a national monument.\n\n[Fossil Butte National Monument]\nFossil Butte National Monument is a United States National Monument managed by the National Park Service, located 15 mi west of Kemmerer, Wyoming, United States. It centers on an extraordinary assemblage of Eocene Epoch (56 to 34 million years ago) animal and plant fossils associated with Fossil Lake—the smallest lake of the three great lakes which were then present in what are now Wyoming, Utah, and Colorado. The other two lakes were Lake Gosiute and Lake Uinta. Fossil Butte National Monument was established as a national monument on October 23, 1972.\n\n[Pipe Spring National Monument]\nPipe Spring National Monument is a United States National Monument located in the U.S. state of Arizona, rich with American Indian, early explorer, and Mormon pioneer history. Administered by the National Park Service, Pipe Spring was listed on the National Register of Historic Places on October 15, 1966, and the boundaries of the Pipe Spring National Monument Historic District (a portion of the monument) were expanded in October 2000.\n\n\n\n[agent] Based on the provided context, the structure known in Irish as \"caisleán\" (or \"caislean\") is identified in the passage \"Tower houses in Britain and Ireland\" as a tower house. The passage titled \"[Ballymalis Castle]\" describes a tower house that is a National Monument and is located in **County Kerry**, Ireland.\n\n<answer>County Kerry</answer>\n\n[verification] [EVALUATION RESULT]\nQuestion: In what county is a structure, known in Irish as a \"caislean\" and regarded as a National Monument, located?\nPredicted answer: 'County Kerry'\nGold answers: ['County Kerry, Ireland']\nExact Match: 0.0\nF1: 0.8000\n\n---\n\n### Trajectory 3 (id=5abb3f69554299642a094a77)\nTask: What year did the Gulf War begin that required the force of the 101st Airborne Division Artillery?\nTask type: qa\nFailure reason: EM=0: predicted '1990' but expected ['1991']\nSteps: 1\n\n#### Target System Prompt\nYou are an expert question answering agent.\n\n## Skill\n# HotpotQA Multi-Hop Reasoning Skill\n\n## Global Guidance\nThis skill is a specialized adapter for the HotpotQA benchmark, focusing on multi-hop reasoning where answers require connecting entities across multiple provided passages. The agent must strictly adhere to the provided context, resolving cross-passage references without external knowledge or hallucination.\n\n### Overview\n- **Benchmark**: HotpotQA (Multi-hop QA).\n- **Agent Role**: Analyze provided passages, trace entity relationships across documents, and synthesize a final answer based solely on the text.\n\n### General Principles\n- **Context Isolation**: Only use facts explicitly stated in the provided passages. If a fact is missing, the answer cannot be constructed.\n- **Entity Resolution**: Normalize entity names (e.g., synonyms, partial matches) when linking entities across different passage titles.\n- **Evidence Chaining**: For every step in the reasoning chain, cite the specific passage where the fact was found.\n- **Conciseness**: The final output must be a direct answer enclosed in `<answer>...</answer>` tags.\n\n### Graph-structured Skill Execution Guide\n- **Global Guidance**: Sets the rules of engagement for context usage and answer formatting.\n- **Node Lists**: Contains atomic operations like parsing, entity linking, and verification.\n- **Task Graphs**: Defines the execution path for multi-hop queries. The agent selects the `Multi-Hop Entity Chain` workflow when a question requires bridging information across at least two passages.\n\n## Node Lists\n\n### Parse Query Intent\n- Identify the core question type (e.g., \"Who is related to X\", \"When did Y happen to Z\").\n- Extract the target entity (the final answer) and the intermediate entities required to reach it.\n- Determine the number of hops needed by analyzing the question structure.\n\n### Extract Key Entities from Passages\n- Scan all provided passage titles and sentences.\n- Identify and list all entities mentioned that match or are related to the target entities identified in the query.\n- Record the specific claim or fact associated with each entity in its respective passage.\n\n### Link Entities Across Passages\n- Compare entities extracted from different passages to find connections.\n- Verify that the relationship described in one passage logically leads to the entity in the next passage (e.g., Passage A mentions Person X, Passage B mentions Person X's spouse).\n- Construct a chain of evidence: Entity A -> Relation -> Entity B -> Relation -> Target.\n\n### Validate Reasoning Chain\n- Check if the constructed chain covers all constraints of the question (e.g., specific dates, locations, or attributes).\n- Ensure no step in the chain relies on information not present in the provided passages.\n- If the chain is broken or insufficient, flag the query as unanswerable based on current context.\n\n### Synthesize Final Answer\n- Combine the validated facts from the reasoning chain into a coherent sentenc\n\n#### Target User Prompt\n## Context\n[320th Field Artillery Regiment]\nThe 320th Field Artillery Regiment (FAR) is a field artillery regiment of the United States Army. A parent regiment under the U.S. Army Regimental System, the 320th FAR currently has two active elements in the 101st Airborne Division (Air Assault): 1st Battalion, 320th FAR (1-320 \"Top Guns\") in 2nd Brigade Combat Team; and 3rd Battalion, 320th FAR (3-320 \"Red Knight Rakkasans\") in 3rd Brigade Combat Team. The regiment served with the 82nd Airborne Division during World Wars I and II, and regimental elements have served with the 82nd and 101st Airborne Division, the 193rd Infantry Brigade and the Berlin Brigade, and conducted combat operations in the Dominican Republic, Vietnam, Grenada, Operations Desert Shield and Storm, and the Global War on Terror.\n\n[907th Glider Field Artillery Battalion]\nThe 907th Glider Field Artillery Battalion (907th GFAB), also designated as the 907th Field Artillery Battalion and as the 907th Airborne Field Artillery Battalion, is an inactive field artillery unit of the United States Army. The battalion served in three campaigns with the 82nd Division during World War I; with the 101st Airborne Division during World War II, seeing action in four campaigns, including the Invasion of Normandy, Operation Market Garden and the Battle of the Bulge. After a brief service in the Organized Reserve from 1948-1950, the battalion returned to active duty and the 101st Airborne Division briefly from 1956-1957, before its final inactivation.\n\n[1st Battalion, 320th Field Artillery Regiment]\nThe 1st Battalion, 320th Field Artillery Regiment (1-320 FAR) is the field artillery battalion assigned to the 2nd Brigade Combat Team, 101st Airborne Division. The battalion has been assigned to the 82nd Airborne Division, 11th Airborne Division and 101st Airborne Division. The battalion has participated in World War I, World War II, Operation Power Pack, Operation Urgent Fury, Operation Desert Storm, Operation Iraqi Freedom, Operation Enduring Freedom, and Operation Inherent Resolve.\n\n[1st Battalion, 377th Field Artillery Regiment]\nThe 1st Battalion, 377th Field Artillery Regiment, is an inactive M198 howitzer 155mm field artillery battalion of the United States Army. The battalion has seen service with the 101st Airborne Division during World War II and Vietnam, and deployed to Iraq and Afghanistan during the Global War on Terror. The battalion has been stationed with the 101st Airborne Division at Fort Campbell; with the 18th Field Artillery Brigade and the 82nd Airborne Division at Fort Bragg, North Carolina; and with the 17th Field Artillery Brigade at Fort Lewis, Washington.\n\n[3rd Battalion, 320th Field Artillery Regiment]\nThe 3rd Battalion, 320th Field Artillery Regiment (3-320th FAR) is the field artillery battalion assigned to the Division Artillery (DIVARTY), 101st Airborne Division. The battalion has been assigned to the 82nd Airborne Division, 11th Airborne Division and 101st Airborne Divisio\n\n[agent] Based on the provided context, the Gulf War began on **2 August 1990**. The 101st Airborne Division Artillery (DIVARTY) served with the division during Operations Desert Shield and Storm, which were the phases of the Gulf War.\n\n<answer>1990</answer>\n\n[verification] [EVALUATION RESULT]\nQuestion: What year did the Gulf War begin that required the force of the 101st Airborne Division Artillery?\nPredicted answer: '1990'\nGold answers: ['1991']\nExact Match: 0.0\nF1: 0.0000",
+          "token_cumulative_run": {
+            "optimizer": {
+              "calls": 1,
+              "prompt_tokens": 1309,
+              "completion_tokens": 2030,
+              "total_tokens": 3339
+            },
+            "target": {
+              "calls": 300,
+              "prompt_tokens": 597792,
+              "completion_tokens": 36141,
+              "total_tokens": 633933
+            },
+            "_total": {
+              "calls": 301,
+              "prompt_tokens": 599101,
+              "completion_tokens": 38171,
+              "total_tokens": 637272,
+              "usage_complete": true,
+              "unknown_usage_calls": 0
+            }
+          }
+        },
+        "wall_time_s": 2669.3,
+        "assert_graph_skill_failure_count": 0,
+        "tokens": {
+          "optimizer": {
+            "calls": 9,
+            "prompt_tokens": 36696,
+            "completion_tokens": 7806,
+            "total_tokens": 44502
+          },
+          "target": {
+            "calls": 990,
+            "prompt_tokens": 2074440,
+            "completion_tokens": 144933,
+            "total_tokens": 2219373
+          },
+          "_total": {
+            "calls": 999,
+            "prompt_tokens": 2111136,
+            "completion_tokens": 152739,
+            "total_tokens": 2263875,
+            "usage_complete": true,
+            "unknown_usage_calls": 0
+          }
+        },
+        "best_skill_path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-127/hotpotqa/original/20261105T100523613904Z-7cb31e/upstream/best_skill.md",
+        "adaptations": {
+          "source": {
+            "repository": "https://github.com/ruisun7/GraphSkillEvo.git",
+            "commit": "722a8a913b05dc9d1b4078f0bec604cde4dc7529",
+            "tracked_source_clean": true
+          },
+          "initial_skill_origin": "local_hotpotqa_initial",
+          "population_size": 2,
+          "new_candidates_per_round": 2,
+          "operator_schedule": [
+            "mutation_other",
+            "mutation_graph",
+            "crossover_other",
+            "crossover_graph"
+          ],
+          "operator_schedule_policy": "rotate across generations, independent of retained population size",
+          "max_operator_attempts_per_phase_unit": 6,
+          "failure_selector": "original",
+          "optimizer_seed_policy": "optimizer_retry_v1",
+          "truncation_policy": "QA: explicit zero-score failure retained; optimizer: reject and bounded retry",
+          "model_routing": "one metered client, optimizer and target roles; no upstream Azure configuration",
+          "searchqa_prompt": "upstream prompt and 6000-character context truncation",
+          "hotpotqa_prompt": "same QA system prompt, all supplied context passages retained",
+          "test_access_during_evolution": false,
+          "training_feedback": "upstream failure reason and scored trajectory format; no added hidden reference",
+          "validation_cache": "upstream within-run skill-content cache; reuse is not a fresh independent run"
+        },
+        "accounting": {
+          "calls": 999,
+          "completed_calls": 999,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 2111136,
+          "completion_tokens": 152739,
+          "charged_completion_tokens": 152739,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 2664.376897145992,
+          "by_role": {
+            "optimizer": {
+              "calls": 9,
+              "prompt_tokens": 36696,
+              "completion_tokens": 7806,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 7806
+            },
+            "target": {
+              "calls": 990,
+              "prompt_tokens": 2074440,
+              "completion_tokens": 144933,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 144933
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 999,
+          "completed_calls": 999,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 2111136,
+          "completion_tokens": 152739,
+          "charged_completion_tokens": 152739,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 2664.376897145992,
+          "by_role": {
+            "optimizer": {
+              "calls": 9,
+              "prompt_tokens": 36696,
+              "completion_tokens": 7806,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 7806
+            },
+            "target": {
+              "calls": 990,
+              "prompt_tokens": 2074440,
+              "completion_tokens": 144933,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 144933
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T100523613904Z-7cb31e",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 990,
+        "error": null
+      }
+    },
+    {
+      "dataset": "hotpotqa",
+      "seed": 127,
+      "condition": "selected_val",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e/runs/seed-127/hotpotqa/selected_val/20261105T105001115051Z-8b7e97",
+      "status": "completed",
+      "summary": {
+        "condition": "original",
+        "dataset": "hotpotqa",
+        "split": "val",
+        "n": 150,
+        "em": 0.7066666666666667,
+        "f1": 0.8095970695970696,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 150,
+          "completed_calls": 150,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 335046,
+          "completion_tokens": 30210,
+          "charged_completion_tokens": 30210,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 520.2524516489902,
+          "by_role": {
+            "target": {
+              "calls": 150,
+              "prompt_tokens": 335046,
+              "completion_tokens": 30210,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 30210
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T105001115051Z-8b7e97",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 150,
+        "error": null
+      }
+    }
+  ],
+  "purpose": "member_a_provisional_hotpotqa_development_comparison",
+  "research_results": true,
+  "split": "val",
+  "test_examples_sent_to_model": false,
+  "experiment_seeds": [
+    0,
+    42,
+    127
+  ],
+  "protocol": {
+    "status": "provisional",
+    "sizes": {
+      "train": 300,
+      "val": 150,
+      "test": 1000
+    },
+    "instruction": {
+      "path": "AIAA_4051_Hotpot_QA_Data_in_Evolving_Graph-Structured_Skills_for_LLM_Agents_(1).md",
+      "sha256": "47d0623b7c263ce8011a06ac0da5e53e6a1be03d9298b84ec8f53b171d16fc85"
+    },
+    "sampling": {
+      "method": "sha256_seeded_id_rank_v1",
+      "seed": 42,
+      "difficulty_counts": {
+        "train": {
+          "easy": 100,
+          "medium": 100,
+          "hard": 100
+        },
+        "val": {
+          "easy": 50,
+          "medium": 50,
+          "hard": 50
+        }
+      },
+      "test_count": 1000,
+      "procedure": "Seeded SHA-256 rank within each original difficulty; train first, val next; dev separately"
+    },
+    "test_count_resolution": "1000_user_specified",
+    "pending_confirmation": [
+      "scope versus PDF 100/30/50 cap"
+    ]
+  },
+  "temporary_server_stopped": true,
+  "elapsed_s": 13050.39933354,
+  "error": null
+}

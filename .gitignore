@@ -39,7 +39,17 @@ data/processed/
 data/pilot/
 
 # Experiment outputs and local logs
-outputs/
+outputs/*
+!outputs/README.md
+!outputs/import-receipt.json
+!outputs/reproduction/
+!outputs/exploration/
+outputs/reproduction/*
+outputs/exploration/*
+!outputs/reproduction/README.md
+!outputs/exploration/README.md
+!outputs/reproduction/summary/
+!outputs/exploration/summary/
 *.log
 
 # Dataset/result handoff archives are distributed separately from Git.

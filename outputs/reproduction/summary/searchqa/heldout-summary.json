@@ -1,0 +1,469 @@
+{
+  "status": "completed",
+  "resume_attempt": 0,
+  "runs": [
+    {
+      "seed": 0,
+      "condition": "no_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-0/no_skill/20261106T071343746553Z-fca096",
+      "status": "completed",
+      "summary": {
+        "condition": "no_skill",
+        "dataset": "searchqa",
+        "split": "test",
+        "n": 50,
+        "em": 0.64,
+        "f1": 0.7050922761449077,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 50,
+          "completed_calls": 50,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 58006,
+          "completion_tokens": 4224,
+          "charged_completion_tokens": 4224,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 76.54956088901235,
+          "by_role": {
+            "target": {
+              "calls": 50,
+              "prompt_tokens": 58006,
+              "completion_tokens": 4224,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 4224
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T071343746553Z-fca096",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 50,
+        "error": null
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "initial_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-0/initial_skill/20261106T071508486445Z-7a47d3",
+      "status": "completed",
+      "summary": {
+        "condition": "initial_skill",
+        "dataset": "searchqa",
+        "split": "test",
+        "n": 50,
+        "em": 0.62,
+        "f1": 0.7171721611721611,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 50,
+          "completed_calls": 50,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 70256,
+          "completion_tokens": 10603,
+          "charged_completion_tokens": 10603,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 186.07063985797504,
+          "by_role": {
+            "target": {
+              "calls": 50,
+              "prompt_tokens": 70256,
+              "completion_tokens": 10603,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 10603
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T071508486445Z-7a47d3",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 50,
+        "error": null
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "original",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-0/original/20261106T071822575374Z-f92125",
+      "status": "completed",
+      "summary": {
+        "condition": "original",
+        "dataset": "searchqa",
+        "split": "test",
+        "n": 50,
+        "em": 0.64,
+        "f1": 0.69,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 50,
+          "completed_calls": 50,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 80706,
+          "completion_tokens": 5169,
+          "charged_completion_tokens": 5169,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 94.42069534899929,
+          "by_role": {
+            "target": {
+              "calls": 50,
+              "prompt_tokens": 80706,
+              "completion_tokens": 5169,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 5169
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T071822575374Z-f92125",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 50,
+        "error": null
+      }
+    },
+    {
+      "seed": 42,
+      "condition": "no_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-42/no_skill/20261106T072005139762Z-0faf9a",
+      "status": "completed",
+      "summary": {
+        "condition": "no_skill",
+        "dataset": "searchqa",
+        "split": "test",
+        "n": 50,
+        "em": 0.66,
+        "f1": 0.7353333333333333,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 50,
+          "completed_calls": 50,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 58006,
+          "completion_tokens": 3519,
+          "charged_completion_tokens": 3519,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 64.1733178009963,
+          "by_role": {
+            "target": {
+              "calls": 50,
+              "prompt_tokens": 58006,
+              "completion_tokens": 3519,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 3519
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T072005139762Z-0faf9a",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 50,
+        "error": null
+      }
+    },
+    {
+      "seed": 42,
+      "condition": "initial_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-42/initial_skill/20261106T072117446174Z-54fa69",
+      "status": "completed",
+      "summary": {
+        "condition": "initial_skill",
+        "dataset": "searchqa",
+        "split": "test",
+        "n": 50,
+        "em": 0.64,
+        "f1": 0.6977391304347826,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 50,
+          "completed_calls": 50,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 70256,
+          "completion_tokens": 16490,
+          "charged_completion_tokens": 16490,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 286.4284912220064,
+          "by_role": {
+            "target": {
+              "calls": 50,
+              "prompt_tokens": 70256,
+              "completion_tokens": 16490,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 16490
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T072117446174Z-54fa69",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 1,
+        "saved_predictions": 50,
+        "error": null
+      }
+    },
+    {
+      "seed": 42,
+      "condition": "original",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-42/original/20261106T072611981962Z-9204a3",
+      "status": "completed",
+      "summary": {
+        "condition": "original",
+        "dataset": "searchqa",
+        "split": "test",
+        "n": 50,
+        "em": 0.64,
+        "f1": 0.6977391304347826,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 50,
+          "completed_calls": 50,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 70256,
+          "completion_tokens": 16490,
+          "charged_completion_tokens": 16490,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 286.39745158799633,
+          "by_role": {
+            "target": {
+              "calls": 50,
+              "prompt_tokens": 70256,
+              "completion_tokens": 16490,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 16490
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T072611981962Z-9204a3",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 1,
+        "saved_predictions": 50,
+        "error": null
+      }
+    },
+    {
+      "seed": 127,
+      "condition": "no_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-127/no_skill/20261106T073106455043Z-89e4fa",
+      "status": "completed",
+      "summary": {
+        "condition": "no_skill",
+        "dataset": "searchqa",
+        "split": "test",
+        "n": 50,
+        "em": 0.64,
+        "f1": 0.715939393939394,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 50,
+          "completed_calls": 50,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 58006,
+          "completion_tokens": 7569,
+          "charged_completion_tokens": 7569,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 132.83615688599457,
+          "by_role": {
+            "target": {
+              "calls": 50,
+              "prompt_tokens": 58006,
+              "completion_tokens": 7569,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 7569
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T073106455043Z-89e4fa",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 1,
+        "saved_predictions": 50,
+        "error": null
+      }
+    },
+    {
+      "seed": 127,
+      "condition": "initial_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-127/initial_skill/20261106T073327465163Z-2a7404",
+      "status": "completed",
+      "summary": {
+        "condition": "initial_skill",
+        "dataset": "searchqa",
+        "split": "test",
+        "n": 50,
+        "em": 0.62,
+        "f1": 0.7040460430506513,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 50,
+          "completed_calls": 50,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 70256,
+          "completion_tokens": 8922,
+          "charged_completion_tokens": 8922,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 153.70507490900854,
+          "by_role": {
+            "target": {
+              "calls": 50,
+              "prompt_tokens": 70256,
+              "completion_tokens": 8922,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 8922
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T073327465163Z-2a7404",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 50,
+        "error": null
+      }
+    },
+    {
+      "seed": 127,
+      "condition": "original",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-searchqa/20261106T071330771928Z-9e2604/runs/seed-127/original/20261106T073609385877Z-edae89",
+      "status": "completed",
+      "summary": {
+        "condition": "original",
+        "dataset": "searchqa",
+        "split": "test",
+        "n": 50,
+        "em": 0.62,
+        "f1": 0.7040460430506513,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 50,
+          "completed_calls": 50,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 70256,
+          "completion_tokens": 8922,
+          "charged_completion_tokens": 8922,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 152.11406140000327,
+          "by_role": {
+            "target": {
+              "calls": 50,
+              "prompt_tokens": 70256,
+              "completion_tokens": 8922,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 8922
+            }
+          },
+          "limits": {
+            "max_calls": 600,
+            "max_completion_tokens": 2000000
+          }
+        },
+        "run_id": "20261106T073609385877Z-edae89",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 50,
+        "error": null
+      }
+    }
+  ],
+  "temporary_server_stopped": true,
+  "elapsed_s": 1511.2299147759986,
+  "error": null,
+  "purpose": "member_a_frozen_heldout_evaluation",
+  "source_batch": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/formal/20261106T062905782349Z-a93345",
+  "dataset": "searchqa",
+  "split": "test",
+  "n_per_run": 50,
+  "seeds": [
+    0,
+    42,
+    127
+  ],
+  "conditions": [
+    "no_skill",
+    "initial_skill",
+    "original"
+  ],
+  "optimization_allowed": false,
+  "test_feedback_to_method_development_allowed": false,
+  "member_b_improved_and_ablation_included": false,
+  "note": "Only frozen A conditions; no skill reselection or inference-setting tuning after test"
+}

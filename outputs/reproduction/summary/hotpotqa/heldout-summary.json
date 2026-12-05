@@ -1,0 +1,468 @@
+{
+  "status": "completed",
+  "resume_attempt": 1,
+  "runs": [
+    {
+      "seed": 0,
+      "condition": "no_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/runs/seed-0/no_skill/20261105T112159788076Z-646c31",
+      "status": "completed",
+      "summary": {
+        "condition": "no_skill",
+        "dataset": "hotpotqa",
+        "split": "test",
+        "n": 1000,
+        "em": 0.632,
+        "f1": 0.7807410281743503,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 1000,
+          "completed_calls": 1000,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 1559210,
+          "completion_tokens": 124870,
+          "charged_completion_tokens": 124870,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 2171.5957559559556,
+          "by_role": {
+            "target": {
+              "calls": 1000,
+              "prompt_tokens": 1559210,
+              "completion_tokens": 124870,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 124870
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T112159788076Z-646c31",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 1,
+        "saved_predictions": 1000,
+        "error": null
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "initial_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/runs/seed-0/initial_skill/20261105T115823942621Z-d7f51a",
+      "status": "completed",
+      "summary": {
+        "condition": "initial_skill",
+        "dataset": "hotpotqa",
+        "split": "test",
+        "n": 1000,
+        "em": 0.609,
+        "f1": 0.7525653384299624,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 1000,
+          "completed_calls": 1000,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 1794210,
+          "completion_tokens": 87815,
+          "charged_completion_tokens": 87815,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 1577.7113021939513,
+          "by_role": {
+            "target": {
+              "calls": 1000,
+              "prompt_tokens": 1794210,
+              "completion_tokens": 87815,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 87815
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T115823942621Z-d7f51a",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 2,
+        "saved_predictions": 1000,
+        "error": null
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "original",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/runs/seed-0/original/20261105T122454177223Z-780978",
+      "status": "completed",
+      "summary": {
+        "condition": "original",
+        "dataset": "hotpotqa",
+        "split": "test",
+        "n": 1000,
+        "em": 0.634,
+        "f1": 0.7752546051987228,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 1000,
+          "completed_calls": 1000,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 2444210,
+          "completion_tokens": 271406,
+          "charged_completion_tokens": 271406,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 4617.663354044016,
+          "by_role": {
+            "target": {
+              "calls": 1000,
+              "prompt_tokens": 2444210,
+              "completion_tokens": 271406,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 271406
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T122454177223Z-780978",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 6,
+        "saved_predictions": 1000,
+        "error": null
+      }
+    },
+    {
+      "seed": 42,
+      "condition": "no_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/runs/seed-42/no_skill/20261105T134205051463Z-60a47d",
+      "status": "completed",
+      "summary": {
+        "condition": "no_skill",
+        "dataset": "hotpotqa",
+        "split": "test",
+        "n": 1000,
+        "em": 0.627,
+        "f1": 0.7767887488328665,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 1000,
+          "completed_calls": 1000,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 1559210,
+          "completion_tokens": 129350,
+          "charged_completion_tokens": 129350,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 2230.892797329023,
+          "by_role": {
+            "target": {
+              "calls": 1000,
+              "prompt_tokens": 1559210,
+              "completion_tokens": 129350,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 129350
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T134205051463Z-60a47d",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 2,
+        "saved_predictions": 1000,
+        "error": null
+      }
+    },
+    {
+      "seed": 42,
+      "condition": "initial_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/runs/seed-42/initial_skill/20261105T141928434412Z-2cdc9f",
+      "status": "completed",
+      "summary": {
+        "condition": "initial_skill",
+        "dataset": "hotpotqa",
+        "split": "test",
+        "n": 1000,
+        "em": 0.611,
+        "f1": 0.7511268408630302,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 1000,
+          "completed_calls": 1000,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 1794210,
+          "completion_tokens": 81719,
+          "charged_completion_tokens": 81719,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 1477.1791348069855,
+          "by_role": {
+            "target": {
+              "calls": 1000,
+              "prompt_tokens": 1794210,
+              "completion_tokens": 81719,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 81719
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T141928434412Z-2cdc9f",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 1000,
+        "error": null
+      }
+    },
+    {
+      "seed": 42,
+      "condition": "original",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/runs/seed-42/original/20261105T144417737368Z-5acfbb",
+      "status": "completed",
+      "summary": {
+        "condition": "original",
+        "dataset": "hotpotqa",
+        "split": "test",
+        "n": 1000,
+        "em": 0.632,
+        "f1": 0.773080775887937,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 1000,
+          "completed_calls": 1000,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 2371210,
+          "completion_tokens": 219621,
+          "charged_completion_tokens": 219621,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 3771.357957491022,
+          "by_role": {
+            "target": {
+              "calls": 1000,
+              "prompt_tokens": 2371210,
+              "completion_tokens": 219621,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 219621
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261105T144417737368Z-5acfbb",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 4,
+        "saved_predictions": 1000,
+        "error": null
+      }
+    },
+    {
+      "seed": 127,
+      "condition": "no_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/runs/seed-127/no_skill/20261106T004440109162Z-1da2c1",
+      "status": "completed",
+      "summary": {
+        "condition": "no_skill",
+        "dataset": "hotpotqa",
+        "split": "test",
+        "n": 1000,
+        "em": 0.643,
+        "f1": 0.7897117100220041,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 1000,
+          "completed_calls": 1000,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 1559210,
+          "completion_tokens": 124679,
+          "charged_completion_tokens": 124679,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 2174.306659016,
+          "by_role": {
+            "target": {
+              "calls": 1000,
+              "prompt_tokens": 1559210,
+              "completion_tokens": 124679,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 124679
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261106T004440109162Z-1da2c1",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 2,
+        "saved_predictions": 1000,
+        "error": null
+      }
+    },
+    {
+      "seed": 127,
+      "condition": "initial_skill",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/runs/seed-127/initial_skill/20261106T012107529111Z-f14618",
+      "status": "completed",
+      "summary": {
+        "condition": "initial_skill",
+        "dataset": "hotpotqa",
+        "split": "test",
+        "n": 1000,
+        "em": 0.608,
+        "f1": 0.7442622655260863,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 1000,
+          "completed_calls": 1000,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 1794210,
+          "completion_tokens": 60371,
+          "charged_completion_tokens": 60371,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 1140.4213022730005,
+          "by_role": {
+            "target": {
+              "calls": 1000,
+              "prompt_tokens": 1794210,
+              "completion_tokens": 60371,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 60371
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261106T012107529111Z-f14618",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 0,
+        "saved_predictions": 1000,
+        "error": null
+      }
+    },
+    {
+      "seed": 127,
+      "condition": "original",
+      "path": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/heldout-hotpotqa/20261105T112146929163Z-4a94eb/runs/seed-127/original/20261106T014020529761Z-6e3c1c",
+      "status": "completed",
+      "summary": {
+        "condition": "original",
+        "dataset": "hotpotqa",
+        "split": "test",
+        "n": 1000,
+        "em": 0.637,
+        "f1": 0.7776080848247988,
+        "synthetic": false,
+        "backend_offline": false,
+        "usage": {
+          "calls": 1000,
+          "completed_calls": 1000,
+          "failed_calls": 0,
+          "pending_calls": 0,
+          "prompt_tokens": 2276210,
+          "completion_tokens": 203136,
+          "charged_completion_tokens": 203136,
+          "unknown_usage_calls": 0,
+          "usage_complete": true,
+          "sum_call_latency_s": 3521.261129471011,
+          "by_role": {
+            "target": {
+              "calls": 1000,
+              "prompt_tokens": 2276210,
+              "completion_tokens": 203136,
+              "unknown_usage_calls": 0,
+              "failed_calls": 0,
+              "pending_calls": 0,
+              "charged_completion_tokens": 203136
+            }
+          },
+          "limits": {
+            "max_calls": 3000,
+            "max_completion_tokens": 10000000
+          }
+        },
+        "run_id": "20261106T014020529761Z-6e3c1c",
+        "status": "completed",
+        "failed_predictions": 0,
+        "truncated_predictions": 3,
+        "saved_predictions": 1000,
+        "error": null
+      }
+    }
+  ],
+  "temporary_server_stopped": true,
+  "elapsed_s": 6881.4427412800005,
+  "error": null,
+  "purpose": "member_a_frozen_heldout_evaluation",
+  "source_batch": "/home/admin1/GraphSkill-evo_4051/outputs/linux-transformers/provisional-hotpotqa/20261105T072112040851Z-f6995e",
+  "split": "test",
+  "n_per_run": 1000,
+  "seeds": [
+    0,
+    42,
+    127
+  ],
+  "conditions": [
+    "no_skill",
+    "initial_skill",
+    "original"
+  ],
+  "optimization_allowed": false,
+  "test_feedback_to_method_development_allowed": false,
+  "member_b_improved_and_ablation_included": false,
+  "note": "Only frozen A conditions; no skill reselection or inference-setting tuning after test"
+}

@@ -15,3 +15,6 @@ requirements/archive/** -text
 
 # Binary attachments must not undergo newline conversion.
 *.pdf -text
+
+# Preserve source checksums for shared experiment summaries on every platform.
+outputs/*/summary/** -text whitespace=cr-at-eol

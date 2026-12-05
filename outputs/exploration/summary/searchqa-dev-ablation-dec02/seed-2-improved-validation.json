@@ -1,0 +1,11 @@
+{
+  "evolution": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-dev-ablation-dec02/seed-2-improved/evolution/20261202T095204757041Z-e86495",
+  "validation": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-dev-ablation-dec02/seed-2-improved/validation/20261202T101350332230Z-dd7bd9",
+  "em": 0.7333333333333333,
+  "f1": 0.7933333333333333,
+  "selected_skill": "b1185655e76e0d0677bffe6fc5721282bc5daf37e28328d555fb5228505a5165",
+  "initial_skills": {
+    "g0000_i0000": "e9f28cf458bf8a6d61a858f9dbbeefd4a0d4a3c29f20caa1a7df4bd906851f21",
+    "g0000_i0001": "b349e514e94a50676276d2128ec1fbe52a2300505bb5f37185b424ad40654736"
+  }
+}

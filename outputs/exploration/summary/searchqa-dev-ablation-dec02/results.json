@@ -1,0 +1,93 @@
+{
+  "development": {
+    "seed-1-original": {
+      "evolution": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-seed-replication-1130/seed-1-original/evolution/20261130T071742818830Z-9b501a",
+      "validation": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-seed-replication-1130/seed-1-original/validation/20261130T073756145443Z-6ac190",
+      "em": 0.7,
+      "f1": 0.7933333333333333,
+      "selected_skill": "7b0504f244158cacabe5b858d477975aeb35f152044cf538d88d38b9805988b3",
+      "initial_skills": {
+        "g0000_i0000": "e9f28cf458bf8a6d61a858f9dbbeefd4a0d4a3c29f20caa1a7df4bd906851f21",
+        "g0000_i0001": "c930615fa1b8cea600d04f59a32e805fc6951366cbed74fd0fb0d36bbf7dcbfc"
+      }
+    },
+    "seed-1-ablation": {
+      "evolution": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-seed-replication-1130/seed-1-ablation/evolution/20261130T073836335090Z-44de2d",
+      "validation": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-seed-replication-1130/seed-1-ablation/validation/20261130T075440805978Z-fcd875",
+      "em": 0.7666666666666667,
+      "f1": 0.8266666666666667,
+      "selected_skill": "0b1f5798886e6c98467e2f0f05dbc9ba3186fc374f95fef485c4e97a5dd763fa",
+      "initial_skills": {
+        "g0000_i0000": "e9f28cf458bf8a6d61a858f9dbbeefd4a0d4a3c29f20caa1a7df4bd906851f21",
+        "g0000_i0001": "c930615fa1b8cea600d04f59a32e805fc6951366cbed74fd0fb0d36bbf7dcbfc"
+      }
+    },
+    "seed-2-original": {
+      "evolution": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-seed-replication-1130/seed-2-original/evolution/20261130T075616762420Z-e83b4c",
+      "validation": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-seed-replication-1130/seed-2-original/validation/20261130T082012929028Z-872045",
+      "em": 0.6666666666666666,
+      "f1": 0.7933333333333333,
+      "selected_skill": "6ffb4187bdbde0a3dc7b3d6b8226c33c67400c0bcd27ab80105924788346ec61",
+      "initial_skills": {
+        "g0000_i0000": "e9f28cf458bf8a6d61a858f9dbbeefd4a0d4a3c29f20caa1a7df4bd906851f21",
+        "g0000_i0001": "b349e514e94a50676276d2128ec1fbe52a2300505bb5f37185b424ad40654736"
+      }
+    },
+    "seed-2-ablation": {
+      "evolution": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-seed-replication-1130/seed-2-ablation/evolution/20261130T082117309846Z-5f9000",
+      "validation": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-seed-replication-1130/seed-2-ablation/validation/20261130T084235462305Z-cfb7a2",
+      "em": 0.6666666666666666,
+      "f1": 0.7666666666666667,
+      "selected_skill": "b89cc1263e4b92e066175ba03cd065f14f7f5aea0275fce40b9d1b489da0d1fa",
+      "initial_skills": {
+        "g0000_i0000": "e9f28cf458bf8a6d61a858f9dbbeefd4a0d4a3c29f20caa1a7df4bd906851f21",
+        "g0000_i0001": "b349e514e94a50676276d2128ec1fbe52a2300505bb5f37185b424ad40654736"
+      }
+    },
+    "seed-1-lexical_only": {
+      "evolution": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-dev-ablation-dec02/seed-1-lexical_only/evolution/20261202T084617991617Z-0989ec",
+      "validation": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-dev-ablation-dec02/seed-1-lexical_only/validation/20261202T090648983187Z-d9874b",
+      "em": 0.7333333333333333,
+      "f1": 0.8150326797385621,
+      "selected_skill": "a08ef06bd624574776b4855ad18aecc2da71733a3d32832d649a0ca11b4b083a",
+      "initial_skills": {
+        "g0000_i0000": "e9f28cf458bf8a6d61a858f9dbbeefd4a0d4a3c29f20caa1a7df4bd906851f21",
+        "g0000_i0001": "c930615fa1b8cea600d04f59a32e805fc6951366cbed74fd0fb0d36bbf7dcbfc"
+      }
+    },
+    "seed-1-improved": {
+      "evolution": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-dev-ablation-dec02/seed-1-improved/evolution/20261202T090823540018Z-73305f",
+      "validation": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-dev-ablation-dec02/seed-1-improved/validation/20261202T092520677110Z-e157e3",
+      "em": 0.7666666666666667,
+      "f1": 0.8266666666666667,
+      "selected_skill": "0b1f5798886e6c98467e2f0f05dbc9ba3186fc374f95fef485c4e97a5dd763fa",
+      "initial_skills": {
+        "g0000_i0000": "e9f28cf458bf8a6d61a858f9dbbeefd4a0d4a3c29f20caa1a7df4bd906851f21",
+        "g0000_i0001": "c930615fa1b8cea600d04f59a32e805fc6951366cbed74fd0fb0d36bbf7dcbfc"
+      }
+    },
+    "seed-2-lexical_only": {
+      "evolution": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-dev-ablation-dec02/seed-2-lexical_only/evolution/20261202T092659317780Z-e02f72",
+      "validation": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-dev-ablation-dec02/seed-2-lexical_only/validation/20261202T095059034365Z-0fd2cd",
+      "em": 0.6666666666666666,
+      "f1": 0.7933333333333333,
+      "selected_skill": "6ffb4187bdbde0a3dc7b3d6b8226c33c67400c0bcd27ab80105924788346ec61",
+      "initial_skills": {
+        "g0000_i0000": "e9f28cf458bf8a6d61a858f9dbbeefd4a0d4a3c29f20caa1a7df4bd906851f21",
+        "g0000_i0001": "b349e514e94a50676276d2128ec1fbe52a2300505bb5f37185b424ad40654736"
+      }
+    },
+    "seed-2-improved": {
+      "evolution": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-dev-ablation-dec02/seed-2-improved/evolution/20261202T095204757041Z-e86495",
+      "validation": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/searchqa-dev-ablation-dec02/seed-2-improved/validation/20261202T101350332230Z-dd7bd9",
+      "em": 0.7333333333333333,
+      "f1": 0.7933333333333333,
+      "selected_skill": "b1185655e76e0d0677bffe6fc5721282bc5daf37e28328d555fb5228505a5165",
+      "initial_skills": {
+        "g0000_i0000": "e9f28cf458bf8a6d61a858f9dbbeefd4a0d4a3c29f20caa1a7df4bd906851f21",
+        "g0000_i0001": "b349e514e94a50676276d2128ec1fbe52a2300505bb5f37185b424ad40654736"
+      }
+    }
+  },
+  "failures": {}
+}

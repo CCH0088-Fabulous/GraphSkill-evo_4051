@@ -30,7 +30,9 @@ experiment:
   # Planned experiment seeds: [0, 42, 127]. Override experiment.seed once per batch.
   # Keep preparation seeds and fixed dataset IDs unchanged.
   seed: 42
-  output_root: outputs
+  # Basic reproduction writes here; preset exploration selects the other group.
+  # Browse outputs/README.md and each group summary/ for shared analysis files.
+  output_root: outputs/reproduction
   allow_test: false
   initial_skill: null
 
@@ -85,6 +87,9 @@ preparation:
 # and frozen manifest below. Do not resample or disable a manifest to fix paths.
 # Presets are composed in the order listed by each file in configs/.
 presets:
+  exploration:
+    experiment:
+      output_root: outputs/exploration
   course:
     evolution:
       generations: 3
@@ -96,7 +101,6 @@ presets:
   offline:
     experiment:
       profile: synthetic
-      output_root: outputs/offline
     evolution:
       train_eval_num: 3
       reflection_failure_k: 1

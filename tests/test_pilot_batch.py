@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from repro.config import resolve_path
 from repro.experiments.pilot import load_pilot_configs, run_pilots
 
 
@@ -54,7 +55,10 @@ def test_pilot_round_override_preserves_real_data_and_test_boundaries(
 
 
 @pytest.mark.parametrize("fail_searchqa", [False, True])
-def test_pilot_runs_both_datasets_and_evaluates_only_completed_skills(tmp_path, monkeypatch, fail_searchqa):
+@pytest.mark.parametrize("relative_output", [False, True])
+def test_pilot_runs_both_datasets_and_evaluates_only_completed_skills(
+    tmp_path, monkeypatch, fail_searchqa, relative_output
+):
     from repro.experiments import pilot
 
     invocations = []
@@ -65,7 +69,9 @@ def test_pilot_runs_both_datasets_and_evaluates_only_completed_skills(tmp_path, 
             "data": {"dataset": dataset, "split_dir": dataset},
             "model": {"backend": "transformers", "temperature": 0.0},
             "evolution": {"generations": 1},
-            "experiment": {"allow_test": False, "condition": "original"},
+            "experiment": {
+                "allow_test": False, "condition": "original", "output_root": "default-results",
+            },
         }
         for override in overrides:
             field, value = override.split("=", 1)
@@ -74,7 +80,7 @@ def test_pilot_runs_both_datasets_and_evaluates_only_completed_skills(tmp_path, 
         return result
 
     def manifest(path):
-        return {"dataset": str(path), "synthetic": False, "splits": {"test": {"count": 0}}}
+        return {"dataset": Path(path).name, "synthetic": False, "splits": {"test": {"count": 0}}}
 
     @contextmanager
     def server(_settings, _directory):
@@ -107,11 +113,20 @@ def test_pilot_runs_both_datasets_and_evaluates_only_completed_skills(tmp_path, 
     monkeypatch.setattr(pilot, "PROJECT_ROOT", tmp_path)
     monkeypatch.setattr(pilot, "load_config", config)
     monkeypatch.setattr(pilot, "verify_manifest", manifest)
-    monkeypatch.setattr(pilot, "resolve_path", lambda path: path)
+    monkeypatch.setattr(pilot, "resolve_path", lambda path: resolve_path(path, root=tmp_path))
     monkeypatch.setattr(pilot, "managed_transformers_server", server)
     monkeypatch.setattr(pilot, "run_baseline", baseline)
     monkeypatch.setattr(pilot, "run_evolution_experiment", evolution)
-    result = json.loads((run_pilots(["model.temperature=0.6"]) / "summary.json").read_text(encoding="utf-8"))
+    configured_root = "central-results" if relative_output else (tmp_path / "central-results").as_posix()
+    working_directory = tmp_path / "elsewhere"
+    working_directory.mkdir()
+    monkeypatch.chdir(working_directory)
+    report = run_pilots([
+        "model.temperature=0.6", f"experiment.output_root={configured_root}",
+    ])
+    assert report.parent == tmp_path / "central-results/pilot-check"
+    assert not (tmp_path / "outputs").exists()
+    result = json.loads((report / "summary.json").read_text(encoding="utf-8"))
     assert result["status"] == ("incomplete" if fail_searchqa else "completed")
     assert result["test_examples_used"] is False
     assert len(result["runs"]) == 8

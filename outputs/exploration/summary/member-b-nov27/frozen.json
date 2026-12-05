@@ -1,0 +1,666 @@
+[
+  {
+    "key": "searchqa-42-improved",
+    "skill": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/member-b-nov27/searchqa-42-improved/20261129T043201538382Z-52d6b2/improved/20261129T043250424771Z-b3a6c0/upstream/best_skill.md",
+    "sha256": "bf551574cd049fe34ab57901b1d83d0d38ec0dc284de1765942ec0c392b4f6c5",
+    "config": {
+      "model": {
+        "backend": "transformers",
+        "name": "Qwen/Qwen3.5-9B",
+        "base_url": "http://127.0.0.1:18451/v1",
+        "api_key_env": "REPRO_API_KEY",
+        "local_path": "/hpc2hdd/home/wtao565/graphskill-b-1127/model",
+        "max_completion_tokens": 4096,
+        "temperature": 0.6,
+        "top_p": 1.0,
+        "top_k": 50,
+        "seed_policy": "optimizer_retry_v1",
+        "timeout_s": 360,
+        "max_retries": 1,
+        "enable_thinking": false,
+        "max_context_tokens": 16384
+      },
+      "data": {
+        "dataset": "searchqa",
+        "split_dir": "data/processed/searchqa",
+        "manifest": "manifests/data-v1/searchqa.json"
+      },
+      "experiment": {
+        "condition": "improved",
+        "seed": 42,
+        "output_root": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/member-b-nov27/test/searchqa-42-improved",
+        "allow_test": true,
+        "profile": "course",
+        "initial_skill": null
+      },
+      "evolution": {
+        "generations": 3,
+        "population_size": 2,
+        "new_candidates_per_round": 2,
+        "train_eval_num": 15,
+        "reflection_failure_k": 3,
+        "selector": "improved",
+        "operator_schedule": [
+          "mutation_other",
+          "mutation_graph",
+          "crossover_other",
+          "crossover_graph"
+        ],
+        "operator_max_completion_tokens": 4096,
+        "graph_retry_attempts": 2,
+        "max_operator_attempts": 6
+      },
+      "budget": {
+        "max_calls": 600,
+        "max_completion_tokens": 2000000,
+        "gpu_hours_reference": 40
+      },
+      "preparation": {
+        "raw_cache_dir": "data/raw",
+        "searchqa_manifest_dir": "third_party/GraphSkillEvo/data/searchqa_id_split",
+        "searchqa_revision": "c1a979068ba118d85467179b704031d113d689cc",
+        "hotpotqa_revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+        "searchqa_download_mode": "parquet",
+        "hotpotqa_download_mode": "parquet",
+        "hotpotqa_source": "official-public",
+        "searchqa_raw_path": null,
+        "hotpotqa_raw_train": null,
+        "hotpotqa_raw_val": null,
+        "hotpotqa_raw_test": null,
+        "hotpotqa_train_per_level": 100,
+        "hotpotqa_val_per_level": 50,
+        "hotpotqa_test_count": 1000,
+        "hotpotqa_protocol_file": "hotpot_split.md",
+        "hotpotqa_ids_output": "manifests/hotpotqa-stratified-v2/ids.json",
+        "seed": 42,
+        "train_count": 100,
+        "val_count": 30,
+        "test_count": 50,
+        "pilot_seed": 42,
+        "pilot_train_count": 10,
+        "pilot_val_count": 5
+      }
+    }
+  },
+  {
+    "key": "searchqa-42-ablation",
+    "skill": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/member-b-nov27/searchqa-42-ablation/20261129T050639601188Z-5df05b/ablation/20261129T050714119554Z-96ed64/upstream/best_skill.md",
+    "sha256": "76882ce43c5feae22b38de9807a980b7ae68f84b6e488d98401a072240dbe4e5",
+    "config": {
+      "model": {
+        "backend": "transformers",
+        "name": "Qwen/Qwen3.5-9B",
+        "base_url": "http://127.0.0.1:18451/v1",
+        "api_key_env": "REPRO_API_KEY",
+        "local_path": "/hpc2hdd/home/wtao565/graphskill-b-1127/model",
+        "max_completion_tokens": 4096,
+        "temperature": 0.6,
+        "top_p": 1.0,
+        "top_k": 50,
+        "seed_policy": "optimizer_retry_v1",
+        "timeout_s": 360,
+        "max_retries": 1,
+        "enable_thinking": false,
+        "max_context_tokens": 16384
+      },
+      "data": {
+        "dataset": "searchqa",
+        "split_dir": "data/processed/searchqa",
+        "manifest": "manifests/data-v1/searchqa.json"
+      },
+      "experiment": {
+        "condition": "ablation",
+        "seed": 42,
+        "output_root": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/member-b-nov27/test/searchqa-42-ablation",
+        "allow_test": true,
+        "profile": "course",
+        "initial_skill": null
+      },
+      "evolution": {
+        "generations": 3,
+        "population_size": 2,
+        "new_candidates_per_round": 2,
+        "train_eval_num": 15,
+        "reflection_failure_k": 3,
+        "selector": "ablation",
+        "operator_schedule": [
+          "mutation_other",
+          "mutation_graph",
+          "crossover_other",
+          "crossover_graph"
+        ],
+        "operator_max_completion_tokens": 4096,
+        "graph_retry_attempts": 2,
+        "max_operator_attempts": 6
+      },
+      "budget": {
+        "max_calls": 600,
+        "max_completion_tokens": 2000000,
+        "gpu_hours_reference": 40
+      },
+      "preparation": {
+        "raw_cache_dir": "data/raw",
+        "searchqa_manifest_dir": "third_party/GraphSkillEvo/data/searchqa_id_split",
+        "searchqa_revision": "c1a979068ba118d85467179b704031d113d689cc",
+        "hotpotqa_revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+        "searchqa_download_mode": "parquet",
+        "hotpotqa_download_mode": "parquet",
+        "hotpotqa_source": "official-public",
+        "searchqa_raw_path": null,
+        "hotpotqa_raw_train": null,
+        "hotpotqa_raw_val": null,
+        "hotpotqa_raw_test": null,
+        "hotpotqa_train_per_level": 100,
+        "hotpotqa_val_per_level": 50,
+        "hotpotqa_test_count": 1000,
+        "hotpotqa_protocol_file": "hotpot_split.md",
+        "hotpotqa_ids_output": "manifests/hotpotqa-stratified-v2/ids.json",
+        "seed": 42,
+        "train_count": 100,
+        "val_count": 30,
+        "test_count": 50,
+        "pilot_seed": 42,
+        "pilot_train_count": 10,
+        "pilot_val_count": 5
+      }
+    }
+  },
+  {
+    "key": "searchqa-127-improved",
+    "skill": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/member-b-nov27/searchqa-127-improved/20261129T103813609602Z-d3ebba/improved/20261129T103903368086Z-8f1a15/upstream/best_skill.md",
+    "sha256": "489124dff658e56edd275eb0feba710a2a05774ab09e85c5907cd15cd4c1ba8e",
+    "config": {
+      "model": {
+        "backend": "transformers",
+        "name": "Qwen/Qwen3.5-9B",
+        "base_url": "http://127.0.0.1:18451/v1",
+        "api_key_env": "REPRO_API_KEY",
+        "local_path": "/hpc2hdd/home/wtao565/graphskill-b-1127/model",
+        "max_completion_tokens": 4096,
+        "temperature": 0.6,
+        "top_p": 1.0,
+        "top_k": 50,
+        "seed_policy": "optimizer_retry_v1",
+        "timeout_s": 360,
+        "max_retries": 1,
+        "enable_thinking": false,
+        "max_context_tokens": 16384
+      },
+      "data": {
+        "dataset": "searchqa",
+        "split_dir": "data/processed/searchqa",
+        "manifest": "manifests/data-v1/searchqa.json"
+      },
+      "experiment": {
+        "condition": "improved",
+        "seed": 127,
+        "output_root": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/member-b-nov27/test/searchqa-127-improved",
+        "allow_test": true,
+        "profile": "course",
+        "initial_skill": null
+      },
+      "evolution": {
+        "generations": 3,
+        "population_size": 2,
+        "new_candidates_per_round": 2,
+        "train_eval_num": 15,
+        "reflection_failure_k": 3,
+        "selector": "improved",
+        "operator_schedule": [
+          "mutation_other",
+          "mutation_graph",
+          "crossover_other",
+          "crossover_graph"
+        ],
+        "operator_max_completion_tokens": 4096,
+        "graph_retry_attempts": 2,
+        "max_operator_attempts": 6
+      },
+      "budget": {
+        "max_calls": 600,
+        "max_completion_tokens": 2000000,
+        "gpu_hours_reference": 40
+      },
+      "preparation": {
+        "raw_cache_dir": "data/raw",
+        "searchqa_manifest_dir": "third_party/GraphSkillEvo/data/searchqa_id_split",
+        "searchqa_revision": "c1a979068ba118d85467179b704031d113d689cc",
+        "hotpotqa_revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+        "searchqa_download_mode": "parquet",
+        "hotpotqa_download_mode": "parquet",
+        "hotpotqa_source": "official-public",
+        "searchqa_raw_path": null,
+        "hotpotqa_raw_train": null,
+        "hotpotqa_raw_val": null,
+        "hotpotqa_raw_test": null,
+        "hotpotqa_train_per_level": 100,
+        "hotpotqa_val_per_level": 50,
+        "hotpotqa_test_count": 1000,
+        "hotpotqa_protocol_file": "hotpot_split.md",
+        "hotpotqa_ids_output": "manifests/hotpotqa-stratified-v2/ids.json",
+        "seed": 42,
+        "train_count": 100,
+        "val_count": 30,
+        "test_count": 50,
+        "pilot_seed": 42,
+        "pilot_train_count": 10,
+        "pilot_val_count": 5
+      }
+    }
+  },
+  {
+    "key": "searchqa-127-ablation",
+    "skill": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/member-b-nov27/searchqa-127-ablation/20261129T110156617029Z-9b50e4/ablation/20261129T110231080943Z-aabc47/upstream/best_skill.md",
+    "sha256": "2ffff95c804bebd5111bd01f1b2ddd39b7ce5728b5cb27856a80178237ded367",
+    "config": {
+      "model": {
+        "backend": "transformers",
+        "name": "Qwen/Qwen3.5-9B",
+        "base_url": "http://127.0.0.1:18451/v1",
+        "api_key_env": "REPRO_API_KEY",
+        "local_path": "/hpc2hdd/home/wtao565/graphskill-b-1127/model",
+        "max_completion_tokens": 4096,
+        "temperature": 0.6,
+        "top_p": 1.0,
+        "top_k": 50,
+        "seed_policy": "optimizer_retry_v1",
+        "timeout_s": 360,
+        "max_retries": 1,
+        "enable_thinking": false,
+        "max_context_tokens": 16384
+      },
+      "data": {
+        "dataset": "searchqa",
+        "split_dir": "data/processed/searchqa",
+        "manifest": "manifests/data-v1/searchqa.json"
+      },
+      "experiment": {
+        "condition": "ablation",
+        "seed": 127,
+        "output_root": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/member-b-nov27/test/searchqa-127-ablation",
+        "allow_test": true,
+        "profile": "course",
+        "initial_skill": null
+      },
+      "evolution": {
+        "generations": 3,
+        "population_size": 2,
+        "new_candidates_per_round": 2,
+        "train_eval_num": 15,
+        "reflection_failure_k": 3,
+        "selector": "ablation",
+        "operator_schedule": [
+          "mutation_other",
+          "mutation_graph",
+          "crossover_other",
+          "crossover_graph"
+        ],
+        "operator_max_completion_tokens": 4096,
+        "graph_retry_attempts": 2,
+        "max_operator_attempts": 6
+      },
+      "budget": {
+        "max_calls": 600,
+        "max_completion_tokens": 2000000,
+        "gpu_hours_reference": 40
+      },
+      "preparation": {
+        "raw_cache_dir": "data/raw",
+        "searchqa_manifest_dir": "third_party/GraphSkillEvo/data/searchqa_id_split",
+        "searchqa_revision": "c1a979068ba118d85467179b704031d113d689cc",
+        "hotpotqa_revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+        "searchqa_download_mode": "parquet",
+        "hotpotqa_download_mode": "parquet",
+        "hotpotqa_source": "official-public",
+        "searchqa_raw_path": null,
+        "hotpotqa_raw_train": null,
+        "hotpotqa_raw_val": null,
+        "hotpotqa_raw_test": null,
+        "hotpotqa_train_per_level": 100,
+        "hotpotqa_val_per_level": 50,
+        "hotpotqa_test_count": 1000,
+        "hotpotqa_protocol_file": "hotpot_split.md",
+        "hotpotqa_ids_output": "manifests/hotpotqa-stratified-v2/ids.json",
+        "seed": 42,
+        "train_count": 100,
+        "val_count": 30,
+        "test_count": 50,
+        "pilot_seed": 42,
+        "pilot_train_count": 10,
+        "pilot_val_count": 5
+      }
+    }
+  },
+  {
+    "key": "hotpotqa-42-improved",
+    "skill": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/member-b-nov27/hotpotqa-42-improved/20261129T060405401217Z-9d4ddc/improved/20261129T060440067893Z-176662/upstream/best_skill.md",
+    "sha256": "b1712cf05748b27170448641f55cd1c52b634451613d4a822558161be7b2b4f5",
+    "config": {
+      "model": {
+        "backend": "transformers",
+        "name": "Qwen/Qwen3.5-9B",
+        "base_url": "http://127.0.0.1:18451/v1",
+        "api_key_env": "REPRO_API_KEY",
+        "local_path": "/hpc2hdd/home/wtao565/graphskill-b-1127/model",
+        "max_completion_tokens": 4096,
+        "temperature": 0.6,
+        "top_p": 1.0,
+        "top_k": 50,
+        "seed_policy": "optimizer_retry_v1",
+        "timeout_s": 360,
+        "max_retries": 1,
+        "enable_thinking": false,
+        "max_context_tokens": 16384
+      },
+      "data": {
+        "dataset": "hotpotqa",
+        "split_dir": "data/processed/hotpotqa-stratified-v2",
+        "manifest": "manifests/hotpotqa-stratified-v2/hotpotqa.json"
+      },
+      "experiment": {
+        "condition": "improved",
+        "seed": 42,
+        "output_root": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/member-b-nov27/test/hotpotqa-42-improved",
+        "allow_test": true,
+        "profile": "custom",
+        "initial_skill": null
+      },
+      "evolution": {
+        "generations": 3,
+        "population_size": 2,
+        "new_candidates_per_round": 2,
+        "train_eval_num": 15,
+        "reflection_failure_k": 3,
+        "selector": "improved",
+        "operator_schedule": [
+          "mutation_other",
+          "mutation_graph",
+          "crossover_other",
+          "crossover_graph"
+        ],
+        "operator_max_completion_tokens": 4096,
+        "graph_retry_attempts": 2,
+        "max_operator_attempts": 6
+      },
+      "budget": {
+        "max_calls": 3000,
+        "max_completion_tokens": 10000000,
+        "gpu_hours_reference": 40
+      },
+      "preparation": {
+        "raw_cache_dir": "data/raw",
+        "searchqa_manifest_dir": "third_party/GraphSkillEvo/data/searchqa_id_split",
+        "searchqa_revision": "c1a979068ba118d85467179b704031d113d689cc",
+        "hotpotqa_revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+        "searchqa_download_mode": "parquet",
+        "hotpotqa_download_mode": "parquet",
+        "hotpotqa_source": "official-public",
+        "searchqa_raw_path": null,
+        "hotpotqa_raw_train": null,
+        "hotpotqa_raw_val": null,
+        "hotpotqa_raw_test": null,
+        "hotpotqa_train_per_level": 100,
+        "hotpotqa_val_per_level": 50,
+        "hotpotqa_test_count": 1000,
+        "hotpotqa_protocol_file": "hotpot_split.md",
+        "hotpotqa_ids_output": "manifests/hotpotqa-stratified-v2/ids.json",
+        "seed": 42,
+        "train_count": 100,
+        "val_count": 30,
+        "test_count": 50,
+        "pilot_seed": 42,
+        "pilot_train_count": 10,
+        "pilot_val_count": 5
+      }
+    }
+  },
+  {
+    "key": "hotpotqa-42-ablation",
+    "skill": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/member-b-nov27/hotpotqa-42-ablation/20261129T082044785481Z-b784f4/ablation/20261129T082119638886Z-31e0c5/upstream/best_skill.md",
+    "sha256": "b1712cf05748b27170448641f55cd1c52b634451613d4a822558161be7b2b4f5",
+    "config": {
+      "model": {
+        "backend": "transformers",
+        "name": "Qwen/Qwen3.5-9B",
+        "base_url": "http://127.0.0.1:18451/v1",
+        "api_key_env": "REPRO_API_KEY",
+        "local_path": "/hpc2hdd/home/wtao565/graphskill-b-1127/model",
+        "max_completion_tokens": 4096,
+        "temperature": 0.6,
+        "top_p": 1.0,
+        "top_k": 50,
+        "seed_policy": "optimizer_retry_v1",
+        "timeout_s": 360,
+        "max_retries": 1,
+        "enable_thinking": false,
+        "max_context_tokens": 16384
+      },
+      "data": {
+        "dataset": "hotpotqa",
+        "split_dir": "data/processed/hotpotqa-stratified-v2",
+        "manifest": "manifests/hotpotqa-stratified-v2/hotpotqa.json"
+      },
+      "experiment": {
+        "condition": "ablation",
+        "seed": 42,
+        "output_root": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/member-b-nov27/test/hotpotqa-42-ablation",
+        "allow_test": true,
+        "profile": "custom",
+        "initial_skill": null
+      },
+      "evolution": {
+        "generations": 3,
+        "population_size": 2,
+        "new_candidates_per_round": 2,
+        "train_eval_num": 15,
+        "reflection_failure_k": 3,
+        "selector": "ablation",
+        "operator_schedule": [
+          "mutation_other",
+          "mutation_graph",
+          "crossover_other",
+          "crossover_graph"
+        ],
+        "operator_max_completion_tokens": 4096,
+        "graph_retry_attempts": 2,
+        "max_operator_attempts": 6
+      },
+      "budget": {
+        "max_calls": 3000,
+        "max_completion_tokens": 10000000,
+        "gpu_hours_reference": 40
+      },
+      "preparation": {
+        "raw_cache_dir": "data/raw",
+        "searchqa_manifest_dir": "third_party/GraphSkillEvo/data/searchqa_id_split",
+        "searchqa_revision": "c1a979068ba118d85467179b704031d113d689cc",
+        "hotpotqa_revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+        "searchqa_download_mode": "parquet",
+        "hotpotqa_download_mode": "parquet",
+        "hotpotqa_source": "official-public",
+        "searchqa_raw_path": null,
+        "hotpotqa_raw_train": null,
+        "hotpotqa_raw_val": null,
+        "hotpotqa_raw_test": null,
+        "hotpotqa_train_per_level": 100,
+        "hotpotqa_val_per_level": 50,
+        "hotpotqa_test_count": 1000,
+        "hotpotqa_protocol_file": "hotpot_split.md",
+        "hotpotqa_ids_output": "manifests/hotpotqa-stratified-v2/ids.json",
+        "seed": 42,
+        "train_count": 100,
+        "val_count": 30,
+        "test_count": 50,
+        "pilot_seed": 42,
+        "pilot_train_count": 10,
+        "pilot_val_count": 5
+      }
+    }
+  },
+  {
+    "key": "hotpotqa-127-improved",
+    "skill": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/member-b-nov27/hotpotqa-127-improved/20261129T112604736181Z-bb1cb9/improved/20261129T112638708365Z-55870d/upstream/best_skill.md",
+    "sha256": "ae217a1b14fcdb279adc6be9203a07cb549756b368cfea65a9974e32fcb4c673",
+    "config": {
+      "model": {
+        "backend": "transformers",
+        "name": "Qwen/Qwen3.5-9B",
+        "base_url": "http://127.0.0.1:18451/v1",
+        "api_key_env": "REPRO_API_KEY",
+        "local_path": "/hpc2hdd/home/wtao565/graphskill-b-1127/model",
+        "max_completion_tokens": 4096,
+        "temperature": 0.6,
+        "top_p": 1.0,
+        "top_k": 50,
+        "seed_policy": "optimizer_retry_v1",
+        "timeout_s": 360,
+        "max_retries": 1,
+        "enable_thinking": false,
+        "max_context_tokens": 16384
+      },
+      "data": {
+        "dataset": "hotpotqa",
+        "split_dir": "data/processed/hotpotqa-stratified-v2",
+        "manifest": "manifests/hotpotqa-stratified-v2/hotpotqa.json"
+      },
+      "experiment": {
+        "condition": "improved",
+        "seed": 127,
+        "output_root": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/member-b-nov27/test/hotpotqa-127-improved",
+        "allow_test": true,
+        "profile": "custom",
+        "initial_skill": null
+      },
+      "evolution": {
+        "generations": 3,
+        "population_size": 2,
+        "new_candidates_per_round": 2,
+        "train_eval_num": 15,
+        "reflection_failure_k": 3,
+        "selector": "improved",
+        "operator_schedule": [
+          "mutation_other",
+          "mutation_graph",
+          "crossover_other",
+          "crossover_graph"
+        ],
+        "operator_max_completion_tokens": 4096,
+        "graph_retry_attempts": 2,
+        "max_operator_attempts": 6
+      },
+      "budget": {
+        "max_calls": 3000,
+        "max_completion_tokens": 10000000,
+        "gpu_hours_reference": 40
+      },
+      "preparation": {
+        "raw_cache_dir": "data/raw",
+        "searchqa_manifest_dir": "third_party/GraphSkillEvo/data/searchqa_id_split",
+        "searchqa_revision": "c1a979068ba118d85467179b704031d113d689cc",
+        "hotpotqa_revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+        "searchqa_download_mode": "parquet",
+        "hotpotqa_download_mode": "parquet",
+        "hotpotqa_source": "official-public",
+        "searchqa_raw_path": null,
+        "hotpotqa_raw_train": null,
+        "hotpotqa_raw_val": null,
+        "hotpotqa_raw_test": null,
+        "hotpotqa_train_per_level": 100,
+        "hotpotqa_val_per_level": 50,
+        "hotpotqa_test_count": 1000,
+        "hotpotqa_protocol_file": "hotpot_split.md",
+        "hotpotqa_ids_output": "manifests/hotpotqa-stratified-v2/ids.json",
+        "seed": 42,
+        "train_count": 100,
+        "val_count": 30,
+        "test_count": 50,
+        "pilot_seed": 42,
+        "pilot_train_count": 10,
+        "pilot_val_count": 5
+      }
+    }
+  },
+  {
+    "key": "hotpotqa-127-ablation",
+    "skill": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/member-b-nov27/hotpotqa-127-ablation/20261129T123748343856Z-459e35/ablation/20261129T123822309515Z-5201df/upstream/best_skill.md",
+    "sha256": "f34c1aedf2ab6198d5b675f054bf081c97b4e2786b16fcf6813aa0ba88b17daf",
+    "config": {
+      "model": {
+        "backend": "transformers",
+        "name": "Qwen/Qwen3.5-9B",
+        "base_url": "http://127.0.0.1:18451/v1",
+        "api_key_env": "REPRO_API_KEY",
+        "local_path": "/hpc2hdd/home/wtao565/graphskill-b-1127/model",
+        "max_completion_tokens": 4096,
+        "temperature": 0.6,
+        "top_p": 1.0,
+        "top_k": 50,
+        "seed_policy": "optimizer_retry_v1",
+        "timeout_s": 360,
+        "max_retries": 1,
+        "enable_thinking": false,
+        "max_context_tokens": 16384
+      },
+      "data": {
+        "dataset": "hotpotqa",
+        "split_dir": "data/processed/hotpotqa-stratified-v2",
+        "manifest": "manifests/hotpotqa-stratified-v2/hotpotqa.json"
+      },
+      "experiment": {
+        "condition": "ablation",
+        "seed": 127,
+        "output_root": "/hpc2hdd/home/wtao565/graphskill-b-1127/repo/outputs/member-b-nov27/test/hotpotqa-127-ablation",
+        "allow_test": true,
+        "profile": "custom",
+        "initial_skill": null
+      },
+      "evolution": {
+        "generations": 3,
+        "population_size": 2,
+        "new_candidates_per_round": 2,
+        "train_eval_num": 15,
+        "reflection_failure_k": 3,
+        "selector": "ablation",
+        "operator_schedule": [
+          "mutation_other",
+          "mutation_graph",
+          "crossover_other",
+          "crossover_graph"
+        ],
+        "operator_max_completion_tokens": 4096,
+        "graph_retry_attempts": 2,
+        "max_operator_attempts": 6
+      },
+      "budget": {
+        "max_calls": 3000,
+        "max_completion_tokens": 10000000,
+        "gpu_hours_reference": 40
+      },
+      "preparation": {
+        "raw_cache_dir": "data/raw",
+        "searchqa_manifest_dir": "third_party/GraphSkillEvo/data/searchqa_id_split",
+        "searchqa_revision": "c1a979068ba118d85467179b704031d113d689cc",
+        "hotpotqa_revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+        "searchqa_download_mode": "parquet",
+        "hotpotqa_download_mode": "parquet",
+        "hotpotqa_source": "official-public",
+        "searchqa_raw_path": null,
+        "hotpotqa_raw_train": null,
+        "hotpotqa_raw_val": null,
+        "hotpotqa_raw_test": null,
+        "hotpotqa_train_per_level": 100,
+        "hotpotqa_val_per_level": 50,
+        "hotpotqa_test_count": 1000,
+        "hotpotqa_protocol_file": "hotpot_split.md",
+        "hotpotqa_ids_output": "manifests/hotpotqa-stratified-v2/ids.json",
+        "seed": 42,
+        "train_count": 100,
+        "val_count": 30,
+        "test_count": 50,
+        "pilot_seed": 42,
+        "pilot_train_count": 10,
+        "pilot_val_count": 5
+      }
+    }
+  }
+]
