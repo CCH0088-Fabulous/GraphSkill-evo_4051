@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-08T03:30:05.922011+00:00",
+  "batch": "/home/user01/graphskill-b-1127/repo-latest/outputs/exploration/same-environment/20261208T031509044766Z",
+  "pre_qa_plan_sha256": "ba4ba8a3751d68089a12eba50c5492efcf57bb2a6b8178f52e68092c15a96aa2",
+  "new_qa_requests": 100,
+  "reused_primary_predictions": 100,
+  "files": {
+    "audit.json": {
+      "bytes": 36771,
+      "sha256": "fc27c5c13d661e043f9c309541788dc34313463a93eb041836baa0f8a388d25f"
+    },
+    "main-table.csv": {
+      "bytes": 578,
+      "sha256": "35db1a7af4e7c7aa5c8e37cdc572b2a9d24f7601b0a6657d835d4d81c7eb9971"
+    },
+    "paired-by-question.csv": {
+      "bytes": 6383,
+      "sha256": "2594c93742a0e54ffbb142986da881da87005a85575b0161ee152e8ec53a4ad3"
+    },
+    "protocol-freeze.json": {
+      "bytes": 15372,
+      "sha256": "faac9476b8980095b65eb68633f9a77f1436fd4a288cbcebe30a207acecc07f2"
+    },
+    "report.md": {
+      "bytes": 2268,
+      "sha256": "09551b0896ccf540ff157240bb679037aa3b2d1c7909215079962bb90078301a"
+    },
+    "run-accounting.csv": {
+      "bytes": 1510,
+      "sha256": "b59175bf34032c2ad71fcd031c3f6979187e5903e744c3bac1fa0d00f346a362"
+    },
+    "same-skill-control.json": {
+      "bytes": 2010,
+      "sha256": "5f0566dad57d13853ed6f2f7193ed7267c71d73d62f910a361ca416aa8bff048"
+    }
+  }
+}

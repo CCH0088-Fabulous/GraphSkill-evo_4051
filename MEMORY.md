@@ -1,6 +1,6 @@
 # Repository memory
 
-Last updated: 2026-12-05 (Asia/Shanghai).
+Last updated: 2026-12-08 (Asia/Shanghai).
 
 This file preserves context for future work. Read it together with `AGENTS.md`.
 Current user instructions and verified repository state take precedence over stale notes.
@@ -31,6 +31,14 @@ Keep configuration values in `config.yaml`; keep measurements in their original 
 - Source locks, dependency locks and fixed data manifests remain separate because their own tools verify them. Keep `third_party/GraphSkillEvo` at `third_party/upstream.lock.json`; put adaptations in `src/repro/integration`, not upstream source.
 - Historical experiment v1 is archived, not automatically enforced. The user explicitly removed its global path/environment lock so teammates can use different machines. Do not restore that implicit lock. Fixed data IDs, revisions, raw-data checksums and partition boundaries remain protected.
 - Current Transformers implementation uses BF16 / SDPA on logical `cuda:0`; these are implementation constants, not selectable YAML options. Hardware differences must be recorded and must support the configured workload.
+
+## Fixed-50 A30 environment review (2026-12-08)
+
+- User authorized a fixed-50 same-environment comparison of previously selected original and combined (code name improved) skills, seeds 1/2, then explicitly requested reusing existing scores and adding only new experiments. Only original is newly evaluated: 2 x 50 base QA requests. Existing A30 combined runs from selector-heldout/20261205T084111137933Z-63cce1 are reused, not counted as new requests or independent data. No evolution, prompt/parameter reselection, new IDs or held-out-1150 resume is authorized by this task.
+- Frozen plan: outputs/exploration/same-environment/20261208T031509044766Z/plan.json. All 4 skills and 50 ordered IDs are frozen; EM is primary, F1 secondary; new four-cell pairing and question-cluster percentile bootstrap (5000 resamples, seed4051) are planned. The current model's complete 4ad832a15dda3d813ae76cf3c35204f0c8a358594c2858677752ddb3e49b0f69 identity, all108 locked packages, captured execution/scorer source, fixed data and all100 old combined request payloads/prompts matched. Old GPU name/memory/driver match but MIG mode, CUDA mapping and UUID were not recorded; explicit user-authorized reuse is labeled passed_with_limitations, strict_match_proven=false. Do not retroactively claim full GPU-configuration equality.
+- Completed: outputs/exploration/same-environment/20261208T031509044766Z, detached runner PID2085395 started03:18:46Z and completed after529.78s; temporary server stopped and no compute process remains. Exactly100 new calls (0 failures/retries/truncations/pending/unknown usage), 196062 input/8450 output tokens, 330.76s summed request latency; reused combined100 calls are separate. Source/model/scoring/request audit passed. No optimizer requests or held-out-1150 resume occurred. 86 new/focused and existing config/selector-heldout tests passed; Ruff passed before freeze.
+- Shared eight-file package: outputs/exploration/summary/same-environment/20261208T031509044766Z; README at the parent. Original EM/F1 seed1=70.00/79.38, seed2=66.00/71.00, mean68.00/75.19; combined66.00/72.44,66.00/71.36,mean66.00/71.90. Combined-minus-original mean EM=-2.00pp, question-cluster5000-sample95%CI[-7.00,3.00]. Four cells (bothcorrect,onlycombined,onlyoriginal,bothwrong): seed1(32,1,3,14),seed2(32,1,1,16). Only50 independent IDs; no independent generalization claim. Seed2 neworiginal and archivedA30 lexical-only have identical answer strings and EM/F1 on all50, both66%/71%.
+- Preparation/runner/auditor are separate new modules with CLI prepare_same_environment.py and run_same_environment.py; same-environment config preset only changes output root. Raw plan and old inputs are immutable; source/report hashes and pre-QA plan SHA are in protocol-freeze.json/manifest.json. Audit API is repro.evaluation.same_environment.audit_same_environment(batch). No Git push is authorized by this experiment request.
 
 ## Current remote workspace (2026-12-05)
 

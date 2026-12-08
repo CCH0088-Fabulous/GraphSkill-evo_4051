@@ -44,3 +44,7 @@ improved 相对 original，seed 1 改对 2、改错 0，seed 2 改对 3、改错
 [新增冻结测试](summary/selector-heldout/batch-summary.json)完成 seed 1/2 的 improved 与 lexical_only 各 50 次评估；[原始评分及调用审计](summary/selector-heldout/audit-results.json)通过，临时服务已退出。新增 200 条评估只覆盖原固定 50 道唯一 test 题，没有重新进化或按测试改方法。四组 EM 均为 66%，历史 original/ablation 的两种子平均 EM 均为 67%。
 
 [统一研究表](summary/research-summary/report.md)按双数据集主比较、四策略冻结测试和补充面板呈现 EM/F1、配对变化、硬件及实际成本。同技能跨批次可有不同评分，初始化、软件和硬件差异均保留；当前证据没有显示稳定泛化收益。完整组 GPU 总账仍未知，1,150 题任务继续暂停。
+
+## 固定 50 题的 A30 环境复核（2026-12-08）
+
+[新报告与冻结协议](summary/same-environment/README.md)复用旧 combined，只新增 original 的 seeds 1/2 共 100 次 QA。均值 EM 为 original 68.00%、combined 66.00%，差值 -2.00 pp（95% 问题簇区间 -7.00 至 3.00）；F1 分别为 75.19%/71.90%。旧 GPU 的 MIG/映射/UUID 缺证按用户授权披露，不声称全部配置严格匹配。所有本次调用完整计量，临时服务已退出。

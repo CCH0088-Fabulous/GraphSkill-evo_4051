@@ -1,0 +1,4 @@
+seed,n_unique_questions,n_prediction_records_per_condition,original_em_percent,combined_em_percent,original_f1_percent,combined_f1_percent,delta_em_pp,delta_f1_pp,both_correct,only_combined_correct,only_original_correct,both_wrong,four_cell_unit
+1,50,50,70.0,66.0,79.38095238095238,72.44102564102563,-4.0,-6.93992673992674,32,1,3,14,questions
+2,50,50,66.0,66.0,71.0,71.36363636363636,0.0,0.36363636363636365,32,1,1,16,questions
+mean,50,100,68.0,66.0,75.19047619047619,71.902331002331,-2.0,-3.2881451881451884,32,1,2,15,mean count per seed; two seeds reuse the same 50 questions

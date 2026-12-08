@@ -29,6 +29,8 @@ outputs/
     └── handoff-b-to-c/
 ```
 
+[固定 50 题的 A30 环境复核](exploration/summary/same-environment/README.md)只新增 original 的 100 次 QA，复用旧 combined；主表、配对四格、区间与历史 GPU 缺证说明集中保存。
+
 ## 新结果写入
 
 `config.yaml` 的 `experiment.output_root` 默认为 `outputs/reproduction`。初步探索使用同文件的 `exploration` 预设。先检查实际配置。

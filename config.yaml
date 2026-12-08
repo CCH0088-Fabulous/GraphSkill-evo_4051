@@ -87,6 +87,9 @@ preparation:
 # and frozen manifest below. Do not resample or disable a manifest to fix paths.
 # Presets are composed in the order listed by each file in configs/.
 presets:
+  same-environment:
+    experiment:
+      output_root: outputs/exploration/same-environment
   exploration:
     experiment:
       output_root: outputs/exploration
