@@ -30,7 +30,7 @@ HotpotQA 当前说明与历史清单的字节哈希不同，新的分层准备�
 
 ## 验收与当前进度
 
-两个数据集的 A 条件均已在 Linux `jev` 完成三个种子的开发与冻结测试，逐题重算审计通过；结果与限制见 [成员 A 报告](member-a-report.md)。原方法未显示稳定测试优势，B 的改进／消融及 C 的完整诊断仍待完成。
+两个数据集的 A 条件均已在 Linux `jev` 完成三个种子的开发与冻结测试，逐题重算审计通过；结果与限制见 [成员 A 报告](member-a-report.md)。原方法未显示稳定测试优势。B 已完成 SearchQA 的失败选择策略比较与消融，C 已完成 SearchQA 和 HotpotQA 开发失败的分类与诊断。小组已复核并确认上述结果和分析。
 
 B、C 各自按 [README](../README.md#b-c-独立复现验收) 运行真实双数据集两轮 pilot 并填写 [验收记录](reproduction-acceptance.md)。该流程不含测试题。`repro smoke` 是 synthetic 接线检查，完整验收使用双数据集 pilot。
 
