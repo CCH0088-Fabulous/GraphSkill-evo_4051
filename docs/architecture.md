@@ -22,7 +22,7 @@
 | `visualization/` | 技能内部流程图、候选谱系图导出 | A |
 | `diagnostics.py` | 只读检查环境和所需文件 | A |
 
-`scripts/` 仅保留数据准备、单题示例、pilot、正式批次和 GGUF 等必要入口。`scripts/gguf.py` 只解析并分发检查、安装、启动命令，具体工作由 `serving/` 模块承担。
+`scripts/` 仅保留数据准备、pilot、正式批次和 GGUF 等必要入口。`scripts/gguf.py` 只解析并分发检查、安装、启动命令，具体工作由 `serving/` 模块承担。
 
 ## 公共契约
 

@@ -114,7 +114,7 @@ python -m repro validate-data --config config.yaml --preset course --preset hotp
 
 ## 运行与服务管理
 
-配置通过后，按 [README 的独立验收](../README.md#b-c-独立复现验收) 运行双数据集两轮 pilot。`run_example.py`、`run_pilots.py`、`run_formal.py` 自动启动和关闭自己的临时服务，无需另开模型服务；同一 GPU 上依次运行。
+配置通过后，按 [README 的独立验收](../README.md#b-c-独立复现验收) 运行双数据集两轮 pilot。`run_pilots.py`、`run_formal.py` 自动启动和关闭自己的临时服务，无需另开模型服务；同一 GPU 上依次运行。
 
 只有逐条件使用 `repro run` / `repro evaluate` 时，才在一个终端手动启动，并在另一个终端检查：
 

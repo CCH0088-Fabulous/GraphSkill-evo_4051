@@ -1,10 +1,18 @@
 # Repository memory
 
-Last updated: 2026-12-08 (Asia/Shanghai).
+Last updated: 2026-12-11 (Asia/Shanghai).
 
 This file preserves context for future work. Read it together with `AGENTS.md`.
 Current user instructions and verified repository state take precedence over stale notes.
 Keep configuration values in `config.yaml`; keep measurements in their original run artifacts.
+
+## Course code-review edition (2026-12-11)
+
+The review branch starts at 4aaeeb0. Use the README CPU walkthrough and
+`scripts/review_report.py` for the published paired scores and cost tables.
+One-time recovery, historical aggregation, the earlier four-skill batch driver
+and the single-question demo remain accessible at the pinned parent revision.
+Official experiment evidence and audited inference/scoring files remain intact.
 
 ## User preferences
 

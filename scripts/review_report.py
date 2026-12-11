@@ -1,0 +1,66 @@
+"""Recompute the report's paired A30 results and token costs from published scores."""
+import csv
+import json
+from pathlib import Path
+
+from repro.evaluation.same_environment import paired_summary
+
+SUMMARY = Path(__file__).resolve().parents[1] / "outputs/exploration/summary"
+BATCH = SUMMARY / "same-environment/20261208T031509044766Z"
+
+
+def read_csv(path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def main():
+    protocol = json.loads((BATCH / "protocol-freeze.json").read_text(encoding="utf-8"))
+    runs = {}
+    for row in read_csv(BATCH / "paired-by-question.csv"):
+        for condition, prefix in (("original", "original"), ("improved", "combined")):
+            by_id = runs.setdefault((int(row["seed"]), condition), {})
+            identifier = row["question_id"]
+            if identifier in by_id:
+                raise ValueError(f"Duplicate seed/question pair: {row['seed']}/{identifier}")
+            by_id[identifier] = {metric: float(row[f"{prefix}_{metric}"]) for metric in ("em", "f1")}
+
+    scores, _, interval = paired_summary(
+        runs, protocol["test_ids"],
+        resamples=protocol["bootstrap_resamples"], random_seed=protocol["bootstrap_seed"],
+    )
+    print("Table 4   Original vs. combined on the fixed SearchQA test questions")
+    print("Seed     Original EM/F1    Combined EM/F1    Gains / losses")
+    for row in scores:
+        print(f"{str(row['seed']):<8} {row['original_em_percent']:5.2f} / {row['original_f1_percent']:5.2f}"
+              f"      {row['combined_em_percent']:5.2f} / {row['combined_f1_percent']:5.2f}"
+              f"        {row['only_combined_correct']:g} / {row['only_original_correct']:g}")
+    print(f"Mean EM difference: {interval['delta_em_pp']:+g} pp"
+          f" (95% interval {interval['ci95_low_pp']:+g} to {interval['ci95_high_pp']:+g})")
+
+    development = [r for r in read_csv(SUMMARY / "research-summary/development-cost-by-run.csv")
+                   if r["panel"] == "selector-test" and r["dataset"] == "searchqa"]
+    frozen = read_csv(BATCH / "run-accounting.csv")
+    print("\nTable 5   Model calls and tokens (development includes final validation)")
+    print("Policy      Dev calls   Dev output   Test calls   Test input   Test output")
+    for policy in ("original", "improved"):
+        dev = [r for r in development if r["selector"] == policy]
+        test = [r for r in frozen if r["condition"] == policy]
+        expected_seeds = set(protocol["seeds"])
+        expected_stages = {(s, phase) for s in expected_seeds
+                           for phase in ("validation", "evolution_including_initialization")}
+        if len(dev) != len(expected_stages) or {(int(r["seed"]), r["phase"]) for r in dev} != expected_stages:
+            raise ValueError(f"Incomplete or duplicate development ledger rows for {policy}")
+        if len(test) != len(expected_seeds) or {int(r["seed"]) for r in test} != expected_seeds:
+            raise ValueError(f"Incomplete or duplicate frozen ledger rows for {policy}")
+        totals = [sum(int(r[field]) for r in group) for group, field in (
+            (dev, "calls"), (dev, "completion_tokens"), (test, "calls"),
+            (test, "prompt_tokens"), (test, "completion_tokens"),
+        )]
+        label = "combined" if policy == "improved" else policy
+        print(f"{label:<10}" + "".join(f"{total:12,d}" for total in totals))
+    print("The 100 combined test calls were reused from the earlier A30 batch.")
+
+
+if __name__ == "__main__":
+    main()

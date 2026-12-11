@@ -32,6 +32,6 @@ HotpotQA 当前说明与历史清单的字节哈希不同，新的分层准备�
 
 两个数据集的 A 条件均已在 Linux `jev` 完成三个种子的开发与冻结测试，逐题重算审计通过；结果与限制见 [成员 A 报告](member-a-report.md)。原方法未显示稳定测试优势，B 的改进／消融及 C 的完整诊断仍待完成。
 
-B、C 各自按 [README](../README.md#b-c-独立复现验收) 运行真实双数据集两轮 pilot 并填写 [验收记录](reproduction-acceptance.md)。该流程不含测试题。`repro smoke` 是 synthetic 接线检查，单题 `run_example.py` 是模型检查，均不代替完整验收。
+B、C 各自按 [README](../README.md#b-c-独立复现验收) 运行真实双数据集两轮 pilot 并填写 [验收记录](reproduction-acceptance.md)。该流程不含测试题。`repro smoke` 是 synthetic 接线检查，完整验收使用双数据集 pilot。
 
 早期 Windows 开发报告见 [单种子结果](formal-results.md)、[分层 HotpotQA 结果](hotpotqa-v2-results.md)；更早记录见 [历史归档](archive/README.md)。其中旧参数与状态只解释当时的证据。

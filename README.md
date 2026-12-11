@@ -1,10 +1,31 @@
-# GraphSkillEvo 课程复现
+# GraphSkillEvo · 代码审查版
 
-固定 Qwen3.5-9B，比较 SearchQA、HotpotQA 的无技能、初始技能和原始 GraphSkillEvo。两个数据集均已完成 seed 0、42、127 的 A 条件开发与冻结测试，审计通过。
+本分支对应 AIAA 4051 六页报告。核心问题是：每次只允许给优化器三条训练失败时，覆盖不同错误类型和问题措辞，能否改善冻结技能的问答准确率？可以先在 CPU 上复算论文结果，再沿下面四个入口读实现。
 
-B 的 SearchQA 四策略原始开发材料已集中，八组证据离线验收通过。全部 159 条开发失败已有 AI 分析初稿及技能诊断，三条真实机制链已核验；B/C 人工复核另列。见[初步探索结果](outputs/exploration/README.md)及[历史恢复记录](docs/searchqa-dev-ablation-recovery.md)。
+## 现场复算表 4 和表 5
 
-SearchQA 固定 100/30/50；HotpotQA 按 [hotpot_split.md](hotpot_split.md) 使用 300/150/1000，测试取自官方 distractor dev。
+在仓库根目录使用 Python 3.11 或更新版本。下列步骤只读随仓库提供的数据。核心审查不需要 GPU、模型权重、原始运行目录或上游源码。
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[dev]'
+python scripts/review_report.py
+python -m pytest -q tests/test_selectors.py tests/test_same_environment_audit.py
+```
+
+两个种子都使用同一批 50 题。表 4 应读出 original 和 combined 的平均 EM 为 **68% 和 66%**，按题配对差 **−2 pp**（95% 区间 −7 到 +3）。表 5 的测试输出 token 为 **8,450 和 13,495**。旧 A30 的 MIG 模式和设备映射等字段未保存。复算从已发布的逐题得分开始，原始响应的提取与评分见下表。
+
+## 面试阅读顺序
+
+| 审查问题 | 从哪段代码开始 | 可当场核对的证据 |
+|---|---|---|
+| 一次更新用哪些数据？ | [进化入口](src/repro/integration/graphskillevo.py)、[父代与后代](src/repro/integration/bounded_trainer.py) | [SearchQA 各轮谱系](outputs/reproduction/summary/searchqa/graphs/seed-0-lineage.mmd) |
+| 三条失败怎样选？ | [原始排序](src/repro/selectors/original.py)、[覆盖与 Jaccard](src/repro/selectors/coverage.py) | [四策略差异测试](tests/test_selectors.py)、[同父代的真实变异](outputs/exploration/summary/mechanism-analysis/README.md) |
+| 为什么答对实体还能丢分？ | [回答提取与 EM/F1](src/repro/evaluation/metrics.py) | [开发失败案例](outputs/reproduction/summary/development-failure-analysis/analysis.md) |
+| 如何从 50 题得到均值、区间和成本？ | [paired_summary](src/repro/evaluation/same_environment.py)、[请求计量](src/repro/inference/accounting.py) | [A30 主表、逐题记录和账本](outputs/exploration/summary/same-environment/README.md) |
+
+本分支保留真实的训练、验证、冻结测试入口、四种选择策略以及已发布的实验材料。一次性开发归档审计、旧四策略评测批次脚本、历史汇总生成器和单题演示可在[完整实验版本](https://github.com/CCH0088-Fabulous/GraphSkill-evo_4051/tree/4aaeeb0786978d65ee50d288f38940594d8f7d21)查看。下方为需要实际运行模型时的配置与复现步骤。
 
 ## Linux 安装
 
