@@ -1,5 +1,7 @@
 """Exercise the published generator entry point and its prediction checks."""
 
+import hashlib
+import json
 import runpy
 import subprocess
 import sys
@@ -126,3 +128,87 @@ def test_failed_or_truncated_empty_answers_keep_zero_scores(
     assert result["em"] == pytest.approx(29 / 30)
     assert result["f1"] == pytest.approx(29 / 30)
     assert "val-0" not in result["correct_ids"]
+
+
+@pytest.mark.parametrize("split", ["train", "val"])
+def test_external_context_must_match_every_original_run(tmp_path, split):
+    root = Path(__file__).resolve().parents[1]
+    generator = runpy.run_path(str(root / "outputs/exploration/summary/mechanism-analysis/generate.py"))
+    rows = {"id": "q", "question": "Q", "answers": ["A"], "context": "original"}
+    splits = {}
+    before = {}
+    relative = generator["relative"]
+    for name in ("train", "val"):
+        path = tmp_path / f"{name}.jsonl"
+        path.write_text(json.dumps(rows) + "\n")
+        before[relative(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+        splits[name] = {"sha256": before[relative(path)]}
+    runs = [tmp_path / "first", tmp_path / "second"]
+    local = tmp_path / "split_manifest.json"
+    local.write_text(json.dumps({"splits": splits}))
+    for run in runs:
+        run.mkdir()
+        (run / "data_manifest.json").write_bytes(local.read_bytes())
+    verify = generator["verify_development_splits"]
+    verify(tmp_path, runs, before)
+
+    path = tmp_path / f"{split}.jsonl"
+    path.write_text(json.dumps({**rows, "context": "changed"}) + "\n")
+    before[relative(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+    # Even a matching external manifest and first run cannot vouch for the second run.
+    splits[split]["sha256"] = before[relative(path)]
+    local.write_text(json.dumps({"splits": splits}))
+    (runs[0] / "data_manifest.json").write_bytes(local.read_bytes())
+    with pytest.raises(ValueError, match=rf"{split}\.jsonl checksum.*second"):
+        verify(tmp_path, runs, before)
+
+
+@pytest.mark.parametrize("missing", ["parent", "child"])
+def test_case_requires_both_graphs_from_the_selected_operation(tmp_path, missing):
+    root = Path(__file__).resolve().parents[1]
+    generator = runpy.run_path(str(root / "outputs/exploration/summary/mechanism-analysis/generate.py"))
+    op = {"child_id": "chosen-child", "selected_parents": [{"id": "chosen-parent"}]}
+    gen = {"generation": 3, "operator_records": [op]}
+    (tmp_path / "history.jsonl").write_text(json.dumps(gen) + "\n")
+    graphs = tmp_path / "graphs"
+    graphs.mkdir()
+    for role in ("child", "parent"):
+        (graphs / f"chosen-{role}.mmd").write_text("graph TD\n")
+    path = graphs / f"chosen-{missing}.mmd"
+    path.unlink()
+    with pytest.raises(FileNotFoundError, match=f"Missing {missing} graph"):
+        generator["case_operation"](tmp_path, "sample", 3, "chosen-child")
+    path.write_text("graph TD\n")
+    assert generator["case_operation"](tmp_path, "sample", 3, "chosen-child") == (gen, op)
+
+
+@pytest.mark.parametrize("prepared", [False, True])
+def test_mechanism_failure_does_not_publish_and_same_name_can_retry(tmp_path, monkeypatch, prepared):
+    root = Path(__file__).resolve().parents[1]
+    script = root / "outputs/exploration/summary/mechanism-analysis/generate.py"
+    main = runpy.run_path(str(script))["main"]
+    dest = tmp_path / "report"
+    if prepared:
+        dest.mkdir()
+        (dest / "generation-attempts.json").write_bytes(b"[]")
+    monkeypatch.setitem(main.__globals__, "OUTPUT_BASE", tmp_path)
+    monkeypatch.setattr(sys, "argv", [str(script), "--output", str(dest)])
+    skill = tmp_path / "child.md"
+
+    def build(stage, _data_root):
+        (stage / "failure-pool.json").write_bytes(b"[]")
+        (stage / "child.md").write_bytes(skill.read_bytes())
+        return {"cases": 1}
+
+    monkeypatch.setitem(main.__globals__, "generate", build)
+    with pytest.raises(FileNotFoundError):
+        main()
+    assert not (dest / "failure-pool.json").exists()
+    assert dest.exists() == prepared
+    skill.write_bytes(b"restored")
+    main()
+    assert (dest / "child.md").read_bytes() == b"restored"
+    if prepared:
+        assert (dest / "generation-attempts.json").read_bytes() == b"[]"
+    with pytest.raises(FileExistsError):
+        main()

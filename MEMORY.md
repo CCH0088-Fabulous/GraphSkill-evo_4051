@@ -8,6 +8,11 @@ Keep configuration values in `config.yaml`; keep measurements in their original 
 
 ## Course code-review edition (2026-12-11)
 
+Both analysis generators stage complete reports before publication. Mechanism replay checks
+train and validation bytes against every contributing run and requires both graphs per case.
+Failure analysis checks each example against the published source receipt before quoting it.
+A failed build can retry the same destination after restoring its inputs.
+
 The review entry point verifies the four released inputs before printing either table.
 The mechanism generator uses the locked checkout and accepts an external SearchQA split directory.
 Failure-analysis recomputation accepts a fresh report name. The archived receipts for the
