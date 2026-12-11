@@ -130,7 +130,7 @@ pilot 使用两个真实数据集各 10 train / 5 val / 0 test，自动管理模
 python -m repro summarize --run "本次 selected_val 子运行的实际目录"
 ```
 
-通过条件：批次及八个子运行完成；两次进化各两轮；两个独立验证各有 5 条唯一 val 预测；调用账本、技能与原始输出可追溯；没有测试预测、pending 或未知用量。成员填写 [验收记录](docs/reproduction-acceptance.md)，A 复核。目前 B、C 均待本人执行，不以 A 的旧运行代替。
+通过条件：批次及八个子运行完成；两次进化各两轮；两个独立验证各有 5 条唯一 val 预测；调用账本、技能与原始输出可追溯；没有测试预测、pending 或未知用量。成员填写 [验收记录](docs/reproduction-acceptance.md)，A 复核。B、C 已各自完成双数据集 pilot。历史批次 ID 和 A 的复核状态见验收记录。
 
 无模型时可先运行 `python -m repro smoke --dataset searchqa`；它仅检查 synthetic 离线接线，不替代真实 pilot 验收。
 
