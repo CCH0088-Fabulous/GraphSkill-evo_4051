@@ -17,12 +17,12 @@ from repro.datasets.io import load_split
 from repro.evaluation.development_audit import _audit_predictions
 from repro.evaluation.development_replay import replay
 from repro.selectors.coverage import feedback_signal
-from graphskillevo.graph_skill import adopt_graph, adopt_other
+from repro.config import load_config, resolve_path
+from repro.integration.source import verify_upstream
 
 ROOT = next(parent for parent in Path(__file__).resolve().parents
             if (parent / "config.yaml").is_file() and (parent / "src/repro").is_dir())
 OUTPUT_BASE = ROOT / "outputs/exploration/reports/mechanism-analysis"
-DATA_ROOT = ROOT.parent / "repo/data/processed/searchqa"
 CASE_SPECS = (
     ("beneficial-format", "seed-2-improved", 3, "g0003_i0000"),
     ("degraded-graph", "seed-2-improved", 3, "g0003_i0001"),
@@ -77,21 +77,38 @@ def skill_sections(text):
         }
     return sections
 
+def pinned_graph_skill():
+    verify_upstream()
+    from graphskillevo import graph_skill
+
+    expected = ROOT / "third_party/GraphSkillEvo/graphskillevo/graph_skill.py"
+    if Path(graph_skill.__file__).resolve() != expected.resolve():
+        raise RuntimeError("Imported graph_skill differs from the pinned source")
+    return graph_skill
+
+
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-root", type=Path, help="SearchQA split directory (default: searchqa.course)")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.output:
         output = args.output.resolve()
         if output.parent != OUTPUT_BASE.resolve():
             raise ValueError("Output must be a direct mechanism-analysis child")
-        if set(path.name for path in output.iterdir()) - {"generate.py", "generation-attempts.json"}:
-            raise FileExistsError("The supplied report directory already contains evidence")
     else:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid4().hex[:6]
         output = OUTPUT_BASE / stamp
-        output.mkdir(parents=True, exist_ok=False)
-        copy_original(Path(__file__), output / "generate.py")
+    prepared = args.output and output.is_dir()
+    if prepared:
+        existing = {path.name for path in output.iterdir()}
+        if existing - {"generate.py", "generation-attempts.json"}:
+            raise FileExistsError(f"Report directory already contains evidence: {output}")
+        if "generate.py" in existing and sha(output / "generate.py") != sha(Path(__file__)):
+            raise ValueError("The prepared directory contains a different generator")
+    graph_skill = pinned_graph_skill()
+    config = load_config(ROOT / "config.yaml", presets=["course", "searchqa.course"])
+    data_root = (args.data_root or resolve_path(config["data"]["split_dir"])).resolve()
     index_path = ROOT / "outputs/exploration/summary/searchqa-dev-ablation-dec02/results.json"
     entries = read_json(index_path)["development"]
     runs = {label: run_path(entry["evolution"]) for label, entry in entries.items()}
@@ -110,11 +127,17 @@ def main():
         sources.update((run / "skills").glob("*.md"))
         sources.update((run / "graphs").glob("*.mmd"))
         sources.update((run / "operators").glob("*.json"))
-    sources.update(DATA_ROOT / name for name in ("train.jsonl", "val.jsonl", "split_manifest.json"))
+    sources.update(data_root / name for name in ("train.jsonl", "val.jsonl", "split_manifest.json"))
+    missing = [path for path in sorted(sources) if not path.is_file()]
+    if missing:
+        raise FileNotFoundError(f"Missing {len(missing)} source files; first missing: {missing[0]}")
     before = {relative(path): sha(path) for path in sorted(sources)}
-    examples = {split: {example.id: example for example in load_split(DATA_ROOT, split, "searchqa")}
+    examples = {split: {example.id: example for example in load_split(data_root, split, "searchqa")}
                 for split in ("train", "val")}
     replayed = {label: replay(run) for label, run in runs.items()}
+    output.mkdir(parents=True, exist_ok=bool(prepared))
+    if not (output / "generate.py").exists():
+        copy_original(Path(__file__), output / "generate.py")
     selection_rows = []
     counts = {}
     for label, trace in replayed.items():
@@ -190,7 +213,8 @@ def main():
         child_text = child_skill.read_text()
         candidate = operation["parsed"]["candidate_before_scope_enforcement"]
         scope = operation["parsed"]["scope_enforcement"]
-        adopted = adopt_other(parent_text, candidate) if scope == "other" else adopt_graph(parent_text, candidate)
+        adopt = graph_skill.adopt_other if scope == "other" else graph_skill.adopt_graph
+        adopted = adopt(parent_text, candidate)
         if adopted.encode("utf-8") != child_skill.read_bytes():
             raise ValueError("Replaying the pinned scope enforcement does not reproduce archived child bytes")
         (case_directory / "candidate-before-scope.md").write_text(candidate, encoding="utf-8")

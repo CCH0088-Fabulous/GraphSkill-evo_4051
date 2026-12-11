@@ -20,7 +20,7 @@ python -m repro validate-data --config config.yaml --preset course --preset hotp
 
 SearchQA 使用 PDF 的 100/30/50 和上游固定 ID。HotpotQA 按当前 [hotpot_split.md](../hotpot_split.md) 使用 300/150/1000：官方 train 每难度各 100 训练、50 验证，官方 distractor dev 取 1000 留出测试；原始 ID 互斥、上下文全部保留。数据抽样 seed 固定为 42，不随三个实验种子改变。
 
-HotpotQA 的 `hotpotqa.provisional` 是保留的配置名称，历史清单还保留旧说明哈希及状态字段。当前说明已统一测试数为 1000，但字节哈希不同；`prepare_hotpotqa.py --stratified` 和新的正式开发预检目前会拒绝这项差异。新正式实验前需显式迁移协议版本，详见 [说明版本](configuration.md#hotpotqa-说明版本)。现有数据验证、两个小型 pilot 和已完成结果仍可读取；不要重写冻结清单绕过检查。
+HotpotQA 延用 `hotpotqa.provisional` 配置。分层准备和正式开发预检分别验证 v2 冻结清单与当前说明。历史批次使用的说明可独立核验，见[协议版本说明](configuration.md#hotpotqa-说明版本)。
 
 ## 独立小实验验收
 
@@ -38,13 +38,13 @@ python scripts/run_formal.py --dataset searchqa --seeds 0 42 127 --set experimen
 
 每种子依次运行 `no_skill`、`initial_skill`、`original`，再独立加载最终技能评估 `selected_val`，共 12 个子运行。三轮进化、保留种群二、每轮最多两个新候选、训练评估 15 题、最多三条失败反馈；每条件上限 600 次调用 / 200 万输出 token。
 
-HotpotQA 历史入口为 `scripts/run_formal.py --provisional-hotpotqa --seeds 0 42 127 --set experiment.output_root=outputs/linux-transformers`，当前受上述说明哈希检查限制。它使用 300/150/1000，预算为每条件 3000 次调用 / 1000 万输出 token，其余进化和模型规则与 SearchQA 相同。原 `course` profile 的 100/30/50 上限继续保留。
+HotpotQA 开发入口为 `scripts/run_formal.py --provisional-hotpotqa --seeds 0 42 127 --set experiment.output_root=outputs/linux-transformers`。它使用 300/150/1000，预算为每条件 3000 次调用 / 1000 万输出 token，其余进化和模型规则与 SearchQA 相同。原 `course` profile 的 100/30/50 上限继续保留。
 
 所有批次写入新目录并自动管理服务。各方法保持模型、解码、数据、种子与预算一致；B 的 `improved`、`ablation` 必须实际注册，未实现时显式失败，不能退回 `original`。
 
 ## 冻结测试与续跑
 
-A 的两套测试已经完成。将来只有在对应方法与设置冻结后才对新开发批次运行：
+A 的两套冻结测试已经完成。如需对新批次执行冻结测试，源批次必须只含一个受支持的数据集，按 `0 42 127` 的顺序完成三个种子的全部 12 个开发子运行，且只做过验证，未向模型发送测试题。自选种子、不同种子顺序或双数据集批次可用于开发，冻结入口会拒绝这些批次。冻结技能和设置后，从仓库根目录执行下列命令。
 
 ```bash
 python scripts/run_formal.py --test-from-batch "已完成开发批次的实际目录"

@@ -69,9 +69,11 @@ def main() -> None:
             parser.error("Stratified mode uses pinned local Parquet and never overwrites frozen data")
         if args.train is not None or args.val is not None:
             parser.error("Stratified mode uses --train-per-level and --val-per-level")
+        archive = resolve_path(config["data"]["manifest"])
         manifest = prepare_stratified_hotpotqa(
             output,
             cache_dir=cache_dir,
+            reference=archive,
             hf_revision=revision,
             protocol_path=args.protocol_file or resolve_path(settings["hotpotqa_protocol_file"]),
             train_per_level=(
@@ -85,7 +87,6 @@ def main() -> None:
             seed=options["seed"],
             ids_output=args.ids_output or resolve_path(settings["hotpotqa_ids_output"]),
         )
-        archive = resolve_path(config["data"]["manifest"])
         content = (output / "split_manifest.json").read_bytes()
         if archive.exists():
             if archive.read_bytes() != content:

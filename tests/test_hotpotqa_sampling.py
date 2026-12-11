@@ -236,3 +236,46 @@ def test_stratified_cli_rejects_incompatible_legacy_modes(monkeypatch, bad_optio
     with pytest.raises(SystemExit) as failure:
         cli.main()
     assert failure.value.code == 2
+
+
+def test_rebuild_with_archived_ids_validates_before_publish(tmp_path, cached_source):
+    original = tmp_path / "original"
+    ids = tmp_path / "ids.json"
+    manifest = prepare_stratified_hotpotqa(original, ids_output=ids, **cached_source)
+    reference = original / "split_manifest.json"
+    reference.write_bytes(reference.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+    saved = reference.read_bytes(), ids.read_bytes()
+    rebuilt = tmp_path / "rebuilt"
+    actual = prepare_stratified_hotpotqa(rebuilt, ids_output=ids, reference=reference, **cached_source)
+    assert actual == manifest
+    assert verify_manifest(rebuilt) == manifest
+    assert (rebuilt / "split_manifest.json").read_bytes() == reference.read_bytes()
+    assert (reference.read_bytes(), ids.read_bytes()) == saved
+
+    invalid = tmp_path / "wrong-reference.json"
+    manifest["splits"]["val"]["sha256"] = "0" * 64
+    invalid.write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="manifest differs"):
+        prepare_stratified_hotpotqa(tmp_path / "new", ids_output=ids, reference=invalid, **cached_source)
+    assert not (tmp_path / "new").exists()
+    assert (reference.read_bytes(), ids.read_bytes()) == saved
+
+
+def test_only_released_v2_accepts_the_exact_instruction_revision(tmp_path):
+    from repro.config import PROJECT_ROOT
+    from repro.datasets.protocol import V2_REFERENCE, instruction_versions
+
+    historical = json.loads(V2_REFERENCE.read_bytes())["source"]["instruction"]
+    current_path = PROJECT_ROOT / "hotpot_split.md"
+    archived = PROJECT_ROOT / "docs/hotpot-split-v2-original.md"
+    assert instruction_versions(archived, V2_REFERENCE)[0] == historical
+    sampling, active = instruction_versions(current_path, V2_REFERENCE)
+    assert sampling == historical
+    assert active == {"path": current_path.name, "sha256": file_sha256(current_path)}
+    other = tmp_path / "unreleased.md"
+    other.write_bytes(current_path.read_bytes() + b"\n")
+    with pytest.raises(ValueError, match="both released versions"):
+        instruction_versions(other, V2_REFERENCE)
+    different_ref = tmp_path / "other.json"
+    different_ref.write_bytes(V2_REFERENCE.read_bytes() + b"\n")
+    assert instruction_versions(current_path, different_ref) == (active, active)

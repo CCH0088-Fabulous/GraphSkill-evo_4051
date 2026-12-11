@@ -110,7 +110,7 @@ python -m repro validate-data --config configs/searchqa.course.yaml
 python -m repro validate-data --config config.yaml --preset course --preset hotpotqa.provisional
 ```
 
-`preparation.raw_cache_dir` 是原始下载缓存，`searchqa_manifest_dir` 是上游固定 ID 目录，二者不能用作 `split_dir`。从源重建 SearchQA 可使用 `scripts/prepare_searchqa.py`；HotpotQA 新分层准备仍受 [说明版本检查](configuration.md#hotpotqa-说明版本) 限制，优先复制冻结数据，不能以旧划分替代新协议。
+`preparation.raw_cache_dir` 是原始下载缓存，`searchqa_manifest_dir` 是上游固定 ID 目录，二者不能用作 `split_dir`。从源重建 SearchQA 可使用 `scripts/prepare_searchqa.py`；HotpotQA 可复制冻结数据，或在固定 Parquet 缓存就绪后运行 `python scripts/prepare_hotpotqa.py --stratified`，核验细节见[说明版本](configuration.md#hotpotqa-说明版本)。
 
 ## 运行与服务管理
 

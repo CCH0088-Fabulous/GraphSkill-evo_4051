@@ -13,7 +13,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config")
     parser.add_argument("--dataset", choices=DATASETS, help="Run course development for one dataset only")
     parser.add_argument(
-        "--test-from-batch", help="Evaluate all frozen A conditions from a completed development batch"
+        "--test-from-batch",
+        help="Use a completed validation-only batch for one dataset, with seeds in order 0 42 127",
     )
     parser.add_argument(
         "--resume-heldout", metavar="BATCH",

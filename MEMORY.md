@@ -8,6 +8,13 @@ Keep configuration values in `config.yaml`; keep measurements in their original 
 
 ## Course code-review edition (2026-12-11)
 
+The review entry point verifies the four released inputs before printing either table.
+The mechanism generator uses the locked checkout and accepts an external SearchQA split directory.
+Failure-analysis recomputation accepts a fresh report name. The archived receipts for the
+published generators and analysis text can be verified against commit 4aaeeb0.
+The v2 HotpotQA split is bound to its exact released manifest and sampling instruction.
+New development with the corrected instruction records both hashes. See docs/configuration.md.
+
 The review branch starts at 4aaeeb0. Use the README CPU walkthrough and
 `scripts/review_report.py` for the published paired scores and cost tables.
 One-time recovery, historical aggregation, the earlier four-skill batch driver
@@ -29,6 +36,12 @@ Official experiment evidence and audited inference/scoring files remain intact.
 - Added Chinese `#` comments to 14 Python files for the user's line-by-line code interview preparation: configuration/data manifests, selectors, scoring/paired statistics, evolution integration, QA adapter, request accounting/client, local generation and `scripts/review_report.py`.
 - Comments explain data shapes, non-obvious Python constructs, selection priorities, train/val/test boundaries, request/retry accounting, temporary upstream patches, and question-level bootstrap. Function signatures, docstrings, string literals and executable logic are unchanged from `f6ca45a`.
 - Verified exact AST and executable-token equality for every annotated Python file; receipt: `.cache/comment-review-20261211/verification.json`. No new inference, dependency installation or upstream-source change is part of these annotations. The user's unrelated `.gitignore` edit and untracked `README copy.md` remain separate.
+
+### Review branch integration and publication (2026-12-11)
+
+- User authorized publishing the existing improvements to `origin/review/course-code`. Integrated remote `e4f3f94` (three new commits) with local `f6ca45a` (GGUF removal) and `2bc5634` (Chinese code comments), preserving both histories.
+- Resolved conflicts in `for_linux.md`, `scripts/review_report.py` and `src/repro/evaluation/same_environment.py`. Retained remote input hashes, nonnegative cost checks, deferred table output, F1 range validation and HotpotQA protocol fixes, together with the local Transformers-only route and comments. Both conflicted Python files have executable ASTs identical to the remote versions.
+- Relevant CPU checks passed: 129 tests covering report inputs, HotpotQA preparation, frozen evaluation, same-environment statistics and analysis entry points. Published table recomputation remains unchanged. No model inference or dependency installation ran. The user's `.gitignore` edit and untracked `README copy.md` are excluded from this publication.
 
 ## User preferences
 
