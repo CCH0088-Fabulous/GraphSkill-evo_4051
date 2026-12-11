@@ -1,9 +1,11 @@
 """Exercise the published generator entry point and its prediction checks."""
 
+import runpy
 import subprocess
 import sys
 from copy import deepcopy
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -12,12 +14,23 @@ from repro.evaluation import development_audit as audit
 
 
 def test_generator_help():
-    pytest.importorskip("graphskillevo.graph_skill")
     root = Path(__file__).resolve().parents[1]
     script = root / "outputs/exploration/summary/mechanism-analysis/generate.py"
     run = subprocess.run([sys.executable, str(script), "--help"], cwd=root,
                          capture_output=True, text=True, check=True)
     assert "--output" in run.stdout
+    assert "--data-root" in run.stdout
+
+
+def test_generator_rejects_shadowed_graph_skill(monkeypatch, tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    script = root / "outputs/exploration/summary/mechanism-analysis/generate.py"
+    pinned = runpy.run_path(str(script))["pinned_graph_skill"]
+    monkeypatch.setitem(pinned.__globals__, "verify_upstream", lambda: None)
+    other = SimpleNamespace(__file__=str(tmp_path / "graph_skill.py"))
+    monkeypatch.setitem(sys.modules, "graphskillevo", SimpleNamespace(graph_skill=other))
+    with pytest.raises(RuntimeError, match="differs from the pinned source"):
+        pinned()
 
 
 @pytest.fixture

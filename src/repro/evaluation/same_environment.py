@@ -79,6 +79,7 @@ def paired_summary(runs, identifiers, *, resamples=5000, random_seed=4051):
         for identifier in identifiers:
             left, right = original[identifier], combined[identifier]
             _require(left["em"] in (0, 1) and right["em"] in (0, 1), "Nonbinary EM")
+            _require(all(0 <= row["f1"] <= 1 for row in (left, right)), "F1 outside [0, 1]")
             cells[int(left["em"]), int(right["em"])] += 1
             pairs.append(
                 {

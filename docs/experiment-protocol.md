@@ -14,7 +14,7 @@ SearchQA 使用 `course` profile 的 100/30/50。HotpotQA 按 [hotpot_split.md](
 
 先冻结 ID、来源 revision 及原始/标准化数据校验值，再查看结果。SearchQA 使用上游发布的固定 ID；HotpotQA 从官方 train 按难度分配互斥训练/验证，从官方 distractor dev 选留出测试，提交三份原始 ID。所有给定上下文均输入求解器，不附加外部检索、参考答案或 supporting-fact 标签。
 
-HotpotQA 当前说明与历史清单的字节哈希不同，新的分层准备及正式开发预检会拒绝；处理方式与限制见 [说明版本](configuration.md#hotpotqa-说明版本)。本次文档更新不重写固定数据、清单或已完成输出。
+HotpotQA 当前说明与抽样时的说明都可按 SHA-256 核验。v2 的固定 ID、来源和分区哈希见[协议版本说明](configuration.md#hotpotqa-说明版本)。
 
 训练执行与训练参考答案形成优化反馈。验证成绩用于父代、幸存者和最终技能选择，验证失败供诊断；重复使用验证集的选择偏差须在报告披露。进化 dataloader 只持有训练和验证，冻结测试独立执行且不调用优化器。测试失败不用于继续开发方法。
 

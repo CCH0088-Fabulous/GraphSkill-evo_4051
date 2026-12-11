@@ -20,18 +20,18 @@ python scripts/run_pilots.py --set evolution.generations=2
 
 pilot 是基础设施与完整流程验收，`research_results=false`，不是正式研究结果。HotpotQA pilot 是已有小规模工程数据；正式 HotpotQA 的分层数据和 300/150/1000 规模以 [hotpot_split.md](../hotpot_split.md) 为准，二者的成绩不混合。
 
-程序打印 `outputs/pilot-check/<batch>/`。选定技能的独立验证运行位于：
+默认批次目录为 `outputs/reproduction/pilot-check/<batch>/`。修改 `experiment.output_root` 后，以下路径以程序实际打印的批次目录为准。选定技能的独立验证运行位于：
 
 ```text
-outputs/pilot-check/<batch>/runs/searchqa/selected_val/<run>/
-outputs/pilot-check/<batch>/runs/hotpotqa/selected_val/<run>/
+outputs/reproduction/pilot-check/<batch>/runs/searchqa/selected_val/<run>/
+outputs/reproduction/pilot-check/<batch>/runs/hotpotqa/selected_val/<run>/
 ```
 
 分别将实际目录传给汇总命令：
 
 ```bash
-python -m repro summarize --run "outputs/pilot-check/<batch>/runs/searchqa/selected_val/<run>"
-python -m repro summarize --run "outputs/pilot-check/<batch>/runs/hotpotqa/selected_val/<run>"
+python -m repro summarize --run "outputs/reproduction/pilot-check/<batch>/runs/searchqa/selected_val/<run>"
+python -m repro summarize --run "outputs/reproduction/pilot-check/<batch>/runs/hotpotqa/selected_val/<run>"
 ```
 
 尖括号内容须替换为本次真实路径。汇总只读保存预测，不调用模型。不要用 `original` 目录中重复训练／验证预测的总体均值充当最终技能分数。

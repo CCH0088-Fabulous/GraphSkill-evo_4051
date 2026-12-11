@@ -6,4 +6,4 @@
 - [模型与数据路径](README.md#模型与数据设置)：在根 `config.yaml` 指定本地模型并复制固定数据。
 - [独立复现验收](docs/reproduction-acceptance.md)：两个真实数据集的两轮小实验。
 
-GGUF 已弃用，新环境使用 Transformers。HotpotQA 按 [hotpot_split.md](hotpot_split.md) 使用 300/150/1000；新正式开发前还需处理 [说明版本](docs/configuration.md#hotpotqa-说明版本)，不改写历史清单绕过校验。
+GGUF 已弃用，新环境使用 Transformers。HotpotQA 按 [hotpot_split.md](hotpot_split.md) 使用 300/150/1000，分层准备和开发预检按[说明版本](docs/configuration.md#hotpotqa-说明版本)核验 v2 数据。

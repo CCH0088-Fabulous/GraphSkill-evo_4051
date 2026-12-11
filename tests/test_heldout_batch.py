@@ -99,7 +99,9 @@ def test_preflight_freezes_all_seeds_without_exposing_test_to_optimization(tmp_p
 
 
 @pytest.mark.parametrize(
-    "change", ["incomplete", "subset", "already_tested", "skill", "initial", "data", "model"]
+    "change",
+    ["incomplete", "subset", "reordered", "two_datasets", "already_tested",
+     "skill", "initial", "data", "model"],
 )
 @pytest.mark.parametrize("dataset", ["hotpotqa", "searchqa"])
 def test_preflight_rejects_changed_or_incomplete_evidence(tmp_path, monkeypatch, change, dataset):
@@ -111,6 +113,16 @@ def test_preflight_rejects_changed_or_incomplete_evidence(tmp_path, monkeypatch,
     elif change == "subset":
         summary["experiment_seeds"] = [42]
         _json(batch / "summary.json", summary)
+    elif change in ("reordered", "two_datasets"):
+        plan = json.loads((batch / "plan.json").read_text())
+        if change == "reordered":
+            plan["seeds"].reverse()
+            summary["experiment_seeds"] = plan["seeds"]
+            _json(batch / "summary.json", summary)
+        else:
+            for datasets in plan["configs_by_seed"].values():
+                datasets["hotpotqa" if dataset == "searchqa" else "searchqa"] = datasets[dataset]
+        _json(batch / "plan.json", plan)
     elif change == "already_tested":
         _json(batch / "scope.json", {"split": "test", "test_examples_sent_to_model": True})
     elif change == "skill":

@@ -7,13 +7,14 @@ import json
 import re
 from collections.abc import Mapping, Sequence
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
 
 from repro.contracts import QAExample
 from repro.datasets.hotpotqa import hotpotqa_example
 from repro.datasets.io import SPLITS, iter_records
-from repro.datasets.manifests import file_sha256, freeze_splits, verify_manifest
-from repro.datasets.protocol import same_source_after_instruction_rename
+from repro.datasets.manifests import file_sha256, freeze_splits, verify_manifest, verify_manifest_reference
+from repro.datasets.protocol import instruction_versions, same_source_after_instruction_rename
 
 LEVELS = ("easy", "medium", "hard")
 SAMPLER = "sha256_seeded_id_rank_v1"
@@ -149,10 +150,12 @@ def prepare_stratified_hotpotqa(
     test_count: int = 1000,
     seed: int = 42,
     ids_output: str | Path | None = None,
+    reference: Path | None = None,
 ) -> dict[str, Any]:
     """Prepare the provisional professor protocol without replacing prior splits or downloading."""
     output = Path(output_dir)
     ids_target = Path(ids_output) if ids_output is not None else None
+    recorded_instruction, _ = instruction_versions(Path(protocol_path), reference)
     paths, receipts = _cached_sources(Path(cache_dir), hf_revision)
     source = {
         "kind": "official_public_stratified",
@@ -166,7 +169,7 @@ def prepare_stratified_hotpotqa(
         "course_split_verified": False,
         "protocol_status": "provisional",
         "test_count_resolution": f"{test_count}_user_specified",
-        "instruction": {"path": Path(protocol_path).name, "sha256": file_sha256(protocol_path)},
+        "instruction": recorded_instruction,
         "sampling": {
             "method": SAMPLER,
             "seed": seed,
@@ -191,9 +194,11 @@ def prepare_stratified_hotpotqa(
             or {split: info["count"] for split, info in manifest["splits"].items()} != sizes
         ):
             raise FileExistsError("Existing data use a different sampling protocol; choose a new directory")
+        if reference is not None and reference.exists():
+            verify_manifest_reference(manifest, reference)
         _export_ids(manifest, ids_target)
         return manifest
-    if ids_target is not None and ids_target.exists():
+    if ids_target is not None and ids_target.exists() and not (reference and reference.is_file()):
         raise FileExistsError(f"ID archive exists without its prepared split manifest: {ids_target}")
     training = _index(paths["train"], difficulty=True)
     development = _index(paths["test"], difficulty=False)
@@ -203,8 +208,25 @@ def prepare_stratified_hotpotqa(
     )
     by_split = _materialize(paths["train"], {split: ids[split] for split in ("train", "val")})
     by_split.update(_materialize(paths["test"], {"test": ids["test"]}))
-    manifest = freeze_splits(
-        "hotpotqa", by_split, output, sizes, seed=seed, course_limits=False, source=source
-    )
+    # Verify generated data against released IDs and checksums before publishing it.
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent) as staging:
+        prepared = Path(staging) / "prepared"
+        manifest = freeze_splits(
+            "hotpotqa", by_split, prepared, sizes, seed=seed, course_limits=False, source=source
+        )
+        if reference is not None and reference.exists():
+            archived = reference.read_bytes()
+            if manifest != json.loads(archived):
+                raise ValueError("Rebuilt HotpotQA manifest differs from the frozen reference")
+            # Preserve the original serialization as well as its provenance and split hashes.
+            (prepared / "split_manifest.json").write_bytes(archived)
+        if ids_target is not None and ids_target.exists():
+            _export_ids(manifest, ids_target)
+        if output.exists():
+            if any(output.iterdir()):
+                raise FileExistsError(f"Prepared data directory is not empty: {output}")
+            output.rmdir()  # Windows cannot atomically replace an existing directory.
+        prepared.replace(output)
     _export_ids(manifest, ids_target)
     return manifest

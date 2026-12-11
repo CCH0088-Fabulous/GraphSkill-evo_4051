@@ -52,9 +52,11 @@
 
 ## 复核与交接
 
+下段保留生成初稿时的复核状态。小组后续确认的结论见[实验协议的当前进度](../../../../docs/experiment-protocol.md#验收与当前进度)。
+
 C_owner 为 member C，human_review_status 为 pending_member_c_review。另一助手已对 review-sample.json 的 20 行、8 道题核原开发证据。17 行分类一致，3 行 England/in England 收紧为参考字符串范围差异候选，Nicholas 三行诊断也按实际响应修正文案。抽样为定向选择，助手核查不代表人类一致性或 C 已签字。
 
-复算采用 python generate.py --output-dir <新同级目录>。脚本使用固化 annotation-decisions.json 及原开发清单，拒绝已有报告文件。
+从仓库根目录执行 `python outputs/reproduction/summary/development-failure-analysis/generate.py --output-dir review-01`。先交接原始 development-failures 清单及其引用的逐题文件。新报告写入 `outputs/reproduction/reports/development-failure-analysis/review-01/`，再次复算请换一个目录名。
 
 ## 技能级诊断初稿
 

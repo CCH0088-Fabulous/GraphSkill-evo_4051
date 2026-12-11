@@ -1,5 +1,7 @@
 """Recompute the report's paired A30 results and token costs from published scores."""
 import csv
+import hashlib
+import io
 import json
 from pathlib import Path
 
@@ -9,13 +11,35 @@ SUMMARY = Path(__file__).resolve().parents[1] / "outputs/exploration/summary"
 BATCH = SUMMARY / "same-environment/20261208T031509044766Z"
 
 
+# The report is tied to one published batch and its development ledger.
+DIGESTS = {
+    "protocol-freeze.json": "faac9476b8980095b65eb68633f9a77f1436fd4a288cbcebe30a207acecc07f2",
+    "paired-by-question.csv": "2594c93742a0e54ffbb142986da881da87005a85575b0161ee152e8ec53a4ad3",
+    "run-accounting.csv": "b59175bf34032c2ad71fcd031c3f6979187e5903e744c3bac1fa0d00f346a362",
+    "development-cost-by-run.csv": "e364c0c4980c3d42c7d0cc94e2b5c07e4a36073142121d9661dc2026795092f2",
+}
+
+
+def verified_text(path):
+    content = path.read_bytes()
+    if hashlib.sha256(content).hexdigest() != DIGESTS[path.name]:
+        raise ValueError(f"Published input SHA-256 mismatch: {path.name}")
+    return content.decode("utf-8")
+
+
 def read_csv(path):
-    with path.open(encoding="utf-8", newline="") as stream:
-        return list(csv.DictReader(stream))
+    return list(csv.DictReader(io.StringIO(verified_text(path), newline="")))
+
+
+def count(row, field):
+    value = int(row[field])
+    if value < 0:
+        raise ValueError(f"Negative {field} for seed {row['seed']}")
+    return value
 
 
 def main():
-    protocol = json.loads((BATCH / "protocol-freeze.json").read_text(encoding="utf-8"))
+    protocol = json.loads(verified_text(BATCH / "protocol-freeze.json"))
     runs = {}
     for row in read_csv(BATCH / "paired-by-question.csv"):
         for condition, prefix in (("original", "original"), ("improved", "combined")):
@@ -29,20 +53,10 @@ def main():
         runs, protocol["test_ids"],
         resamples=protocol["bootstrap_resamples"], random_seed=protocol["bootstrap_seed"],
     )
-    print("Table 4   Original vs. combined on the fixed SearchQA test questions")
-    print("Seed     Original EM/F1    Combined EM/F1    Gains / losses")
-    for row in scores:
-        print(f"{str(row['seed']):<8} {row['original_em_percent']:5.2f} / {row['original_f1_percent']:5.2f}"
-              f"      {row['combined_em_percent']:5.2f} / {row['combined_f1_percent']:5.2f}"
-              f"        {row['only_combined_correct']:g} / {row['only_original_correct']:g}")
-    print(f"Mean EM difference: {interval['delta_em_pp']:+g} pp"
-          f" (95% interval {interval['ci95_low_pp']:+g} to {interval['ci95_high_pp']:+g})")
-
     development = [r for r in read_csv(SUMMARY / "research-summary/development-cost-by-run.csv")
                    if r["panel"] == "selector-test" and r["dataset"] == "searchqa"]
     frozen = read_csv(BATCH / "run-accounting.csv")
-    print("\nTable 5   Model calls and tokens (development includes final validation)")
-    print("Policy      Dev calls   Dev output   Test calls   Test input   Test output")
+    ledger = []
     for policy in ("original", "improved"):
         dev = [r for r in development if r["selector"] == policy]
         test = [r for r in frozen if r["condition"] == policy]
@@ -53,11 +67,25 @@ def main():
             raise ValueError(f"Incomplete or duplicate development ledger rows for {policy}")
         if len(test) != len(expected_seeds) or {int(r["seed"]) for r in test} != expected_seeds:
             raise ValueError(f"Incomplete or duplicate frozen ledger rows for {policy}")
-        totals = [sum(int(r[field]) for r in group) for group, field in (
+        totals = [sum(count(r, field) for r in group) for group, field in (
             (dev, "calls"), (dev, "completion_tokens"), (test, "calls"),
             (test, "prompt_tokens"), (test, "completion_tokens"),
         )]
         label = "combined" if policy == "improved" else policy
+        ledger.append((label, totals))
+
+    print("Table 4   Original vs. combined on the fixed SearchQA test questions")
+    print("Seed     Original EM/F1    Combined EM/F1    Gains / losses")
+    for row in scores:
+        print(f"{str(row['seed']):<8} {row['original_em_percent']:5.2f} / {row['original_f1_percent']:5.2f}"
+              f"      {row['combined_em_percent']:5.2f} / {row['combined_f1_percent']:5.2f}"
+              f"        {row['only_combined_correct']:g} / {row['only_original_correct']:g}")
+    print(f"Mean EM difference: {interval['delta_em_pp']:+g} pp"
+          f" (95% interval {interval['ci95_low_pp']:+g} to {interval['ci95_high_pp']:+g})")
+
+    print("\nTable 5   Model calls and tokens (development includes final validation)")
+    print("Policy      Dev calls   Dev output   Test calls   Test input   Test output")
+    for label, totals in ledger:
         print(f"{label:<10}" + "".join(f"{total:12,d}" for total in totals))
     print("The 100 combined test calls were reused from the earlier A30 batch.")
 

@@ -1,4 +1,4 @@
-"""Validate the user-authorized HotpotQA protocol pending the teacher's size clarification."""
+"""Validate the frozen 300/150/1000 HotpotQA protocol for development."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from typing import Any
 from repro.config import load_config, resolve_path
 from repro.datasets.io import load_split
 from repro.datasets.manifests import verify_manifest, verify_manifest_reference
-from repro.datasets.protocol import verify_instruction
+from repro.datasets.protocol import instruction_versions
 from repro.experiments.formal import run_comparison_batch, validate_original_protocol
 
 _SIZES = {"train": 300, "val": 150, "test": 1000}
@@ -63,7 +63,11 @@ def load_provisional_config(
             raise ValueError(f"HotpotQA {split} difficulty counts differ from the stratified protocol")
     instruction = source.get("instruction", {})
     path = resolve_path(config["preparation"]["hotpotqa_protocol_file"])
-    verify_instruction(instruction, path)
+    resolved, active = instruction_versions(path, resolve_path(config["data"]["manifest"]))
+    if instruction.get("sha256") != resolved["sha256"]:
+        raise ValueError("HotpotQA teacher instruction differs from the recorded protocol")
+    if active["sha256"] != instruction["sha256"]:
+        source = {**source, "current_instruction": active}
     validate_original_protocol(config)
     return config, source
 
@@ -76,17 +80,20 @@ def run_provisional(
 ) -> Path:
     """Run only validation comparisons; the 1000 held-out questions remain unqueried."""
     config, source = load_provisional_config(path, overrides)
+    protocol = {
+        "status": "provisional",
+        "sizes": _SIZES,
+        "instruction": source["instruction"],
+        "sampling": source["sampling"],
+        "test_count_resolution": source["test_count_resolution"],
+        "pending_confirmation": ["scope versus PDF 100/30/50 cap"],
+    }
+    if "current_instruction" in source:
+        protocol["current_instruction"] = source["current_instruction"]
     return run_comparison_batch(
         {"hotpotqa": config},
         seeds=seeds,
         folder="provisional-hotpotqa",
         purpose="member_a_provisional_hotpotqa_development_comparison",
-        protocol={
-            "status": "provisional",
-            "sizes": _SIZES,
-            "instruction": source["instruction"],
-            "sampling": source["sampling"],
-            "test_count_resolution": source["test_count_resolution"],
-            "pending_confirmation": ["scope versus PDF 100/30/50 cap"],
-        },
+        protocol=protocol,
     )

@@ -8,6 +8,13 @@ Keep configuration values in `config.yaml`; keep measurements in their original 
 
 ## Course code-review edition (2026-12-11)
 
+The review entry point verifies the four released inputs before printing either table.
+The mechanism generator uses the locked checkout and accepts an external SearchQA split directory.
+Failure-analysis recomputation accepts a fresh report name. The archived receipts for the
+published generators and analysis text can be verified against commit 4aaeeb0.
+The v2 HotpotQA split is bound to its exact released manifest and sampling instruction.
+New development with the corrected instruction records both hashes. See docs/configuration.md.
+
 The review branch starts at 4aaeeb0. Use the README CPU walkthrough and
 `scripts/review_report.py` for the published paired scores and cost tables.
 One-time recovery, historical aggregation, the earlier four-skill batch driver
