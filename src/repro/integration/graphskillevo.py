@@ -16,6 +16,7 @@ from repro.integration.source import verify_upstream
 
 def run_evolution(config: dict[str, Any], client: Any, store: RunStore) -> dict[str, Any]:
     """Run the original trainer with explicitly documented, shared course adaptations."""
+    # 本层装配本地数据、模型与证据存储；进化主体仍调用锁定版本的上游实现。
     validate_config(config)
     condition = config["experiment"]["condition"]
     selector = config["evolution"]["selector"]
@@ -25,6 +26,7 @@ def run_evolution(config: dict[str, Any], client: Any, store: RunStore) -> dict[
         raise ValueError("The original condition must use the inspected original failure selector")
     if condition in {"improved", "ablation"} and selector == "original":
         raise ValueError("An improved or ablation condition requires B's explicitly registered selector")
+    # 有限请求预算是最外层熔断；操作阶段还另设尝试上限，防止无效图无限重试。
     if client.ledger.summary()["limits"]["max_calls"] is None:
         raise ValueError("Evolution requires a finite model-call budget to bound upstream retry loops")
     source = verify_upstream()
@@ -35,6 +37,7 @@ def run_evolution(config: dict[str, Any], client: Any, store: RunStore) -> dict[
 
     dataset = config["data"]["dataset"]
     split_dir = resolve_path(config["data"]["split_dir"])
+    # 进化只装载 train/val：训练失败用于改写，验证用于选择，test 不进入此流程。
     train, val = (load_split(split_dir, name, dataset) for name in ("train", "val"))
     if config["experiment"]["profile"] == "course" and (len(train) > 100 or len(val) > 30):
         raise ValueError("Course profile allows at most 100 training and 30 validation examples")
@@ -56,6 +59,7 @@ def run_evolution(config: dict[str, Any], client: Any, store: RunStore) -> dict[
         initial_origin = "local_hotpotqa_initial"
     if not initial_path.is_file():
         raise FileNotFoundError(f"Initial skill is missing: {initial_path}")
+    # 将适配规则随运行保存，便于区分上游原有行为与课程工程约束。
     adaptations = {
         "source": source, "initial_skill_origin": initial_origin,
         "population_size": evolution["population_size"],
@@ -89,6 +93,7 @@ def run_evolution(config: dict[str, Any], client: Any, store: RunStore) -> dict[
         operator_reasoning_effort="", initial_include_base_skill=True,
         graph_retry_attempts=evolution["graph_retry_attempts"],
     )
+    # loader 提供批次，adapter 执行 QA 并评分；两者共同满足上游训练器接口。
     loader = QADataLoader(train, val, dataset=dataset)
     adapter = QAAdapter(
         loader, client, store, config["experiment"]["condition"], config["model"]["max_completion_tokens"],
@@ -97,6 +102,7 @@ def run_evolution(config: dict[str, Any], client: Any, store: RunStore) -> dict[
         env_name=dataset, max_completion_tokens=evolution["operator_max_completion_tokens"],
         reasoning_effort=None, graph_retry_attempts=evolution["graph_retry_attempts"],
     )
+    # bridge 接管优化器请求，目标问答与技能改写共用同一个计量客户端。
     bridge = OptimizerBridge(client, store, seed_policy=config["model"]["seed_policy"])
     trainer = BoundedTrainer(
         cfg, evolution_cfg, adapter, operators=operators, bridge=bridge, store=store,
@@ -104,6 +110,7 @@ def run_evolution(config: dict[str, Any], client: Any, store: RunStore) -> dict[
         new_candidates=evolution["new_candidates_per_round"],
         max_operator_attempts=evolution.get("max_operator_attempts", 6),
     )
+    # 临时替换上游模型与失败选择入口；退出 with 后恢复，训练算法仍由父类执行。
     with scoped_upstream(bridge, selector_name=evolution["selector"], dataset=dataset):
         summary = trainer.train()
     trainer.export_lineage()

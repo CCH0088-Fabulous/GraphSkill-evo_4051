@@ -45,9 +45,12 @@ class UsageLedger:
         self.max_calls = max_calls
         self.max_completion_tokens = max_completion_tokens
         self._sink = sink
+        # 预算检查、预留和结算共用一把锁，避免并发请求各自检查通过后合计超额。
         self._lock = threading.RLock()
         self._pending: dict[str, _Reservation] = {}
         self._calls = 0
+        # charged 是预算占用量：已知的实际输出 + 尚未结算或用量未知的输出预留。
+        # completion_tokens 则只累计后端明确返回的实际输出，二者不能混作同一指标。
         self._charged = 0
         self._prompt_tokens = 0
         self._completion_tokens = 0
@@ -73,6 +76,7 @@ class UsageLedger:
                 )
             call_id = uuid.uuid4().hex
             reservation = _Reservation(str(role), max_tokens, dict(metadata or {}), utc_now())
+            # 先占用一次调用和本次最大输出额度，再允许发送请求；失败也已消耗调用次数。
             self._pending[call_id] = reservation
             self._calls += 1
             self._charged += max_tokens
@@ -123,11 +127,14 @@ class UsageLedger:
         with self._lock:
             if call_id not in self._pending:
                 raise ValueError("Call is unknown or has already been finalized")
+            # pop 同时移除待结算记录，阻止同一个 call_id 被重复计费或重复释放预算。
             reservation = self._pending.pop(call_id)
             role_counts = self._by_role[reservation.role]
             role_counts["pending_calls"] -= 1
             complete_usage = prompt_tokens is not None and completion_tokens is not None
             if completion_tokens is not None:
+                # 预留值已计入 charged，因此只补“实际值 - 预留值”的差额。
+                # 若输出用量未知则保留原预留，不能把超时或缺失 usage 当成零消耗。
                 self._charged += completion_tokens - reservation.max_tokens
                 self._completion_tokens += completion_tokens
                 role_counts["completion_tokens"] += completion_tokens
@@ -136,6 +143,7 @@ class UsageLedger:
                 self._prompt_tokens += prompt_tokens
                 role_counts["prompt_tokens"] += prompt_tokens
             self._finished += 1
+            # bool 可作为 0/1 累加；输入或输出任一项未知，都算一次用量不完整。
             self._failed += status != "ok"
             self._unknown += not complete_usage
             role_counts["failed_calls"] += status != "ok"
@@ -166,6 +174,7 @@ class UsageLedger:
 
     def summary(self) -> dict[str, Any]:
         with self._lock:
+            # 只有未知用量为零且所有请求均已结束，才能宣称本次用量记录完整。
             return {
                 "calls": self._calls,
                 "completed_calls": self._finished,

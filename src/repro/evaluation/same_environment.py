@@ -59,6 +59,7 @@ def _close(left, right, message):
 
 def _percentile(values, fraction):
     ordered = sorted(values)
+    # 分位点落在相邻下标之间时，用两侧样本值做线性插值。
     index = (len(ordered) - 1) * fraction
     lower, upper = math.floor(index), math.ceil(index)
     return ordered[lower] + (ordered[upper] - ordered[lower]) * (index - lower)
@@ -66,6 +67,7 @@ def _percentile(values, fraction):
 
 def paired_summary(runs, identifiers, *, resamples=5000, random_seed=4051):
     """Join actual predictions on seed/ID; bootstrap unique questions with both seeds."""
+    # runs[(seed, condition)][question_id] = {em, f1}；四组必须对齐同一批 50 个 ID。
     _require(len(identifiers) == len(set(identifiers)) == 50, "Expected 50 unique fixed IDs")
     _require(
         set(runs) == {(seed, condition) for seed in (1, 2) for condition in ("original", "improved")},
@@ -79,6 +81,7 @@ def paired_summary(runs, identifiers, *, resamples=5000, random_seed=4051):
         for identifier in identifiers:
             left, right = original[identifier], combined[identifier]
             _require(left["em"] in (0, 1) and right["em"] in (0, 1), "Nonbinary EM")
+            # 四格的两个坐标依次为 original/combined 是否答对，同题配对后再统计得失。
             cells[int(left["em"]), int(right["em"])] += 1
             pairs.append(
                 {
@@ -97,6 +100,7 @@ def paired_summary(runs, identifiers, *, resamples=5000, random_seed=4051):
         delta = combined_em - original_em
         gained, lost = cells[0, 1], cells[1, 0]
         _require(sum(cells.values()) == 50, "Four cells do not sum to 50")
+        # 都对和都错相互抵消；净增正确题数除以 50，再换算为百分点。
         _close(delta, 100 * (gained - lost) / 50, "Four-cell delta differs")
         points.append(
             {
@@ -116,21 +120,26 @@ def paired_summary(runs, identifiers, *, resamples=5000, random_seed=4051):
                 "four_cell_unit": "questions",
             }
         )
+        # 各 seed 的差值向量共享 identifiers 顺序，便于随后按题跨 seed 平均。
         differences[seed] = [combined[key]["em"] - original[key]["em"] for key in identifiers]
     aggregate = {
         key: mean(row[key] for row in points)
         for key in points[0]
         if key not in {"seed", "n_unique_questions", "n_prediction_records_per_condition", "four_cell_unit"}
     }
+    # 每个条件的两个 seed 共 100 条预测记录，重复使用同一批题，唯一题目数仍是 50。
     aggregate.update(
         seed="mean",
         n_unique_questions=50,
         n_prediction_records_per_condition=100,
         four_cell_unit="mean count per seed; two seeds reuse the same 50 questions",
     )
+    # values 每项是一道题跨两个 seed 的平均 EM 差（百分点），保留题内相关性。
     values = [100 * mean(differences[seed][index] for seed in (1, 2)) for index in range(50)]
     generator = random.Random(random_seed)
+    # 有放回抽 50 个题簇；不把同题的两个 seed 当作独立样本，也不重采样 seed。
     samples = [mean(generator.choices(values, k=50)) for _ in range(resamples)]
+    # 区间反映给定这两个已观测 seed 的题目抽样不确定性，不能覆盖全部运行波动。
     interval = {
         "delta_em_pp": mean(values),
         "ci95_low_pp": _percentile(samples, 0.025),

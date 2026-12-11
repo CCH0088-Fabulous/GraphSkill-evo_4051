@@ -24,6 +24,12 @@ Official experiment evidence and audited inference/scoring files remain intact.
 - CPU regression checks: 217 passed, one upstream-scoring parity test skipped, and one QA truncation test could not execute because `third_party/GraphSkillEvo` is absent. Its failure is the unchanged `ensure_upstream()` missing-source guard. No model was loaded, no dependencies were installed, and no new inference ran. Report table 4/5 recomputation still gives mean EM 68%/66%, delta -2 pp, 95% interval [-7,+3].
 - Frozen manifests, source/dependency locks under `third_party/` and `requirements/`, skills, and published experiment evidence under `outputs/` were not changed. Restoring the locked upstream source is required before running the upstream-dependent checks and full evolution.
 
+### Code-reading annotations (2026-12-11)
+
+- Added Chinese `#` comments to 14 Python files for the user's line-by-line code interview preparation: configuration/data manifests, selectors, scoring/paired statistics, evolution integration, QA adapter, request accounting/client, local generation and `scripts/review_report.py`.
+- Comments explain data shapes, non-obvious Python constructs, selection priorities, train/val/test boundaries, request/retry accounting, temporary upstream patches, and question-level bootstrap. Function signatures, docstrings, string literals and executable logic are unchanged from `f6ca45a`.
+- Verified exact AST and executable-token equality for every annotated Python file; receipt: `.cache/comment-review-20261211/verification.json`. No new inference, dependency installation or upstream-source change is part of these annotations. The user's unrelated `.gitignore` edit and untracked `README copy.md` remain separate.
+
 ## User preferences
 
 - Communicate primarily in Chinese, with direct explanations and clear completion status.

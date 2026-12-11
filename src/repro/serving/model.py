@@ -98,6 +98,7 @@ class LocalTextModel:
             device_map="cuda:0",
             attn_implementation="sdpa",
         ).eval()
+        # eval() 关闭训练态行为；此服务只生成回答，不更新模型权重。
         return cls(
             model=model,
             tokenizer=tokenizer,
@@ -132,6 +133,7 @@ class LocalTextModel:
                 return_tensors="pt",
                 enable_thinking=self.enable_thinking,
             )
+            # 聊天模板也占 token；按编码后的真实长度检查“输入 + 最大输出”是否超窗。
             prompt_tokens = int(inputs["input_ids"].shape[-1])
             if prompt_tokens + max_new_tokens > self.max_model_len:
                 raise ContextLimitError(
@@ -147,17 +149,20 @@ class LocalTextModel:
                 else self.tokenizer.eos_token_id,
             }
             if temperature > 0:
+                # 只有采样分支传入采样参数并设置随机种子；temperature=0 不启用采样。
                 generate_options.update(temperature=temperature, top_p=top_p, top_k=top_k)
                 if seed is not None:
                     self.torch.manual_seed(seed)
                     self.torch.cuda.manual_seed_all(seed)
             with self.torch.inference_mode():
                 output = self.model.generate(**inputs, **generate_options)
+            # 解码器输出包含原提示词，只切取新增 token，避免把题目和技能回传为答案。
             generated = output[0, prompt_tokens:]
             completion_tokens = int(generated.shape[-1])
             eos_ids = self.model.generation_config.eos_token_id or self.tokenizer.eos_token_id
             if isinstance(eos_ids, int):
                 eos_ids = [eos_ids]
+            # EOS 或提前结束视为 stop；耗尽输出额度且没有 EOS 才标记为 length。
             ended = completion_tokens > 0 and int(generated[-1]) in (eos_ids or [])
             finish_reason = "stop" if ended or completion_tokens < max_new_tokens else "length"
             return Completion(

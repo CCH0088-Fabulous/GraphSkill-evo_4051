@@ -29,6 +29,7 @@ class ChatClient:
             timeout=settings["timeout_s"],
             transport=transport,
             headers={"Authorization": f"Bearer {os.environ.get(settings['api_key_env'], 'local-only')}"},
+            # 本地服务请求不继承系统代理，避免回环地址被转发到外部代理。
             trust_env=False,
         )
 
@@ -47,6 +48,7 @@ class ChatClient:
             names = [item["id"] for item in models.get("data", [])]
             if self.settings["name"] not in names:
                 raise ValueError(f"Configured model is not served: {self.settings['name']}")
+            # 聊天 API 位于 /v1，健康检查位于服务根路径 /health。
             health_url = httpx.URL(self.settings["base_url"]).copy_with(path="/health")
             response = self._http.get(health_url)
             health = response.json() if response.status_code == 200 and response.content else {}
@@ -76,6 +78,7 @@ class ChatClient:
         metadata: dict[str, Any] | None = None,
         seed: int | None = None,
     ) -> Generation:
+        # role 的 target/optimizer 用于账本分类；messages 中的 system/user 是聊天协议角色。
         limit = max_tokens or self.settings["max_completion_tokens"]
         payload = {
             "model": self.settings["name"],
@@ -88,6 +91,7 @@ class ChatClient:
             "chat_template_kwargs": {"enable_thinking": self.settings["enable_thinking"]},
             "max_completion_tokens": limit,
         }
+        # max_retries 不包含首次请求；每次 HTTP 尝试都单独预留预算、保存请求与响应。
         for attempt in range(self.settings["max_retries"] + 1):
             call_id = self.ledger.begin_call(role, limit, {**(metadata or {}), "http_attempt": attempt + 1})
             started = time.perf_counter()
@@ -113,12 +117,14 @@ class ChatClient:
                     request=payload,
                     response_body=(exc.response.text if isinstance(exc, httpx.HTTPStatusError) else None),
                 )
+                # 仅重试连接/传输异常、限流和服务端错误；参数或协议错误直接抛给上层。
                 retryable = isinstance(exc, httpx.TransportError) or (
                     isinstance(exc, httpx.HTTPStatusError)
                     and (exc.response.status_code == 429 or exc.response.status_code >= 500)
                 )
                 if not retryable or attempt == self.settings["max_retries"]:
                     raise
+                # 指数退避并设置等待上限，重试继续使用同一份请求参数和采样种子。
                 time.sleep(min(0.5 * 2**attempt, 4))
                 continue
             elapsed = time.perf_counter() - started
@@ -143,4 +149,5 @@ class ChatClient:
 
 
 def _token_count(value: Any) -> int | None:
+    # Python 的 bool 属于 int 子类，必须显式排除；非法或缺失的用量保留为 None。
     return value if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else None

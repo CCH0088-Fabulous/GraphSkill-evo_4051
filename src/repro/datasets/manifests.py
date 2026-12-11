@@ -27,6 +27,7 @@ def validate_partitions(by_split: Mapping[str, Sequence[QAExample]], *, dataset:
     unknown = set(by_split).difference(SPLITS)
     if unknown:
         raise ValueError(f"Unknown partitions: {sorted(unknown)}")
+    # seen 跨分区共享：既拒绝分区内部重复，也阻止同一 ID 同时进入训练、验证或测试。
     seen: dict[str, str] = {}
     for split, examples in by_split.items():
         for example in examples:
@@ -48,8 +49,10 @@ def select_fixed_ids(examples: Sequence[QAExample], count: int, *, seed: int = 4
     if len({example.id for example in examples}) != len(examples):
         raise ValueError("Cannot select a subset from duplicate IDs")
 
+    # 按种子、数据集、分区和已有 ID 的 SHA-256 排名选取；不生成新 ID，也不依赖原始行顺序。
     def rank(example: QAExample) -> tuple[str, str]:
         key = f"{seed}\0{example.dataset}\0{example.split}\0{example.id}".encode()
+        # ID 作为摘要相同情况下的第二排序键，使最终顺序仍确定。
         return hashlib.sha256(key).hexdigest(), example.id
 
     return sorted(examples, key=rank)[:count]
@@ -70,6 +73,7 @@ def freeze_splits(
     validate_partitions(by_split, dataset=dataset)
     if set(sizes).difference(SPLITS):
         raise ValueError("Subset sizes accept only train, val, and test keys")
+    # selected 为“分区 → 有序样本列表”；只在各原分区内选取，绝不合池后重新划分。
     selected: dict[str, list[QAExample]] = {}
     for split in SPLITS:
         count = sizes.get(split, 0)
@@ -81,6 +85,7 @@ def freeze_splits(
     root = Path(output_dir)
     manifest_path = root / "split_manifest.json"
     output_paths = [root / f"{split}.jsonl" for split in SPLITS]
+    # 任一冻结产物已存在都默认拒绝，避免新清单与旧分区文件混用或覆盖既有实验输入。
     if not overwrite and (manifest_path.exists() or any(path.exists() for path in output_paths)):
         raise FileExistsError(
             f"{root}: frozen data already exists; use a new directory or explicit overwrite"
@@ -88,6 +93,7 @@ def freeze_splits(
     root.mkdir(parents=True, exist_ok=True)
     for split in SPLITS:
         write_examples(root / f"{split}.jsonl", selected[split])
+    # splits 固定所选 ID、顺序及规范化 JSONL 的字节摘要；source 另存来源版本、原始文件摘要等。
     manifest = {
         "schema_version": 1,
         "dataset": dataset,
@@ -126,6 +132,7 @@ def verify_manifest(split_dir: str | Path) -> dict[str, Any]:
         if info["file"] != f"{split}.jsonl":
             raise ValueError(f"Unexpected manifest path for {split}")
         path = root / info["file"]
+        # 文件摘要检验内容字节；下方 ID 列表比较同时要求顺序一致，不能只比较集合。
         if file_sha256(path) != info["sha256"]:
             raise ValueError(f"{path}: checksum mismatch")
         examples = load_split(root, split, dataset=manifest["dataset"])
@@ -139,6 +146,7 @@ def verify_manifest(split_dir: str | Path) -> dict[str, Any]:
 def verify_manifest_reference(manifest: dict[str, Any], reference_path: str | Path) -> None:
     """Compare fixed data identities while allowing a relocated source checkout."""
     reference = json.loads(Path(reference_path).read_text(encoding="utf-8"))
+    # 只调整副本中的可迁移信息；最终仍完整比较固定 ID、分区、来源版本和来源摘要。
     actual = deepcopy(manifest)
     reference_source = reference.get("source", {})
     actual_source = actual.get("source", {})
@@ -155,11 +163,13 @@ def verify_manifest_reference(manifest: dict[str, Any], reference_path: str | Pa
                 content = (source_dir / split / "items.json").read_bytes()
                 if hashlib.sha256(content).hexdigest() != actual_ids[split]:
                     raise ValueError("Official ID manifest does not match its recorded checksum")
+                # Git 在不同系统可能转换换行；仅允许官方 ID 清单的 LF/CRLF 字节差异。
                 lf = content.replace(b"\r\n", b"\n")
                 variants = (lf, lf.replace(b"\n", b"\r\n"))
                 if expected_digest not in {hashlib.sha256(value).hexdigest() for value in variants}:
                     raise ValueError("Official ID manifest differs from the reference")
             actual_source["official_manifest_sha256"] = expected_ids
+    # 只忽略官方 ID 清单所在目录，不能借迁移路径之名忽略原始数据摘要或固定样本变化。
     for item in (reference, actual):
         source = item.get("source")
         if isinstance(source, dict):

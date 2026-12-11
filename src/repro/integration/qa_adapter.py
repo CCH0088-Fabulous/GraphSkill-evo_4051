@@ -19,6 +19,7 @@ from repro.integration.source import ensure_upstream
 
 
 def _safe_id(value: str) -> str:
+    # 样本 ID 将用作目录名，同时拒绝路径字符和 Windows 保留设备名。
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", value) or value.endswith("."):
         raise ValueError(f"Example ID cannot be used safely as an artifact directory: {value!r}")
     if value.split(".", 1)[0].upper() in {
@@ -38,6 +39,8 @@ def build_prompts(example: QAExample, skill_content: str) -> list[dict[str, str]
     ensure_upstream()
     from graphskillevo.envs.searchqa.rollout import _build_system, _build_user
 
+    # 技能文本进入 system prompt，由模型一次生成遵循；这里没有逐节点图执行器。
+    # 目标模型的 user prompt 只接收问题和 context，参考答案留给生成后的评分。
     system = _build_system(skill_content)
     user = (
         _build_user(example.question, example.context)
@@ -69,6 +72,7 @@ def execute_examples(
     """
     if not examples:
         return []
+    # 在发出任何请求前检查分区和重复 ID，避免测试泄漏或同题重复计入本次评估。
     if any(example.split == "test" for example in examples) and not allow_test:
         raise ValueError("Held-out test execution requires explicit experiment.allow_test=true")
     if len({(example.dataset, example.split) for example in examples}) != 1:
@@ -85,6 +89,7 @@ def execute_examples(
     if not target.is_relative_to(store.path.resolve()):
         raise ValueError("Evaluation output directory must be inside its run directory")
     relative = target.relative_to(store.path.resolve())
+    # evaluation_id 标识评估目录，与 sample_id 一起区分同一道题在不同轮次的记录。
     evaluation_id = relative.as_posix()
     results = []
     for example in examples:
@@ -118,6 +123,7 @@ def execute_examples(
             if finish_reason == "length":
                 status = "truncated"
         except BudgetExceeded:
+            # 预算耗尽是停止运行的信号，不能转成一道普通错题后继续消耗预算。
             store.record_event(
                 "evaluation_budget_exhausted",
                 evaluation_id=evaluation_id,
@@ -134,16 +140,21 @@ def execute_examples(
                 response = {"status_code": exc.response.status_code, "body": body}
                 details = body.get("error") if isinstance(body, dict) else None
                 code = details.get("code") if isinstance(details, dict) else None
+                # 认证、模型或请求格式错误会影响整个批次；先保存本题证据，再终止。
+                # 单题上下文超限仍作为该题的执行失败保留，不触发此处的配置错误终止。
                 fatal = exc.response.status_code in {401, 403, 404, 422} or (
                     exc.response.status_code == 400 and code != "context_length_exceeded"
                 )
                 if fatal:
                     fatal_error = exc
             store.record_event("target_error", evaluation_id=evaluation_id, sample_id=example.id, error=error)
+        # latency 包含客户端重试与等待；last_request_latency 只记录最后成功请求的耗时。
         latency = time.perf_counter() - call_started
         scores = evaluate("" if status == "truncated" else output, example.answers, dataset=example.dataset)
         if status != "ok":
+            # 截断输出即使包含正确答案也记零分，原文仍保存在 raw_output 中供追溯。
             scores.update(em=0.0, f1=0.0)
+        # em/f1 是本项目字段，hard/soft 是上游接口的同义字段，供同一份结果复用。
         row = {
             "id": example.id,
             "sample_id": example.id,
@@ -191,6 +202,7 @@ def execute_examples(
         # Preserve the original SearchQA reflection transcript shape. Prompt files
         # are read separately by the upstream formatter, so do not duplicate them
         # inside the trajectory or add a new Hidden Reference optimization input.
+        # 参考答案在生成后加入评分轨迹，供训练失败反思使用，不进入目标模型的题目输入。
         evaluation_detail = (
             f"[EVALUATION RESULT]\nQuestion: {example.question}\n"
             f"Predicted answer: {scores['answer']!r}\nGold answers: {list(example.answers)!r}\n"
@@ -248,6 +260,7 @@ class QAAdapter:
 
         examples = [example_from_record(item) for item in env_manager]
         # Evolution never receives test examples, even if final evaluation is enabled in the run config.
+        # 进化适配器始终禁用 test；最终冻结测试通过独立的评估入口执行。
         rows = execute_examples(
             examples,
             skill_content,

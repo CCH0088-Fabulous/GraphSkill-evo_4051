@@ -5,17 +5,22 @@ from pathlib import Path
 
 from repro.evaluation.same_environment import paired_summary
 
+# 从脚本位置定位仓库，结果路径不随启动命令时的工作目录变化。
 SUMMARY = Path(__file__).resolve().parents[1] / "outputs/exploration/summary"
 BATCH = SUMMARY / "same-environment/20261208T031509044766Z"
 
 
 def read_csv(path):
     with path.open(encoding="utf-8", newline="") as stream:
+        # DictReader 将每行转为“列名 -> 字符串”的字典，数值在使用处显式转换。
         return list(csv.DictReader(stream))
 
 
 def main():
+    # 读取实验前冻结的题目 ID 和 bootstrap 设置；这里只复算旧分数，不调用模型。
     protocol = json.loads((BATCH / "protocol-freeze.json").read_text(encoding="utf-8"))
+    # runs[(seed, condition)][question_id] = {"em": 浮点数, "f1": 浮点数}。
+    # 代码名 improved 对应报告名 combined，prefix 用于读取 CSV 中的列。
     runs = {}
     for row in read_csv(BATCH / "paired-by-question.csv"):
         for condition, prefix in (("original", "original"), ("improved", "combined")):
@@ -25,6 +30,7 @@ def main():
                 raise ValueError(f"Duplicate seed/question pair: {row['seed']}/{identifier}")
             by_id[identifier] = {metric: float(row[f"{prefix}_{metric}"]) for metric in ("em", "f1")}
 
+    # 按题对齐并计算四格、均值和区间；中间的逐题明细已发布，此处用 _ 接收而不展示。
     scores, _, interval = paired_summary(
         runs, protocol["test_ids"],
         resamples=protocol["bootstrap_resamples"], random_seed=protocol["bootstrap_seed"],
@@ -47,12 +53,15 @@ def main():
         dev = [r for r in development if r["selector"] == policy]
         test = [r for r in frozen if r["condition"] == policy]
         expected_seeds = set(protocol["seeds"])
+        # 每个种子各有“含初始化的进化”和“最终验证”两条开发账本；冻结测试另计。
         expected_stages = {(s, phase) for s in expected_seeds
                            for phase in ("validation", "evolution_including_initialization")}
+        # 同时核对行数和身份集合，防止重复行抵消缺失行，产生表面完整的成本合计。
         if len(dev) != len(expected_stages) or {(int(r["seed"]), r["phase"]) for r in dev} != expected_stages:
             raise ValueError(f"Incomplete or duplicate development ledger rows for {policy}")
         if len(test) != len(expected_seeds) or {int(r["seed"]) for r in test} != expected_seeds:
             raise ValueError(f"Incomplete or duplicate frozen ledger rows for {policy}")
+        # 按输出表头顺序汇总五列；这里的复用请求数不表示本次又产生了模型调用。
         totals = [sum(int(r[field]) for r in group) for group, field in (
             (dev, "calls"), (dev, "completion_tokens"), (test, "calls"),
             (test, "prompt_tokens"), (test, "completion_tokens"),
