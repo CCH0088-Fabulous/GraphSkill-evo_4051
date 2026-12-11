@@ -234,7 +234,9 @@ def test_standalone_config_keeps_builtin_defaults_without_implicit_project_base(
     assert config["experiment"]["output_root"] == "outputs/reproduction"
 
 
-@pytest.mark.parametrize("field,value", [("backend", "unknown"), ("max_context_tokens", 0)])
+@pytest.mark.parametrize(
+    "field,value", [("backend", "unknown"), ("backend", "llama_cpp"), ("max_context_tokens", 0)]
+)
 def test_backend_and_context_are_validated(field, value):
     config = deepcopy(DEFAULTS)
     config["model"][field] = value

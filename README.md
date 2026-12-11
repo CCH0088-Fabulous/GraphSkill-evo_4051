@@ -14,6 +14,8 @@ python scripts/review_report.py
 python -m pytest -q tests/test_selectors.py tests/test_same_environment_audit.py
 ```
 
+测试用于核对选择器行为和统计审计，可结合对应实现与实验产物一起阅读。
+
 两个种子都使用同一批 50 题。表 4 应读出 original 和 combined 的平均 EM 为 **68% 和 66%**，按题配对差 **−2 pp**（95% 区间 −7 到 +3）。表 5 的测试输出 token 为 **8,450 和 13,495**。旧 A30 的 MIG 模式和设备映射等字段未保存。复算从已发布的逐题得分开始，原始响应的提取与评分见下表。
 
 ## 面试阅读顺序
@@ -58,7 +60,7 @@ python -m pip check
 | 两个小实验数据 | `presets.<数据集>.pilot.data.split_dir` | `data/pilot/searchqa`、`data/pilot/hotpotqa` |
 | HotpotQA 历史 pilot 来源 | `presets.hotpotqa.course.data.split_dir` | `data/processed/hotpotqa` |
 
-修改 `model.local_path` 指向含配置、tokenizer、权重索引及全部分片的完整目录；仓库 `models/` 的早期非权重缓存不完整。**非空的 `.env` / 环境变量 `REPRO_MODEL_PATH` 会覆盖 YAML**；想使用 YAML 时将其清空。**GGUF / `local.gguf` 已弃用（deprecated）**，新实验使用 Transformers。
+模型通过 Transformers 加载。修改 `model.local_path` 指向含配置、tokenizer、权重索引及全部分片的完整目录；仓库 `models/` 的早期非权重缓存不完整。**非空的 `.env` / 环境变量 `REPRO_MODEL_PATH` 会覆盖 YAML**；想使用 YAML 时将其清空。
 
 数据不随 Git 提供：向 A 复制完整的 `data/processed/` 和 `data/pilot/`，保留各目录的 `train.jsonl`、`val.jsonl`、`test.jsonl`、`split_manifest.json`，并与仓库 `manifests/` 配套。`preparation.raw_cache_dir=data/raw` 仅是原始数据缓存，不能用作 `split_dir`。移动目录只改相应 `split_dir`，不改固定 ID、来源或清单。
 

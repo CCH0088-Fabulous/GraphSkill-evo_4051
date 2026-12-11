@@ -47,13 +47,13 @@ python -m repro show-config --config configs/searchqa.pilot.yaml
 
 ## 模型设置
 
-新环境与正式实验使用 `model.backend=transformers`，`local_path` 指向完整本地 Hugging Face 模型目录。`llama_cpp` / GGUF 已弃用，仅保留历史兼容，不是新实验的安装路线。
+本地模型使用 `model.backend=transformers`，`local_path` 指向完整本地 Hugging Face 模型目录。
 
 ```yaml
 model:
   backend: transformers
   name: Qwen/Qwen3.5-9B
-  local_path: /home/admin1/Qwen3.5-9B
+  local_path: /path/to/Qwen3.5-9B
   base_url: http://127.0.0.1:8000/v1
   max_context_tokens: 16384
   max_completion_tokens: 4096
@@ -64,7 +64,7 @@ model:
   enable_thinking: false
 ```
 
-共享 YAML 默认指向当前 Linux 的完整模型目录；其他机器修改 `model.local_path`，Windows 可用 `E:/Qwen3.5-9B`。若本机 `.env` / 进程环境中的 `REPRO_MODEL_PATH` 非空，它会优先于 YAML；修改 YAML 后仍显示旧路径时应清空或同步该覆盖项。实际值以 `show-config` 和运行的 `config.json` 为准。
+将 `model.local_path` 改为本机完整模型目录；路径可以是仓库相对路径或绝对路径。若本机 `.env` / 进程环境中的 `REPRO_MODEL_PATH` 非空，它会优先于 YAML；修改 YAML 后仍显示旧路径时应清空或同步该覆盖项。实际值以 `show-config` 和运行的 `config.json` 为准。
 
 模型使用 BF16 / SDPA，已在 RTX 5090 32GB 上完成双数据集正式开发与测试。当前 Transformers 服务的 BF16、SDPA 和 `cuda:0` 属于服务实现固定设置，不是 YAML 可切换选项。
 `python -m repro.serving.transformers_launcher --config config.yaml` 读取同一份模型、路径、上下文和 thinking 设置；PowerShell 包装脚本 `scripts/serve_model.ps1` 也调用这一入口。
@@ -73,7 +73,6 @@ model:
 同一轮比较中所有条件必须固定模型文件 SHA-256、tokenizer、精度、推理运行库版本、上下文、thinking 和解码设置。
 真实 Transformers 运行记录所有权重分片及相关配置、tokenizer 文件的 SHA-256，并保存整体 fingerprint。
 当前模型为用户提供的本地文件，上游 revision 尚未独立核验，不把另一目录的非权重 revision 当作该模型 revision。
-已弃用的 `configs/local.gguf.yaml` 与 `scripts/gguf.py` 仅用于历史兼容，见 [GGUF 归档说明](gguf.md)。它不参与当前 Qwen3.5-9B 正式对照。
 
 `max_context_tokens` 是输入加输出的总窗口。候选技能生成另有 `evolution.operator_max_completion_tokens`；两种角色共享同一模型上下文，窗口必须能同时容纳提示词和请求的输出。
 加载配置会检查生成上限小于总窗口；实际输入长度仍由服务检查，超长时不静默滑窗或截断。
@@ -85,7 +84,6 @@ model:
 - `course` 与 `*.course`：正式实验规模、预算、数据路径及基准清单；默认禁止测试。
 - `hotpotqa.provisional`：按当前 [hotpot_split.md](../hotpot_split.md) 的 300/150/1000 方案，使用独立 v2 路径、固定清单、`custom` profile 和 3000 次请求 / 1000 万输出 token 上限；三轮及模型规则与原方案一致。名称和历史状态字段保留，不表示当前说明仍有数量冲突。
 - `offline` 与 `*.offline`：使用明确标记的合成数据；通过 `repro smoke` 运行，不产生研究结果。
-- `local.gguf`：**已弃用**，仅保留历史 GGUF 的模型位置与解码设置。
 
 数据准备脚本读取 `preparation` 和对应 `*.course` 路径；`scripts/make_pilot_data.py` 读取 `preparation` 的 pilot 数量以及 `*.pilot` 路径。三者支持 `--config` 指向另一份包含相同方案的配置，准备脚本的显式参数优先于 YAML。
 `prepare_hotpotqa.py --stratified` 改用 `hotpotqa.provisional`，读取 `hotpotqa_train_per_level`、`hotpotqa_val_per_level`、`hotpotqa_test_count`、`hotpotqa_protocol_file` 和 `hotpotqa_ids_output`；只读本地固定 revision 缓存并验证下载收据。数据种子仍为 `preparation.seed`，不随实验种子变化。

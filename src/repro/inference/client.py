@@ -10,7 +10,6 @@ import httpx
 
 from repro.contracts import Generation
 from repro.inference.accounting import UsageLedger
-from repro.inference.service import validate_llama_properties
 
 
 class ChatClient:
@@ -62,26 +61,10 @@ class ChatClient:
 
                     if resolve_path(health["local_path"]) != resolve_path(self.settings["local_path"]):
                         raise ValueError("Configured model path differs from the running local server")
-            result = {"models": names, "health": health}
-            if self.settings.get("backend") == "llama_cpp":
-                props_url = health_url.copy_with(path="/props")
-                props_response = self._http.get(props_url)
-                props_response.raise_for_status()
-                from repro.config import PROJECT_ROOT
-                from repro.serving.llama_runtime import read_runtime_lock
-
-                lock = read_runtime_lock(PROJECT_ROOT)
-                expected_build = f"{lock['release']}-{lock['commit'][:9]}"
-                result["properties"] = validate_llama_properties(
-                    props_response.json(),
-                    self.settings,
-                    expected_build=expected_build,
-                )
-            return result
+            return {"models": names, "health": health}
         except httpx.HTTPError as exc:
             raise RuntimeError(
-                "Model service is unavailable. Start python scripts/gguf.py serve for llama_cpp "
-                "or scripts/serve_model.ps1 for Transformers first."
+                "Model service is unavailable. Start python -m repro.serving.transformers_launcher first."
             ) from exc
 
     def generate(
@@ -103,9 +86,8 @@ class ChatClient:
             "top_k": self.settings.get("top_k", 50),
             "stream": False,
             "chat_template_kwargs": {"enable_thinking": self.settings["enable_thinking"]},
+            "max_completion_tokens": limit,
         }
-        limit_field = "max_tokens" if self.settings.get("backend") == "llama_cpp" else "max_completion_tokens"
-        payload[limit_field] = limit
         for attempt in range(self.settings["max_retries"] + 1):
             call_id = self.ledger.begin_call(role, limit, {**(metadata or {}), "http_attempt": attempt + 1})
             started = time.perf_counter()

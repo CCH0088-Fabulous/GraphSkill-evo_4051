@@ -16,6 +16,14 @@ The archived mechanism generator imports the retained prediction-scoring helper 
 `development_audit.py`. Its full run requires the original development archive.
 Official experiment evidence and audited inference/scoring files remain intact.
 
+### Transformers-only review cleanup (2026-12-11)
+
+- Current work is the local Windows checkout `F:/aiaa-4051`, branch `review/course-code`; the latest user request is to simplify this review branch. Historical remote-work preferences below do not redirect this task to SSH.
+- Removed the obsolete GGUF CLI, parser, llama runtime/install/launch modules, service-properties helper, preset, runtime lock, setup guide and five dedicated test files. Active configuration accepts only `model.backend=transformers`; shared client, diagnostics, model identity and service lifecycle no longer branch to GGUF. The previous implementation remains in Git at `6c612f6`.
+- Tests for the current implementation remain as supporting verification; the user asked whether they can receive less review attention. Only tests dedicated to the removed GGUF route were deleted. The existing user edit to `.gitignore` and untracked `README copy.md` are outside this cleanup.
+- CPU regression checks: 217 passed, one upstream-scoring parity test skipped, and one QA truncation test could not execute because `third_party/GraphSkillEvo` is absent. Its failure is the unchanged `ensure_upstream()` missing-source guard. No model was loaded, no dependencies were installed, and no new inference ran. Report table 4/5 recomputation still gives mean EM 68%/66%, delta -2 pp, 95% interval [-7,+3].
+- Frozen manifests, source/dependency locks under `third_party/` and `requirements/`, skills, and published experiment evidence under `outputs/` were not changed. Restoring the locked upstream source is required before running the upstream-dependent checks and full evolution.
+
 ## User preferences
 
 - Communicate primarily in Chinese, with direct explanations and clear completion status.

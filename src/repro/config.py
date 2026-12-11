@@ -257,8 +257,8 @@ def validate_config(config: dict[str, Any]) -> None:
         _positive_int(evolution[key], f"evolution.{key}", zero=key == "reflection_failure_k")
     _positive_int(evolution["generations"], "evolution.generations", zero=True)
     _positive_int(experiment["seed"], "experiment.seed", zero=True)
-    if model["backend"] not in {"transformers", "llama_cpp"}:
-        raise ValueError("model.backend must be transformers or llama_cpp")
+    if model["backend"] != "transformers":
+        raise ValueError("model.backend must be transformers")
     for key in ("max_completion_tokens", "max_context_tokens", "timeout_s", "max_retries"):
         _positive_int(model[key], f"model.{key}", zero=key == "max_retries")
     if model["max_completion_tokens"] >= model["max_context_tokens"]:
