@@ -12,6 +12,8 @@ The review branch starts at 4aaeeb0. Use the README CPU walkthrough and
 `scripts/review_report.py` for the published paired scores and cost tables.
 One-time recovery, historical aggregation, the earlier four-skill batch driver
 and the single-question demo remain accessible at the pinned parent revision.
+The archived mechanism generator imports the retained prediction-scoring helper in
+`development_audit.py`. Its full run requires the original development archive.
 Official experiment evidence and audited inference/scoring files remain intact.
 
 ## User preferences

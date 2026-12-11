@@ -27,6 +27,8 @@ python -m pytest -q tests/test_selectors.py tests/test_same_environment_audit.py
 
 本分支保留真实的训练、验证、冻结测试入口、四种选择策略以及已发布的实验材料。一次性开发归档审计、旧四策略评测批次脚本、历史汇总生成器和单题演示可在[完整实验版本](https://github.com/CCH0088-Fabulous/GraphSkill-evo_4051/tree/4aaeeb0786978d65ee50d288f38940594d8f7d21)查看。下方为需要实际运行模型时的配置与复现步骤。
 
+机制案例的 [generate.py](outputs/exploration/summary/mechanism-analysis/generate.py) 用于从原始记录重新生成报告。完整运行需要八组 SearchQA 开发运行原件、脚本指定的训练和验证数据目录，以及锁定的 GraphSkillEvo 源码和可导入的 Python 包。仅有审查 ZIP 时，可直接阅读已发布的三个案例。
+
 ## Linux 安装
 
 先准备 Conda、Git、NVIDIA 驱动及 CUDA 12.8 编译工具，详见 [系统准备](docs/environment.md#系统准备)。在仓库根目录依次执行：
