@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 
 import httpx
+import pytest
 
 from repro import diagnostics
 
@@ -73,6 +74,18 @@ def test_native_runtime_checks_current_interpreter_without_environment_folder(tm
     assert diagnostics.check_inference_runtime(tmp_path)["status"] == "ok"
 
 
+def test_native_runtime_requires_visible_cuda(tmp_path, monkeypatch):
+    monkeypatch.setattr(diagnostics.platform, "system", lambda: "Linux")
+    monkeypatch.setattr(
+        diagnostics,
+        "run_command",
+        lambda *args, **kwargs: (0, json.dumps({"gpu_available": False, "bf16_matmul_result": None})),
+    )
+    result = diagnostics.check_inference_runtime(tmp_path)
+    assert result["status"] == "error"
+    assert result["message"] == "CUDA is not visible"
+
+
 def test_data_readiness_checks_manifest_and_all_splits(tmp_path):
     from repro.contracts import QAExample
     from repro.datasets.manifests import freeze_splits
@@ -117,74 +130,14 @@ def test_endpoint_with_embedded_credentials_is_rejected():
     assert "password" not in result["message"]
 
 
-def _llama_runtime_files(root):
-    runtime = root / "tools/llama.cpp"
-    runtime.mkdir(parents=True)
-    executable = runtime / "b1234/llama-server.exe"
-    executable.parent.mkdir()
-    executable.write_bytes(b"local executable fixture")
-    (runtime / "runtime.lock.json").write_text(
-        json.dumps(
-            {
-                "release": "b1234",
-                "executable": "tools/llama.cpp/b1234/llama-server.exe",
-            }
-        ),
-        encoding="utf-8",
-    )
-    return executable
-
-
-def test_gguf_runtime_is_independent_of_torch(tmp_path, monkeypatch):
-    executable = _llama_runtime_files(tmp_path)
-
-    def run(command, **kwargs):
-        assert command[0] == str(executable)
-        return (0, "version: b1234") if command[-1] == "--version" else (0, "CUDA0: RTX 5090")
-
-    monkeypatch.setattr(diagnostics, "run_command", run)
-    report = diagnostics.check_inference_runtime(tmp_path, {"model": {"backend": "llama_cpp"}})
-    assert report["status"] == "ok"
-    assert report["backend"] == "llama_cpp"
-    assert "torch" not in report
-
-
-def test_gguf_runtime_rejects_missing_cuda_device(tmp_path, monkeypatch):
-    _llama_runtime_files(tmp_path)
-    monkeypatch.setattr(diagnostics, "run_command", lambda *args, **kwargs: (0, "CPU only"))
-    assert (
-        diagnostics.check_inference_runtime(tmp_path, {"model": {"backend": "llama_cpp"}})["status"]
-        == "error"
-    )
-
-
-def test_gguf_model_readiness_rejects_corrupt_header(tmp_path):
-    model = tmp_path / "corrupt.gguf"
-    model.write_bytes(b"not GGUF weights")
-    report = diagnostics.check_model(tmp_path, {"model": {"backend": "llama_cpp", "local_path": str(model)}})
-    assert report["status"] == "error"
-    assert "successful inference" in report["note"]
-
-
-def test_llama_endpoint_context_must_match_global_config(monkeypatch):
+@pytest.mark.parametrize("name, status", [("local-model", "ok"), ("other-model", "error")])
+def test_endpoint_requires_configured_model_name(monkeypatch, name, status):
     factory = httpx.Client
+    paths = []
 
     def respond(request):
-        if request.url.path == "/v1/models":
-            return httpx.Response(200, json={"data": [{"id": "local-gguf"}]})
-        return httpx.Response(
-            200,
-            json={
-                "build_info": "b1234",
-                "total_slots": 1,
-                "default_generation_settings": {
-                    "n_ctx": 4096,
-                    "params": {
-                        "chat_template_kwargs": {"enable_thinking": False},
-                    },
-                },
-            },
-        )
+        paths.append(request.url.path)
+        return httpx.Response(200, json={"data": [{"id": "local-model"}]})
 
     monkeypatch.setattr(
         httpx,
@@ -194,37 +147,20 @@ def test_llama_endpoint_context_must_match_global_config(monkeypatch):
             transport=httpx.MockTransport(respond),
         ),
     )
-    config = {
-        "model": {
-            "backend": "llama_cpp",
-            "name": "local-gguf",
-            "max_context_tokens": 8192,
-            "enable_thinking": False,
-            "base_url": "http://127.0.0.1:8000/v1",
-        }
-    }
+    config = {"model": {"name": name, "base_url": "http://127.0.0.1:8000/v1"}}
     report = diagnostics.check_model_endpoint(config)
-    assert report["status"] == "error"
-    assert report["reported_context_tokens"] == 4096
-    config["model"]["max_context_tokens"] = 4096
-    assert diagnostics.check_model_endpoint(config)["status"] == "ok"
+    assert report["status"] == status
+    assert report["models"] == ["local-model"]
+    assert paths == ["/v1/models"]
+    if status == "error":
+        assert report["message"] == "Service model differs from configuration"
 
 
-def test_reasoning_parser_flags_do_not_prove_thinking_mode(monkeypatch):
+def test_unavailable_endpoint_is_deferred(monkeypatch):
     factory = httpx.Client
 
     def respond(request):
-        if request.url.path == "/v1/models":
-            return httpx.Response(200, json={"data": [{"id": "local-gguf"}]})
-        return httpx.Response(
-            200,
-            json={
-                "default_generation_settings": {
-                    "n_ctx": 8192,
-                    "params": {"reasoning_format": "none", "reasoning_in_content": False},
-                }
-            },
-        )
+        raise httpx.ConnectError("Unavailable fixture", request=request)
 
     monkeypatch.setattr(
         httpx,
@@ -234,18 +170,7 @@ def test_reasoning_parser_flags_do_not_prove_thinking_mode(monkeypatch):
             transport=httpx.MockTransport(respond),
         ),
     )
-    result = diagnostics.check_model_endpoint(
-        {
-            "model": {
-                "backend": "llama_cpp",
-                "name": "local-gguf",
-                "max_context_tokens": 8192,
-                "enable_thinking": False,
-                "base_url": "http://127.0.0.1:8000/v1",
-            }
-        }
-    )
-    assert result["status"] == "ok"
-    assert result["reasoning_parser_format"] == "none"
-    assert result["reported_enable_thinking"] is None
-    assert result["thinking_mode_verified"] is False
+    result = diagnostics.check_model_endpoint({})
+    assert result["status"] == "deferred"
+    assert not result["required"]
+    assert "ConnectError" in result["message"]

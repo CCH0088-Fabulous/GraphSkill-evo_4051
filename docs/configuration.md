@@ -47,13 +47,13 @@ python -m repro show-config --config configs/searchqa.pilot.yaml
 
 ## 模型设置
 
-新环境与正式实验使用 `model.backend=transformers`，`local_path` 指向完整本地 Hugging Face 模型目录。`llama_cpp` / GGUF 已弃用，仅保留历史兼容，不是新实验的安装路线。
+本地模型使用 `model.backend=transformers`，`local_path` 指向完整本地 Hugging Face 模型目录。
 
 ```yaml
 model:
   backend: transformers
   name: Qwen/Qwen3.5-9B
-  local_path: /home/admin1/Qwen3.5-9B
+  local_path: /path/to/Qwen3.5-9B
   base_url: http://127.0.0.1:8000/v1
   max_context_tokens: 16384
   max_completion_tokens: 4096
@@ -64,7 +64,7 @@ model:
   enable_thinking: false
 ```
 
-共享 YAML 默认指向当前 Linux 的完整模型目录；其他机器修改 `model.local_path`，Windows 可用 `E:/Qwen3.5-9B`。若本机 `.env` / 进程环境中的 `REPRO_MODEL_PATH` 非空，它会优先于 YAML；修改 YAML 后仍显示旧路径时应清空或同步该覆盖项。实际值以 `show-config` 和运行的 `config.json` 为准。
+将 `model.local_path` 改为本机完整模型目录；路径可以是仓库相对路径或绝对路径。若本机 `.env` / 进程环境中的 `REPRO_MODEL_PATH` 非空，它会优先于 YAML；修改 YAML 后仍显示旧路径时应清空或同步该覆盖项。实际值以 `show-config` 和运行的 `config.json` 为准。
 
 模型使用 BF16 / SDPA，已在 RTX 5090 32GB 上完成双数据集正式开发与测试。当前 Transformers 服务的 BF16、SDPA 和 `cuda:0` 属于服务实现固定设置，不是 YAML 可切换选项。
 `python -m repro.serving.transformers_launcher --config config.yaml` 读取同一份模型、路径、上下文和 thinking 设置；PowerShell 包装脚本 `scripts/serve_model.ps1` 也调用这一入口。
@@ -73,7 +73,6 @@ model:
 同一轮比较中所有条件必须固定模型文件 SHA-256、tokenizer、精度、推理运行库版本、上下文、thinking 和解码设置。
 真实 Transformers 运行记录所有权重分片及相关配置、tokenizer 文件的 SHA-256，并保存整体 fingerprint。
 当前模型为用户提供的本地文件，上游 revision 尚未独立核验，不把另一目录的非权重 revision 当作该模型 revision。
-已弃用的 `configs/local.gguf.yaml` 与 `scripts/gguf.py` 仅用于历史兼容，见 [GGUF 归档说明](gguf.md)。它不参与当前 Qwen3.5-9B 正式对照。
 
 `max_context_tokens` 是输入加输出的总窗口。候选技能生成另有 `evolution.operator_max_completion_tokens`；两种角色共享同一模型上下文，窗口必须能同时容纳提示词和请求的输出。
 加载配置会检查生成上限小于总窗口；实际输入长度仍由服务检查，超长时不静默滑窗或截断。
@@ -85,11 +84,10 @@ model:
 - `course` 与 `*.course`：正式实验规模、预算、数据路径及基准清单；默认禁止测试。
 - `hotpotqa.provisional`：按当前 [hotpot_split.md](../hotpot_split.md) 的 300/150/1000 方案，使用独立 v2 路径、固定清单、`custom` profile 和 3000 次请求 / 1000 万输出 token 上限；三轮及模型规则与原方案一致。名称和历史状态字段保留，不表示当前说明仍有数量冲突。
 - `offline` 与 `*.offline`：使用明确标记的合成数据；通过 `repro smoke` 运行，不产生研究结果。
-- `local.gguf`：**已弃用**，仅保留历史 GGUF 的模型位置与解码设置。
 
 数据准备脚本读取 `preparation` 和对应 `*.course` 路径；`scripts/make_pilot_data.py` 读取 `preparation` 的 pilot 数量以及 `*.pilot` 路径。三者支持 `--config` 指向另一份包含相同方案的配置，准备脚本的显式参数优先于 YAML。
 `prepare_hotpotqa.py --stratified` 改用 `hotpotqa.provisional`，读取 `hotpotqa_train_per_level`、`hotpotqa_val_per_level`、`hotpotqa_test_count`、`hotpotqa_protocol_file` 和 `hotpotqa_ids_output`；只读本地固定 revision 缓存并验证下载收据。数据种子仍为 `preparation.seed`，不随实验种子变化。
-当前说明文件统一为根目录 `hotpot_split.md`，历史清单中的旧文件名保留。准备与开发预检按内容 SHA-256 验证身份，允许单纯重命名；当前文件还修订了数量表述，因此触发下述版本检查。
+当前说明为根目录 `hotpot_split.md`，历史清单保留抽样时的文件名和哈希。下文记录两份说明的对应关系。
 正式数据清单 `manifests/data-v1/` 保存已经固定的样本和来源校验值，不能仅通过修改 YAML 换一批数据。
 上游 Git 锁、Python 依赖锁、数据清单和 `.env` 凭据仍分别存放：这些文件供专门工具验证或只属于本机。
 
@@ -107,9 +105,9 @@ model:
 | 当前 `hotpot_split.md` | `da13133aa6ff4ca8f9511516ad887ad459d1fcd7de6cebdbefa269037a8de923` |
 | 历史 v2 清单记录的说明 | `47d0623b7c263ce8011a06ac0da5e53e6a1be03d9298b84ec8f53b171d16fc85` |
 
-`datasets/protocol.py` 要求说明字节与记录完全一致。因此当前 `python scripts/prepare_hotpotqa.py --stratified` 和 `run_formal.py --provisional-hotpotqa` 的新开发预检会报 `HotpotQA teacher instruction differs from the recorded protocol`，不能直接照旧命令开始新正式实验。
+发布的 v2 清单绑定 SHA-256 `f676ea63dbe17cb666dee1708e6a79d78aeb043ce7f6287fd5e64d3f9f28cfc4`。分层准备与开发预检核对[抽样时的说明原文](hotpot-split-v2-original.md)及配置中指定的说明。仅这份 v2 清单接受表中的两个版本，其他内容改动会被拒绝。使用当前说明启动开发时，批次协议中的 `instruction` 记录抽样原文，`current_instruction` 记录本次使用的修订版。
 
-本次只更新文档，不改动固定 ID、数据、来源 revision、原始校验值或已完成运行。后续需为新说明显式建立协议版本迁移，保留旧说明身份及历史结果；不能直接把冻结清单中的旧哈希改成新哈希。代码中的 `hotpotqa.provisional`、历史 `protocol_status=provisional` 和 `course_split_verified=false` 继续作为当时的记录保留。
+已有数据可直接按 v2 清单核验。需要从头重建时，在固定 revision 的本地 Parquet 缓存和下载收据就绪后执行 `python scripts/prepare_hotpotqa.py --stratified`。脚本在临时目录生成分区，逐项比较来源、三个分区的有序 ID 和文件哈希，通过后才发布。归档清单和提交的 ID 列表继续用于交叉验证。
 
 `validate-data` 校验已有数据，B/C 的小型 pilot 使用独立的 10/5/0 工程验收数据；它们不经过这项新分层说明检查。已完成 Linux 结果的逐题审计仍有效，报告应同时交代当前划分要求与当时记录的说明版本。
 

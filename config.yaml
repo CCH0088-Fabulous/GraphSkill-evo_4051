@@ -154,15 +154,3 @@ presets:
       dataset: hotpotqa
       split_dir: tests/fixtures/hotpotqa
       manifest: null
-  local.gguf:
-    # DEPRECATED: historical Qwen3.8-27B GGUF backend, retained for old artifacts only.
-    # New setup and experiments use model.backend=transformers / Qwen3.5-9B above.
-    model:
-      backend: llama_cpp
-      name: Qwen3.8-27B-Q4_K_M
-      local_path: E:/Qwen3.8-27B-GGUF/Qwen3.8-27B-Q4_K_M.gguf
-      max_context_tokens: 8192
-      max_completion_tokens: 2048
-      temperature: 0.0
-      timeout_s: 180
-      seed_policy: fixed

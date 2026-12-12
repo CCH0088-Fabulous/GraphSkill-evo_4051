@@ -61,8 +61,8 @@ The professor's root-level [hotpot_split.md](../hotpot_split.md) permits constru
 fixed splits from official distractor data. The user now specifies 300 training
 examples (100 per difficulty), 150 validation examples (50 per difficulty,
 excluding training IDs), and 1000 held-out examples from official dev, replacing
-the earlier provisional count of 200. The original instruction is retained
-unchanged; the manifest records the user-selected count. The overall size remains
+the earlier provisional count of 200. The [original instruction](../docs/hotpot-split-v2-original.md) is archived alongside
+the corrected wording. The v2 manifest records the count used for sampling. The overall size remains
 provisional relative to the original PDF limits. The user has explicitly resumed
 development experiments on v2; the old interrupted v1 batch stays unchanged.
 
@@ -81,10 +81,10 @@ with 200 test questions remains unchanged, as do the original unstratified
 100/30/50 split and its results. V2 retains the exact train/validation data;
 its 1000-question test set contains all 200 previous test IDs.
 
-Historical manifests retain the instruction's original filename. Preparation and
-development preflight verify the current configured instruction by its exact
-SHA-256, allowing a filename change without rewriting historical manifests or
-resampling IDs. Any content or other source-metadata change is still rejected.
+The released v2 manifest identifies the original instruction. Preparation and
+development preflight verify that manifest and accept the two exact instruction
+digests documented in the [version record](../docs/configuration.md#hotpotqa-说明版本).
+A new development run using the corrected wording records both identities.
 
 Experiment seeds 0, 42 and 127 share this one fixed split. Test records are reserved
 for evaluation after team method finalization; development experiments never send

@@ -1,10 +1,51 @@
-# GraphSkillEvo 课程复现
+# GraphSkillEvo
 
-固定 Qwen3.5-9B，比较 SearchQA、HotpotQA 的无技能、初始技能和原始 GraphSkillEvo。两个数据集均已完成 seed 0、42、127 的 A 条件开发与冻结测试，审计通过。
+本分支对应 AIAA 4051 六页报告。核心问题是：每次只允许给优化器三条训练失败时，覆盖不同错误类型和问题措辞，能否改善冻结技能的问答准确率？可以先在 CPU 上复算论文结果，再沿下面四个入口读实现。
 
-B 的 SearchQA 四策略原始开发材料已集中，八组证据离线验收通过。全部 159 条开发失败已有 AI 分析初稿及技能诊断，三条真实机制链已核验；B/C 人工复核另列。见[初步探索结果](outputs/exploration/README.md)及[历史恢复记录](docs/searchqa-dev-ablation-recovery.md)。
+## 现场复算表 4 和表 5
 
-SearchQA 固定 100/30/50；HotpotQA 按 [hotpot_split.md](hotpot_split.md) 使用 300/150/1000，测试取自官方 distractor dev。
+在仓库根目录使用 Python 3.11 或更新版本。下列步骤只读随仓库提供的数据。核心审查不需要 GPU、模型权重、原始运行目录或上游源码。
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[dev]'
+python scripts/review_report.py
+python -m pytest -q tests/test_selectors.py tests/test_same_environment_audit.py
+```
+
+测试用于核对选择器行为和统计审计，可结合对应实现与实验产物一起阅读。
+
+两个种子都使用同一批 50 题。表 4 应读出 original 和 combined 的平均 EM 为 **68% 和 66%**，按题配对差 **−2 pp**（95% 区间 −7 到 +3）。表 5 的测试输出 token 为 **8,450 和 13,495**。旧 A30 的 MIG 模式和设备映射等字段未保存。复算从已发布的逐题得分开始，原始响应的提取与评分见下表。
+
+## 离线 smoke 和全量测试
+
+在上面的虚拟环境中，按顺序执行。第一组命令恢复锁定的源码并安装其运行依赖，可以运行使用合成问答的 smoke。第二组补齐全量 CPU 测试需要的 PyArrow、FastAPI 和 PyTorch。两组都无需模型权重。
+
+```bash
+python scripts/fetch_sources.py
+python -m pip install -e ./third_party/GraphSkillEvo
+python -m repro smoke --dataset searchqa
+
+python -m pip install -e '.[data,dev]' fastapi torch
+python -m pip check
+python -m pytest -q
+```
+
+## 面试阅读顺序
+
+| 审查问题 | 从哪段代码开始 | 可当场核对的证据 |
+|---|---|---|
+| 一次更新用哪些数据？ | [进化入口](src/repro/integration/graphskillevo.py)、[父代与后代](src/repro/integration/bounded_trainer.py) | [SearchQA 各轮谱系](outputs/reproduction/summary/searchqa/graphs/seed-0-lineage.mmd) |
+| 三条失败怎样选？ | [固定种子的随机抽样](src/repro/selectors/original.py)、[覆盖与 Jaccard](src/repro/selectors/coverage.py) | [四策略差异测试](tests/test_selectors.py)、[同父代的真实变异](outputs/exploration/summary/mechanism-analysis/README.md) |
+| 为什么答对实体还能丢分？ | [回答提取与 EM/F1](src/repro/evaluation/metrics.py) | [开发失败案例](outputs/reproduction/summary/development-failure-analysis/analysis.md) |
+| 如何从 50 题得到均值、区间和成本？ | [paired_summary](src/repro/evaluation/same_environment.py)、[请求计量](src/repro/inference/accounting.py) | [A30 主表、逐题记录和账本](outputs/exploration/summary/same-environment/README.md) |
+
+本分支保留真实的训练、验证、冻结测试入口、四种选择策略以及已发布的实验材料。一次性开发归档审计、旧四策略评测批次脚本、历史汇总生成器和单题演示可在[完整实验版本](https://github.com/CCH0088-Fabulous/GraphSkill-evo_4051/tree/4aaeeb0786978d65ee50d288f38940594d8f7d21)查看。下方为需要实际运行模型时的配置与复现步骤。
+
+从仓库根目录运行 `python outputs/exploration/summary/mechanism-analysis/generate.py` 可重建三个机制案例。先按上节安装锁定源码，将八组 SearchQA 开发原件放回 `outputs/exploration/` 下的原运行路径，并备好 `searchqa.course` 指定的数据目录。数据另存时加 `--data-root /实际路径/searchqa`。脚本只读训练、验证数据和开发记录，写入独立的新报告目录。
+
+两个分析目录中的生成器和复算指引随审查版维护。历史清单记录的是发布当时的字节，核对其中的生成器或说明文件时，请使用[对应的归档版本](https://github.com/CCH0088-Fabulous/GraphSkill-evo_4051/tree/4aaeeb0786978d65ee50d288f38940594d8f7d21/outputs)。
 
 ## Linux 安装
 
@@ -35,7 +76,7 @@ python -m pip check
 | 两个小实验数据 | `presets.<数据集>.pilot.data.split_dir` | `data/pilot/searchqa`、`data/pilot/hotpotqa` |
 | HotpotQA 历史 pilot 来源 | `presets.hotpotqa.course.data.split_dir` | `data/processed/hotpotqa` |
 
-修改 `model.local_path` 指向含配置、tokenizer、权重索引及全部分片的完整目录；仓库 `models/` 的早期非权重缓存不完整。**非空的 `.env` / 环境变量 `REPRO_MODEL_PATH` 会覆盖 YAML**；想使用 YAML 时将其清空。**GGUF / `local.gguf` 已弃用（deprecated）**，新实验使用 Transformers。
+模型通过 Transformers 加载。修改 `model.local_path` 指向含配置、tokenizer、权重索引及全部分片的完整目录；仓库 `models/` 的早期非权重缓存不完整。**非空的 `.env` / 环境变量 `REPRO_MODEL_PATH` 会覆盖 YAML**；想使用 YAML 时将其清空。
 
 数据不随 Git 提供：向 A 复制完整的 `data/processed/` 和 `data/pilot/`，保留各目录的 `train.jsonl`、`val.jsonl`、`test.jsonl`、`split_manifest.json`，并与仓库 `manifests/` 配套。`preparation.raw_cache_dir=data/raw` 仅是原始数据缓存，不能用作 `split_dir`。移动目录只改相应 `split_dir`，不改固定 ID、来源或清单。
 
@@ -65,6 +106,8 @@ EM/F1 为三个种子的百分比均值 ± 样本标准差。各数据集重复�
 
 本轮没有显示原方法稳定优于无技能。延迟、成本、技能演化及原始证据见 [成员 A 报告与演示稿](docs/member-a-report.md)。
 
+冻结测试入口 `--test-from-batch` 要求同一数据集按顺序完成种子 `0 42 127` 的全部验证，开发期间未向模型发送测试题。批次要求与续跑命令见[冻结测试说明](docs/reproduction-plan.md#冻结测试与续跑)。
+
 ## B C 独立复现验收
 
 B、C 完成上述安装和路径设置后，各自从仓库根目录执行一次；单 GPU 上依次运行。
@@ -87,7 +130,7 @@ pilot 使用两个真实数据集各 10 train / 5 val / 0 test，自动管理模
 python -m repro summarize --run "本次 selected_val 子运行的实际目录"
 ```
 
-通过条件：批次及八个子运行完成；两次进化各两轮；两个独立验证各有 5 条唯一 val 预测；调用账本、技能与原始输出可追溯；没有测试预测、pending 或未知用量。成员填写 [验收记录](docs/reproduction-acceptance.md)，A 复核。目前 B、C 均待本人执行，不以 A 的旧运行代替。
+通过条件：批次及八个子运行完成；两次进化各两轮；两个独立验证各有 5 条唯一 val 预测；调用账本、技能与原始输出可追溯；没有测试预测、pending 或未知用量。成员填写 [验收记录](docs/reproduction-acceptance.md)，A 复核。B、C 已各自完成双数据集 pilot。历史批次 ID 和 A 的复核状态见验收记录。
 
 无模型时可先运行 `python -m repro smoke --dataset searchqa`；它仅检查 synthetic 离线接线，不替代真实 pilot 验收。
 
@@ -100,4 +143,4 @@ python -m repro summarize --run "本次 selected_val 子运行的实际目录"
 - [配置](docs/configuration.md)、[实验协议](docs/experiment-protocol.md)、[模块职责](docs/architecture.md)。
 - [课程要求](nlp-project5.pdf)、[小组分工](group_div.md)、[HotpotQA 划分说明](hotpot_split.md)。
 
-HotpotQA 说明已修订为统一的 1000 题，历史清单仍锁定旧说明哈希；新的分层准备／正式开发预检会拒绝该哈希差异，详见 [协议版本说明](docs/configuration.md#hotpotqa-说明版本)。pilot 验收及已完成结果不受影响。数据、模型和完整运行记录按需另外交接。两组 `summary/` 的精选小结果及来源索引随 Git 提交。
+HotpotQA 的 v2 数据已固定为 300/150/1000。新运行核验修订后的说明，并保留抽样时的说明哈希，细节见[协议版本说明](docs/configuration.md#hotpotqa-说明版本)。完整数据、模型和原始运行记录按需另外交接。

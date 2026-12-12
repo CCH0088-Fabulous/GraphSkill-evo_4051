@@ -13,16 +13,17 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
+from repro.artifacts.report_directory import staged_report
 from repro.datasets.io import load_split
 from repro.evaluation.development_audit import _audit_predictions
 from repro.evaluation.development_replay import replay
 from repro.selectors.coverage import feedback_signal
-from graphskillevo.graph_skill import adopt_graph, adopt_other
+from repro.config import load_config, resolve_path
+from repro.integration.source import verify_upstream
 
 ROOT = next(parent for parent in Path(__file__).resolve().parents
             if (parent / "config.yaml").is_file() and (parent / "src/repro").is_dir())
 OUTPUT_BASE = ROOT / "outputs/exploration/reports/mechanism-analysis"
-DATA_ROOT = ROOT.parent / "repo/data/processed/searchqa"
 CASE_SPECS = (
     ("beneficial-format", "seed-2-improved", 3, "g0003_i0000"),
     ("degraded-graph", "seed-2-improved", 3, "g0003_i0001"),
@@ -77,21 +78,63 @@ def skill_sections(text):
         }
     return sections
 
+def pinned_graph_skill():
+    verify_upstream()
+    from graphskillevo import graph_skill
+
+    expected = ROOT / "third_party/GraphSkillEvo/graphskillevo/graph_skill.py"
+    if Path(graph_skill.__file__).resolve() != expected.resolve():
+        raise RuntimeError("Imported graph_skill differs from the pinned source")
+    return graph_skill
+
+
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-root", type=Path, help="SearchQA split directory (default: searchqa.course)")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.output:
         output = args.output.resolve()
         if output.parent != OUTPUT_BASE.resolve():
             raise ValueError("Output must be a direct mechanism-analysis child")
-        if set(path.name for path in output.iterdir()) - {"generate.py", "generation-attempts.json"}:
-            raise FileExistsError("The supplied report directory already contains evidence")
     else:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid4().hex[:6]
         output = OUTPUT_BASE / stamp
-        output.mkdir(parents=True, exist_ok=False)
-        copy_original(Path(__file__), output / "generate.py")
+    allowed = ("generate.py", "generation-attempts.json") if args.output else ()
+    with staged_report(output, prepared_files=allowed) as staging:
+        if (staging / "generate.py").exists() and sha(staging / "generate.py") != sha(Path(__file__)):
+            raise ValueError("The prepared directory contains a different generator")
+        result = generate(staging, args.data_root)
+    print(json.dumps({"report": relative(output), **result}))
+
+
+def verify_development_splits(data_root, runs, before):
+    local = read_json(data_root / "split_manifest.json")
+    for run in runs:
+        frozen = read_json(run / "data_manifest.json")
+        for split in ("train", "val"):
+            actual = before[relative(data_root / f"{split}.jsonl")]
+            if (actual != frozen["splits"][split]["sha256"]
+                    or actual != local["splits"][split]["sha256"]):
+                raise ValueError(f"{split}.jsonl checksum differs from the frozen split for {run}")
+
+
+def case_operation(run, case_id, generation_number, child_id):
+    history = read_rows(run / "history.jsonl")
+    generation = next(row for row in history if row["generation"] == generation_number)
+    operation = next(row for row in generation["operator_records"] if row["child_id"] == child_id)
+    parent_id = operation["selected_parents"][0]["id"]
+    for role, skill_id in (("parent", parent_id), ("child", child_id)):
+        graph = run / "graphs" / f"{skill_id}.mmd"
+        if not graph.is_file():
+            raise FileNotFoundError(f"Missing {role} graph for {case_id}: {graph}")
+    return generation, operation
+
+
+def generate(output, data_root):
+    graph_skill = pinned_graph_skill()
+    config = load_config(ROOT / "config.yaml", presets=["course", "searchqa.course"])
+    data_root = (data_root or resolve_path(config["data"]["split_dir"])).resolve()
     index_path = ROOT / "outputs/exploration/summary/searchqa-dev-ablation-dec02/results.json"
     entries = read_json(index_path)["development"]
     runs = {label: run_path(entry["evolution"]) for label, entry in entries.items()}
@@ -110,11 +153,19 @@ def main():
         sources.update((run / "skills").glob("*.md"))
         sources.update((run / "graphs").glob("*.mmd"))
         sources.update((run / "operators").glob("*.json"))
-    sources.update(DATA_ROOT / name for name in ("train.jsonl", "val.jsonl", "split_manifest.json"))
+    sources.update(data_root / name for name in ("train.jsonl", "val.jsonl", "split_manifest.json"))
+    missing = [path for path in sorted(sources) if not path.is_file()]
+    if missing:
+        raise FileNotFoundError(f"Missing {len(missing)} source files; first missing: {missing[0]}")
     before = {relative(path): sha(path) for path in sorted(sources)}
-    examples = {split: {example.id: example for example in load_split(DATA_ROOT, split, "searchqa")}
+    verify_development_splits(data_root, runs.values(), before)
+    operations = {case: case_operation(runs[label], case, number, child)
+                  for case, label, number, child in CASE_SPECS}
+    examples = {split: {example.id: example for example in load_split(data_root, split, "searchqa")}
                 for split in ("train", "val")}
     replayed = {label: replay(run) for label, run in runs.items()}
+    if not (output / "generate.py").exists():
+        copy_original(Path(__file__), output / "generate.py")
     selection_rows = []
     counts = {}
     for label, trace in replayed.items():
@@ -148,9 +199,7 @@ def main():
         run = runs[label]
         config = read_json(run / "config.json")
         manifest = read_json(run / "data_manifest.json")
-        history = read_rows(run / "history.jsonl")
-        generation = next(row for row in history if row["generation"] == generation_number)
-        operation = next(row for row in generation["operator_records"] if row["child_id"] == child_id)
+        generation, operation = operations[case_id]
         parent = operation["selected_parents"][0]
         parent_id = parent["id"]
         train_evaluation = evaluation_id(parent["train_eval_dir"])
@@ -190,7 +239,8 @@ def main():
         child_text = child_skill.read_text()
         candidate = operation["parsed"]["candidate_before_scope_enforcement"]
         scope = operation["parsed"]["scope_enforcement"]
-        adopted = adopt_other(parent_text, candidate) if scope == "other" else adopt_graph(parent_text, candidate)
+        adopt = graph_skill.adopt_other if scope == "other" else graph_skill.adopt_graph
+        adopted = adopt(parent_text, candidate)
         if adopted.encode("utf-8") != child_skill.read_bytes():
             raise ValueError("Replaying the pinned scope enforcement does not reproduce archived child bytes")
         (case_directory / "candidate-before-scope.md").write_text(candidate, encoding="utf-8")
@@ -201,8 +251,7 @@ def main():
         (case_directory / "skill-change.diff").write_text(diff, encoding="utf-8")
         for prefix, skill_id in (("parent", parent_id), ("child", child_id)):
             graph = run / "graphs" / (skill_id + ".mmd")
-            if graph.is_file():
-                copy_original(graph, case_directory / (prefix + "-graph.mmd"))
+            copy_original(graph, case_directory / (prefix + "-graph.mmd"))
         calls = read_rows(run / "calls.jsonl")
         starts = {row["call_id"]: row for row in calls if row["event"] == "call_started"}
         finishes = {row["call_id"]: row for row in calls if row["event"] == "call_finished"}
@@ -313,8 +362,7 @@ def main():
     }
     write_json(output / "case-index.json", report)
     (output / "README.md").write_text(build_readme(cases, counts), encoding="utf-8")
-    print(json.dumps({"report": relative(output), "cases": len(cases), "source_files": len(before),
-                      "source_preserved": before == after, "model_requests": 0}))
+    return {"cases": len(cases), "source_files": len(before), "source_preserved": True, "model_requests": 0}
 
 def build_readme(cases, counts):
     rows = []
@@ -325,7 +373,7 @@ def build_readme(cases, counts):
             f"| [{names[case['case_id']]}](cases/{case['case_id']}/case.json) | "
             f"{case['group']} / {case['child_id']} | {case['selection_mode']} | "
             f"{case['parent_validation']['correct']}/30 \u2192 {case['child_validation']['correct']}/30 | "
-            f"{case['delta_em_points']:+.2f} | {case['delta_f1_points']:+.2f} | {'\u4fdd\u7559' if case['retained_in_generation_population'] else '\u6dd8\u6c70'} |")
+            f"{case['delta_em_points']:+.2f} | {case['delta_f1_points']:+.2f} | {'保留' if case['retained_in_generation_population'] else '淘汰'} |")
     total_batches = sum(row["batches"] for row in counts.values())
     changed = sum(row["membership_changed"] for row in counts.values())
     reordered = sum(row["order_only"] for row in counts.values())

@@ -1,10 +1,52 @@
 # Repository memory
 
-Last updated: 2026-12-08 (Asia/Shanghai).
+Last updated: 2026-12-11 (Asia/Shanghai).
 
 This file preserves context for future work. Read it together with `AGENTS.md`.
 Current user instructions and verified repository state take precedence over stale notes.
 Keep configuration values in `config.yaml`; keep measurements in their original run artifacts.
+
+## Course code-review edition (2026-12-11)
+
+Both analysis generators stage complete reports before publication. Mechanism replay checks
+train and validation bytes against every contributing run and requires both graphs per case.
+Failure analysis checks each example against the published source receipt before quoting it.
+A failed build can retry the same destination after restoring its inputs.
+
+The review entry point verifies the four released inputs before printing either table.
+The mechanism generator uses the locked checkout and accepts an external SearchQA split directory.
+Failure-analysis recomputation accepts a fresh report name. The archived receipts for the
+published generators and analysis text can be verified against commit 4aaeeb0.
+The v2 HotpotQA split is bound to its exact released manifest and sampling instruction.
+New development with the corrected instruction records both hashes. See docs/configuration.md.
+
+The review branch starts at 4aaeeb0. Use the README CPU walkthrough and
+`scripts/review_report.py` for the published paired scores and cost tables.
+One-time recovery, historical aggregation, the earlier four-skill batch driver
+and the single-question demo remain accessible at the pinned parent revision.
+The archived mechanism generator imports the retained prediction-scoring helper in
+`development_audit.py`. Its full run requires the original development archive.
+Official experiment evidence and audited inference/scoring files remain intact.
+
+### Transformers-only review cleanup (2026-12-11)
+
+- Current work is the local Windows checkout `F:/aiaa-4051`, branch `review/course-code`; the latest user request is to simplify this review branch. Historical remote-work preferences below do not redirect this task to SSH.
+- Removed the obsolete GGUF CLI, parser, llama runtime/install/launch modules, service-properties helper, preset, runtime lock, setup guide and five dedicated test files. Active configuration accepts only `model.backend=transformers`; shared client, diagnostics, model identity and service lifecycle no longer branch to GGUF. The previous implementation remains in Git at `6c612f6`.
+- Tests for the current implementation remain as supporting verification; the user asked whether they can receive less review attention. Only tests dedicated to the removed GGUF route were deleted. The existing user edit to `.gitignore` and untracked `README copy.md` are outside this cleanup.
+- CPU regression checks: 217 passed, one upstream-scoring parity test skipped, and one QA truncation test could not execute because `third_party/GraphSkillEvo` is absent. Its failure is the unchanged `ensure_upstream()` missing-source guard. No model was loaded, no dependencies were installed, and no new inference ran. Report table 4/5 recomputation still gives mean EM 68%/66%, delta -2 pp, 95% interval [-7,+3].
+- Frozen manifests, source/dependency locks under `third_party/` and `requirements/`, skills, and published experiment evidence under `outputs/` were not changed. Restoring the locked upstream source is required before running the upstream-dependent checks and full evolution.
+
+### Code-reading annotations (2026-12-11)
+
+- Added Chinese `#` comments to 14 Python files for the user's line-by-line code interview preparation: configuration/data manifests, selectors, scoring/paired statistics, evolution integration, QA adapter, request accounting/client, local generation and `scripts/review_report.py`.
+- Comments explain data shapes, non-obvious Python constructs, selection priorities, train/val/test boundaries, request/retry accounting, temporary upstream patches, and question-level bootstrap. Function signatures, docstrings, string literals and executable logic are unchanged from `f6ca45a`.
+- Verified exact AST and executable-token equality for every annotated Python file; receipt: `.cache/comment-review-20261211/verification.json`. No new inference, dependency installation or upstream-source change is part of these annotations. The user's unrelated `.gitignore` edit and untracked `README copy.md` remain separate.
+
+### Review branch integration and publication (2026-12-11)
+
+- User authorized publishing the existing improvements to `origin/review/course-code`. Integrated remote `e4f3f94` (three new commits) with local `f6ca45a` (GGUF removal) and `2bc5634` (Chinese code comments), preserving both histories.
+- Resolved conflicts in `for_linux.md`, `scripts/review_report.py` and `src/repro/evaluation/same_environment.py`. Retained remote input hashes, nonnegative cost checks, deferred table output, F1 range validation and HotpotQA protocol fixes, together with the local Transformers-only route and comments. Both conflicted Python files have executable ASTs identical to the remote versions.
+- Relevant CPU checks passed: 129 tests covering report inputs, HotpotQA preparation, frozen evaluation, same-environment statistics and analysis entry points. Published table recomputation remains unchanged. No model inference or dependency installation ran. The user's `.gitignore` edit and untracked `README copy.md` are excluded from this publication.
 
 ## User preferences
 

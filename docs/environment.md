@@ -71,7 +71,7 @@ model:
   local_path: /path/to/Qwen3.5-9B  # 替换为你机器上的完整绝对路径
 ```
 
-目录须含配置、tokenizer、权重索引及索引引用的全部分片。仓库 `models/` 中的非权重缓存不能代替完整模型，安装与服务脚本不自动下载权重。GGUF / `local.gguf` 已弃用，新环境无需准备其模型或运行库。
+Transformers 从本地目录加载模型，目录须含配置、tokenizer、权重索引及索引引用的全部分片。仓库 `models/` 中的非权重缓存不能代替完整模型，安装与服务脚本不自动下载权重。
 
 路径统一由根配置管理，`configs/*.yaml` 选择 preset。普通相对路径以仓库根目录为基准；只有 `_base_` 引用相对其 YAML 所在目录。
 
@@ -110,11 +110,11 @@ python -m repro validate-data --config configs/searchqa.course.yaml
 python -m repro validate-data --config config.yaml --preset course --preset hotpotqa.provisional
 ```
 
-`preparation.raw_cache_dir` 是原始下载缓存，`searchqa_manifest_dir` 是上游固定 ID 目录，二者不能用作 `split_dir`。从源重建 SearchQA 可使用 `scripts/prepare_searchqa.py`；HotpotQA 新分层准备仍受 [说明版本检查](configuration.md#hotpotqa-说明版本) 限制，优先复制冻结数据，不能以旧划分替代新协议。
+`preparation.raw_cache_dir` 是原始下载缓存，`searchqa_manifest_dir` 是上游固定 ID 目录，二者不能用作 `split_dir`。从源重建 SearchQA 可使用 `scripts/prepare_searchqa.py`；HotpotQA 可复制冻结数据，或在固定 Parquet 缓存就绪后运行 `python scripts/prepare_hotpotqa.py --stratified`，核验细节见[说明版本](configuration.md#hotpotqa-说明版本)。
 
 ## 运行与服务管理
 
-配置通过后，按 [README 的独立验收](../README.md#b-c-独立复现验收) 运行双数据集两轮 pilot。`run_example.py`、`run_pilots.py`、`run_formal.py` 自动启动和关闭自己的临时服务，无需另开模型服务；同一 GPU 上依次运行。
+配置通过后，按 [README 的独立验收](../README.md#b-c-独立复现验收) 运行双数据集两轮 pilot。`run_pilots.py`、`run_formal.py` 自动启动和关闭自己的临时服务，无需另开模型服务；同一 GPU 上依次运行。
 
 只有逐条件使用 `repro run` / `repro evaluate` 时，才在一个终端手动启动，并在另一个终端检查：
 

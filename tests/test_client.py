@@ -76,16 +76,15 @@ def test_service_model_and_thinking_mode_must_match():
     client.close()
 
 
-def test_llama_cpp_uses_supported_max_tokens_field():
+def test_transformers_uses_max_completion_tokens_field():
     import json
 
     settings = deepcopy(DEFAULTS["model"])
-    settings["backend"] = "llama_cpp"
 
     def respond(request):
         payload = json.loads(request.content)
-        assert payload["max_tokens"] == 17
-        assert "max_completion_tokens" not in payload
+        assert payload["max_completion_tokens"] == 17
+        assert "max_tokens" not in payload
         return httpx.Response(
             200,
             json={
@@ -96,40 +95,6 @@ def test_llama_cpp_uses_supported_max_tokens_field():
 
     client = ChatClient(settings, UsageLedger(), transport=httpx.MockTransport(respond))
     assert client.generate([{"role": "user", "content": "test"}], max_tokens=17).content == "answer"
-    client.close()
-
-
-def test_llama_service_properties_are_saved_and_wrong_context_rejected():
-    from repro.config import PROJECT_ROOT
-    from repro.serving.llama_runtime import read_runtime_lock
-
-    settings = deepcopy(DEFAULTS["model"])
-    settings["backend"] = "llama_cpp"
-    lock = read_runtime_lock(PROJECT_ROOT)
-    context = 8192
-
-    def respond(request):
-        if request.url.path.endswith("/models"):
-            return httpx.Response(200, json={"data": [{"id": settings["name"]}]})
-        if request.url.path == "/props":
-            return httpx.Response(
-                200,
-                json={
-                    "model_alias": settings["name"],
-                    "total_slots": 1,
-                    "build_info": f"{lock['release']}-{lock['commit'][:9]}",
-                    "default_generation_settings": {"n_ctx": context},
-                },
-            )
-        return httpx.Response(200, json={"status": "ok"})
-
-    client = ChatClient(settings, UsageLedger(), transport=httpx.MockTransport(respond))
-    report = client.verify_service()
-    assert report["properties"]["reported_context_tokens"] == 8192
-    context = 4096
-    with pytest.raises(ValueError, match="context"):
-        client.verify_service()
-    assert client.ledger.summary()["calls"] == 0
     client.close()
 
 

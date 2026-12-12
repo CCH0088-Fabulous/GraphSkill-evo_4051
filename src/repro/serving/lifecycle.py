@@ -12,15 +12,6 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from repro.serving.llama_launcher import build_command
-
-
-@contextmanager
-def managed_llama_server(settings: dict[str, Any], log_dir: Path) -> Iterator[list[str]]:
-    """Refuse occupied ports; start hidden; always stop this process on exit."""
-    with _managed_server(settings, log_dir, build_command(settings), startup_timeout_s=180) as command:
-        yield command
-
 
 @contextmanager
 def managed_transformers_server(settings: dict[str, Any], log_dir: Path) -> Iterator[list[str]]:

@@ -1,6 +1,6 @@
 """Generate an AI-assisted development failure analysis draft.
 
-Use --output-dir with a fresh sibling directory for recomputation.
+Pass a fresh report name with --output-dir. Reports go under outputs/reproduction/reports/development-failure-analysis/.
 """
 from __future__ import annotations
 
@@ -15,6 +15,8 @@ import shutil
 import sys
 
 sys.dont_write_bytecode = True
+INPUT_FILES = ("generate.py", "annotation-decisions.json", "skill-diagnosis-input.json",
+               "assistant-crosscheck.json", "append_skill_diagnosis.py")
 SOURCE_REPORT = "outputs/reproduction/reports/development-failures/20261205T151133+0800-dee232"
 
 
@@ -55,28 +57,49 @@ def main() -> None:
     script = Path(__file__).resolve()
     repo = next(parent for parent in script.parents if (parent / "pyproject.toml").is_file())
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--output-dir", type=Path,
+                        help="A new report name or a direct child of the development-failure-analysis reports folder")
     args = parser.parse_args()
-    report = args.output_dir.resolve() if args.output_dir else script.parent
+    if not __debug__:
+        parser.error("Run without -O; evidence checks require Python assertions")
     expected_parent = repo / "outputs/reproduction/reports/development-failure-analysis"
-    assert report.parent.resolve() == expected_parent.resolve()
-    if args.output_dir:
-        report.mkdir(parents=True, exist_ok=False)
-        shutil.copyfile(script, report / "generate.py")
-        shutil.copyfile(script.parent / "annotation-decisions.json", report / "annotation-decisions.json")
-        for name in ("skill-diagnosis-input.json", "assistant-crosscheck.json", "append_skill_diagnosis.py"):
-            shutil.copyfile(script.parent / name, report / name)
+    if args.output_dir is None:
+        if script.parent.parent != expected_parent:
+            parser.error("Supply a fresh report name, e.g. --output-dir review-01")
+        report = script.parent
+    else:
+        target = args.output_dir
+        report = ((expected_parent / target) if len(target.parts) == 1 else target).resolve()
+        if report.parent != expected_parent.resolve():
+            parser.error(f"Output must be a direct child of {expected_parent}")
+        if report.exists():
+            raise FileExistsError(f"Choose a fresh report directory: {report}")
+    source_report = repo / SOURCE_REPORT
+    if not (source_report / "inventory.json").is_file():
+        raise FileNotFoundError(f"Restore the original development-failure inventory: {source_report}")
+    # The standalone command also works from a source checkout without an editable install.
+    sys.path.insert(0, str(repo / "src"))
+    from repro.artifacts.report_directory import staged_report
+
+    prepared = INPUT_FILES if args.output_dir is None else ()
+    with staged_report(report, prepared_files=prepared) as staging:
+        for name in INPUT_FILES:
+            if not (staging / name).exists():
+                shutil.copyfile(script.parent / name, staging / name)
+        result = generate(repo, source_report, staging)
+    print(json.dumps({"report": str(report), **result}, ensure_ascii=True), flush=True)
+
+
+def generate(repo: Path, source_report: Path, report: Path) -> dict:
+    receipt = repo / "outputs/reproduction/summary/development-failure-analysis/source-sha256.json"
+    archived_sources = json.loads(receipt.read_bytes())["files"]
     output_names = (
         "searchqa-annotated-failures.csv", "hotpotqa-annotated-failures.csv",
         "question-groups.csv", "taxonomy.json", "review-sample.json",
         "source-sha256.json", "analysis.md", "inventory.json",
     )
-    for name in output_names:
-        if (report / name).exists():
-            raise RuntimeError(f"Refusing existing analysis artifact {name}")
     payload = json.loads((report / "annotation-decisions.json").read_text(encoding="utf-8"))
     assert len(payload["annotations"]) == 65
-    source_report = repo / SOURCE_REPORT
     source_inventory = json.loads((source_report / "inventory.json").read_text())
     source_paths = {source_report / "inventory.json"}
     all_rows = []
@@ -102,7 +125,12 @@ def main() -> None:
         decision = dict(payload["annotations"][original["id"]])
         decision.update(decision.pop("overrides", {}).get(original["seed"], {}))
         result = json.loads((repo / original["result_path"]).read_text())
-        example = json.loads((repo / original["example_path"]).read_text())
+        example_path = original["example_path"]
+        content = (repo / example_path).read_bytes()
+        context_digest = hashlib.sha256(content).hexdigest()
+        if archived_sources.get(example_path) != context_digest or before[example_path] != context_digest:
+            raise ValueError(f"Example differs from the archived source checksum: {example_path}")
+        example = json.loads(content)
         assert result["id"] == example["id"] == original["id"]
         assert result["question"] == example["question"] == original["question"]
         assert result["gold_answers"] == example["answers"] == json.loads(original["gold_answers"])
@@ -123,7 +151,7 @@ def main() -> None:
             uncertainty=decision.get("uncertainty", "underlying_cause_uncertain"),
             response_excerpt=response_excerpt(original["response"], decision.get("quote_terms", [])),
             context_evidence_quote=context_excerpt(example["context"], decision),
-            context_sha256=before[original["example_path"]],
+            context_sha256=context_digest,
             analysis_origin="model_assisted_draft",
             status="model_assisted_draft",
             C_owner="member C",
@@ -239,7 +267,7 @@ def main() -> None:
         "", "## 复核与交接", "",
         "C_owner 为 member C，human_review_status 为 pending_member_c_review。review-sample.json 列出 20 行请求另一助手抽查，助手抽查不替代 C 的人工签字。",
         "",
-        "复算采用 python generate.py --output-dir <新同级目录>。脚本使用固化 annotation-decisions.json 及原开发清单，拒绝已有报告文件。",
+        "从仓库根目录执行 `python outputs/reproduction/summary/development-failure-analysis/generate.py --output-dir review-01`。先交接原始 development-failures 清单及其引用的逐题文件。新报告写入 `outputs/reproduction/reports/development-failure-analysis/review-01/`，再次复算请换一个目录名。",
     ]
     (report / "analysis.md").write_text("\n".join(markdown) + "\n", encoding="utf-8")
     final_names = ["annotation-decisions.json", "generate.py", *output_names[:-1]]
@@ -257,8 +285,8 @@ def main() -> None:
     write_json(report / "inventory.json", inventory)
     import runpy
     runpy.run_path(str(report / "append_skill_diagnosis.py"), run_name="__main__")
-    print(json.dumps({"report": str(report), "status": inventory["status"], "datasets": dataset_stats,
-                      "categories": category_stats, "preserved_files": len(before), "sample_rows": len(sample)}, ensure_ascii=True), flush=True)
+    return {"status": inventory["status"], "datasets": dataset_stats, "categories": category_stats,
+            "preserved_files": len(before), "sample_rows": len(sample)}
 
 
 if __name__ == "__main__":

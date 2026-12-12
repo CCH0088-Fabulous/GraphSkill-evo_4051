@@ -83,6 +83,7 @@ DEFAULTS: dict[str, Any] = {
 
 
 def _merge(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
+    # 配置是“节 → 选项 → 值”的嵌套字典；只递归合并字典，列表和标量由后层整体替换。
     result = deepcopy(base)
     for key, value in extra.items():
         if isinstance(value, dict) and isinstance(result.get(key), dict):
@@ -94,6 +95,7 @@ def _merge(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
 
 def _merge_with_data_reference(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
     result = _merge(base, extra)
+    # 一旦上层声明冻结清单，后续层不能换路径或设空，否则同名实验可能悄悄换掉数据。
     reference = base.get("data", {}).get("manifest")
     if reference and result.get("data", {}).get("manifest") != reference:
         raise ValueError("A declared data manifest cannot be overridden or disabled")
@@ -132,6 +134,7 @@ def _validate_layer(raw: Any, path: Path) -> dict[str, Any]:
 
 def _read_layer(path: Path, ancestors: tuple[Path, ...] = ()) -> dict[str, Any]:
     path = path.expanduser().resolve()
+    # ancestors 只记录当前继承链；同一路径再次出现表示 _base_ 循环引用。
     if path in ancestors:
         chain = " -> ".join(str(item) for item in (*ancestors, path))
         raise ValueError(f"Config inheritance cycle: {chain}")
@@ -140,6 +143,7 @@ def _read_layer(path: Path, ancestors: tuple[Path, ...] = ()) -> dict[str, Any]:
     except yaml.YAMLError as exc:
         raise ValueError(f"{path}: invalid YAML: {exc}") from exc
     result: dict[str, Any] = {}
+    # 仅通过显式 _base_ 继承；其相对路径以声明它的 YAML 所在目录为基准。
     if "_base_" in raw:
         base = raw["_base_"]
         if not isinstance(base, str) or not base.strip():
@@ -148,6 +152,7 @@ def _read_layer(path: Path, ancestors: tuple[Path, ...] = ()) -> dict[str, Any]:
         if not base_path.is_absolute():
             base_path = path.parent / base_path
         result = _read_layer(base_path, (*ancestors, path))
+    # presets 保存“名称 → 配置片段”；本层先合入定义、应用所选预设，再覆盖本层普通字段。
     if "presets" in raw:
         result["presets"] = _merge(result.get("presets", {}), raw["presets"])
     result = _apply_presets(result, raw.get("_presets_", []), path)
@@ -159,6 +164,7 @@ def _apply_presets(config: dict[str, Any], names: Any, path: Path) -> dict[str, 
     if not isinstance(names, list) or any(not isinstance(name, str) or not name.strip() for name in names):
         raise ValueError(f"{path}: _presets_ must be a list of nonempty names")
     result = deepcopy(config)
+    # 按名称列表顺序叠加，靠后的预设覆盖靠前的字段，但仍受冻结清单约束。
     for name in names:
         preset = result.get("presets", {}).get(name)
         if preset is None:
@@ -172,12 +178,15 @@ def load_config(
 ) -> dict[str, Any]:
     """Merge explicit YAML inheritance, environment overrides, then CLI overrides."""
     config_path = Path(path).expanduser()
+    # 入口配置先接受当前目录下的相对路径；找不到时再以项目根目录查找。
     if not config_path.is_absolute() and not config_path.is_file():
         config_path = PROJECT_ROOT / config_path
+    # 优先级：默认值 < 完整 YAML 继承层 < 命令行预设 < 指定模型环境变量 < CLI 字段覆盖。
     layer = _apply_presets(_read_layer(config_path), presets or [], config_path)
     layer.pop("presets", None)
     config = _merge(DEFAULTS, layer)
     declared_data_manifest = config["data"].get("manifest")
+    # 进程环境覆盖项目 .env；只有下列三个非空变量会写入 model 节。
     environment = {**dotenv_values(PROJECT_ROOT / ".env"), **os.environ}
     for env_name, option in (
         ("REPRO_MODEL_NAME", "name"),
@@ -186,12 +195,14 @@ def load_config(
     ):
         if environment.get(env_name):
             config["model"][option] = environment[env_name]
+    # section.option=value 的值按 YAML 解析，保留数字、布尔值、列表和 null 的类型。
     for override in overrides or []:
         name, sep, text = override.partition("=")
         parts = name.split(".")
         if not sep or len(parts) != 2 or parts[0] not in config or parts[1] not in config[parts[0]]:
             raise ValueError(f"Unknown override {override!r}; expected section.option=value")
         config[parts[0]][parts[1]] = yaml.safe_load(text)
+    # CLI 虽具有最高覆盖优先级，也不能撤销或替换此前声明的数据清单。
     if declared_data_manifest and config["data"].get("manifest") != declared_data_manifest:
         raise ValueError("A declared data manifest cannot be overridden or disabled")
     validate_config(config)
@@ -199,11 +210,13 @@ def load_config(
 
 
 def resolve_path(path: str | Path, root: Path = PROJECT_ROOT) -> Path:
+    # 普通数据、模型和输出路径默认相对项目根目录；不同于 _base_ 的 YAML 文件目录。
     value = Path(path).expanduser()
     return value.resolve() if value.is_absolute() else (root / value).resolve()
 
 
 def _positive_int(value: Any, name: str, *, zero: bool = False) -> None:
+    # bool 是 int 的子类，必须单独排除，避免 true 被当成计数 1。
     if isinstance(value, bool) or not isinstance(value, int) or value < (0 if zero else 1):
         raise ValueError(f"{name} must be {'nonnegative' if zero else 'positive'} integer")
 
@@ -257,8 +270,8 @@ def validate_config(config: dict[str, Any]) -> None:
         _positive_int(evolution[key], f"evolution.{key}", zero=key == "reflection_failure_k")
     _positive_int(evolution["generations"], "evolution.generations", zero=True)
     _positive_int(experiment["seed"], "experiment.seed", zero=True)
-    if model["backend"] not in {"transformers", "llama_cpp"}:
-        raise ValueError("model.backend must be transformers or llama_cpp")
+    if model["backend"] != "transformers":
+        raise ValueError("model.backend must be transformers")
     for key in ("max_completion_tokens", "max_context_tokens", "timeout_s", "max_retries"):
         _positive_int(model[key], f"model.{key}", zero=key == "max_retries")
     if model["max_completion_tokens"] >= model["max_context_tokens"]:
@@ -285,6 +298,7 @@ def validate_config(config: dict[str, Any]) -> None:
     condition = experiment["condition"]
     if condition == "original" and evolution["selector"] != "original":
         raise ValueError("The original condition must use evolution.selector=original")
+    # improved/ablation 必须显式配置 B 的选择器，不能退回 original 后仍沿用改进条件标签。
     if condition in {"improved", "ablation"} and evolution["selector"] == "original":
         raise ValueError(
             f"The {condition} condition requires B's registered selector; original is not a fallback"
@@ -292,6 +306,7 @@ def validate_config(config: dict[str, Any]) -> None:
     for key in ("max_calls", "max_completion_tokens"):
         if config["budget"][key] is not None:
             _positive_int(config["budget"][key], f"budget.{key}")
+    # 进化包含上游生成重试，必须用有限调用次数给整个流程设上界。
     if (
         experiment["condition"] in {"original", "improved", "ablation"}
         and config["budget"]["max_calls"] is None

@@ -104,40 +104,10 @@ def check_gpu() -> dict[str, Any]:
     return _check("gpu", "ok", "NVIDIA GPU detected", devices=devices)
 
 
-def _check_llama_runtime(project_root: Path) -> dict[str, Any]:
-    from repro.serving.llama_runtime import locate_server
-
-    try:
-        executable, lock = locate_server(project_root)
-    except FileNotFoundError as exc:
-        return _check("inference_runtime", "missing", f"Pinned llama.cpp runtime is incomplete: {exc}")
-    except (OSError, ValueError, KeyError, TypeError) as exc:
-        return _check("inference_runtime", "error", f"Invalid llama.cpp runtime pin: {exc}")
-    status, version = run_command([str(executable), "--version"])
-    if status:
-        return _check("inference_runtime", "error", "llama-server could not start", detail=version)
-    status, devices = run_command([str(executable), "--list-devices"])
-    cuda_visible = status == 0 and "CUDA" in devices
-    return _check(
-        "inference_runtime",
-        "ok" if cuda_visible else "error",
-        "Pinned llama.cpp CUDA runtime is available"
-        if cuda_visible
-        else "llama.cpp did not report a CUDA device",
-        backend="llama_cpp",
-        release=lock["release"],
-        executable=str(executable),
-        version=version,
-        devices=devices,
-    )
-
-
 def check_inference_runtime(
     project_root: Path,
     config: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
-    if (config or {}).get("model", {}).get("backend", "transformers") == "llama_cpp":
-        return _check_llama_runtime(project_root)
     if platform.system() not in {"Windows", "Linux"}:
         return _check(
             "inference_runtime", "missing", "The NVIDIA inference workflow requires Windows or Linux"
@@ -267,21 +237,6 @@ def check_model(project_root: Path, config: Mapping[str, Any]) -> dict[str, Any]
         return _check(
             "model_weights", "deferred", "Model weights were intentionally not installed", required=False
         )
-    if config.get("model", {}).get("backend", "transformers") == "llama_cpp":
-        from repro.serving.gguf import inspect_gguf, validate_gguf_file
-
-        path = _resolve(project_root, local_path)
-        complete, detail = validate_gguf_file(path)
-        metadata = inspect_gguf(path) if complete else None
-        return _check(
-            "model_weights",
-            "ok" if complete else ("error" if path.exists() else "deferred"),
-            detail,
-            required=False,
-            backend="llama_cpp",
-            gguf=metadata,
-            note="Readable local GGUF metadata is not proof of a successful inference run",
-        )
     complete, detail = validate_model_directory(_resolve(project_root, local_path))
     return _check("model_weights", "ok" if complete else "deferred", detail, required=False)
 
@@ -307,54 +262,18 @@ def check_model_endpoint(config: Mapping[str, Any]) -> dict[str, Any]:
             response = client.get(f"{base_url}/models", headers=headers)
             response.raise_for_status()
             names = [item["id"] for item in response.json().get("data", [])]
-            server_details: dict[str, Any] = {}
-            if model.get("backend") == "llama_cpp":
-                props_url = f"{parsed.scheme}://{parsed.netloc}/props"
-                props_response = client.get(props_url, headers=headers)
-                props_response.raise_for_status()
-                props = props_response.json()
-                defaults = props.get("default_generation_settings", {})
-                params = defaults.get("params", {})
-                kwargs = props.get("chat_template_kwargs", params.get("chat_template_kwargs", {}))
-                if isinstance(kwargs, str):
-                    try:
-                        kwargs = json.loads(kwargs)
-                    except ValueError:
-                        kwargs = {}
-                thinking = props.get("enable_thinking")
-                if thinking is None and isinstance(kwargs, dict):
-                    thinking = kwargs.get("enable_thinking")
-                if not isinstance(thinking, bool):
-                    thinking = None
-                server_details = {
-                    "backend": "llama_cpp",
-                    "build_info": props.get("build_info"),
-                    "reported_context_tokens": defaults.get("n_ctx"),
-                    "total_slots": props.get("total_slots"),
-                    "reported_enable_thinking": thinking,
-                    "thinking_mode_verified": thinking is not None,
-                    "reasoning_parser_format": params.get("reasoning_format"),
-                    "reasoning_parser_in_content": params.get("reasoning_in_content"),
-                }
     except (httpx.HTTPError, ValueError, KeyError) as exc:
         return _check(
             "endpoint", "deferred", f"Model service is unavailable ({type(exc).__name__})", required=False
         )
     expected = model.get("name")
     matches = not expected or expected in names
-    if server_details and server_details["reported_context_tokens"] is not None:
-        matches = matches and server_details["reported_context_tokens"] == model.get("max_context_tokens")
-    if server_details and server_details["reported_enable_thinking"] is not None:
-        matches = matches and server_details["reported_enable_thinking"] == model.get("enable_thinking")
     return _check(
         "endpoint",
         "ok" if matches else "error",
-        "Configured model is served"
-        if matches
-        else "Service model, context, or thinking settings differ from configuration",
+        "Configured model is served" if matches else "Service model differs from configuration",
         required=False,
         models=names,
-        **server_details,
     )
 
 

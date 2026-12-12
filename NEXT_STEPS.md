@@ -1,3 +1,5 @@
+> 这份历史交接记录中的旧命令适用于[完整实验版本](https://github.com/CCH0088-Fabulous/GraphSkill-evo_4051/tree/4aaeeb0786978d65ee50d288f38940594d8f7d21)。当前审查入口见 [README](README.md)。
+
 # 后续工作：补齐证据、完成分析与课程交付
 
 更新日期：2026-12-05。依据 [nlp-project5.pdf](nlp-project5.pdf) 的 Project 5、[小组分工](group_div.md)和[当前恢复记录](docs/searchqa-dev-ablation-recovery.md)。
