@@ -41,6 +41,7 @@ data/pilot/
 # Experiment outputs and local logs
 outputs/*
 !outputs/README.md
+!outputs/00_结果总览.md
 !outputs/import-receipt.json
 !outputs/reproduction/
 !outputs/exploration/
