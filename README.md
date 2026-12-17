@@ -136,11 +136,10 @@ python -m repro summarize --run "本次 selected_val 子运行的实际目录"
 
 ## 文档入口
 
-- [后续工作与课程交付](NEXT_STEPS.md)：取回材料后的验收顺序、分工及 PDF 要求对照。
 - [成员 A 初稿与演示](docs/member-a-report.md)：设置、实现、结果、限制、技能图及演示讲稿。
 - [Linux 配置指南](docs/environment.md)：系统依赖、环境安装、模型与数据准备、服务管理及排错。
 - [实验与交接](docs/reproduction-plan.md)：正式入口、当前批次、B/C 分工及固定证据。
 - [配置](docs/configuration.md)、[实验协议](docs/experiment-protocol.md)、[模块职责](docs/architecture.md)。
-- [课程要求](nlp-project5.pdf)、[小组分工](group_div.md)、[HotpotQA 划分说明](hotpot_split.md)。
+- [课程要求](nlp-project5.pdf)、[HotpotQA 划分说明](hotpot_split.md)。
 
 HotpotQA 的 v2 数据已固定为 300/150/1000。新运行核验修订后的说明，并保留抽样时的说明哈希，细节见[协议版本说明](docs/configuration.md#hotpotqa-说明版本)。完整数据、模型和原始运行记录按需另外交接。
