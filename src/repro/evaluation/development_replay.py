@@ -1,3 +1,4 @@
+# 用已完成的开发运行复算四种训练失败选择策略。核对实际选择记录，并把样例变化对应到真实的变异子代。
 """Replay the selectors and trace feedback to mutations on one completed development run."""
 
 import json
@@ -9,6 +10,7 @@ from repro.selectors.coverage import feedback_signal
 
 
 def records(path):
+    # 接收 JSONL 路径，跳过空行，按原顺序逐条产出解析后的字典。
     with path.open(encoding="utf-8") as stream:
         for line in stream:
             if line.strip():
@@ -16,6 +18,7 @@ def records(path):
 
 
 def replay(run: Path) -> dict:
+    # 接收一次完成且禁用测试的进化运行目录，返回实际策略、逐批选择、关联的变异和汇总统计。
     config = json.loads((run / "config.json").read_text(encoding="utf-8"))
     policy = config["experiment"]["condition"]
     if config["experiment"]["allow_test"] or policy not in {"original", "ablation", "improved"}:
@@ -37,6 +40,7 @@ def replay(run: Path) -> dict:
         raise ValueError("Incomplete training evaluations or unmatched selection events")
     # Historical directories may be absolute on a different host. The run-relative
     # evaluation ID also names the parent and generation. Crossovers consume no feedback.
+    # 关联变异时使用运行相对路径来匹配训练评估，兼容旧运行保存在另一台机器上的路径。
     mutation_children = defaultdict(list)
     for generation in records(run / "history.jsonl"):
         scores = {row["id"]: row["val_hard"] for row in generation.get("offspring", [])}
@@ -65,6 +69,7 @@ def replay(run: Path) -> dict:
             name: [r["id"] for r in get_selector(name).select(rows, k=k, seed=seed)]
             for name in ("original", "ablation", "lexical_only", "improved")
         }
+        # 两条调用记录都要与实际策略及所选顺序相符，其他策略的选择结果用于同批比较。
         for event in pair:
             if (
                 event["selector"] != selector

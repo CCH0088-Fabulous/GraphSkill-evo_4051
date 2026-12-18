@@ -1,3 +1,4 @@
+# 提供 HotpotQA 数据准备入口，支持课程原件、公开历史切分和当前固定版本的分层切分。
 """Prepare course-provided files, or a disclosed custom official-public HotpotQA subset."""
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ from repro.datasets.hotpotqa_sampling import prepare_stratified_hotpotqa
 
 
 def main() -> None:
+    # 解析数据源、分层参数和输出位置，根据选项选择对应准备函数，打印生成或验证后的分区清单。
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default="config.yaml", help="Shared preparation settings")
     parser.add_argument("--source", choices=("official-public", "course"))
@@ -61,6 +63,7 @@ def main() -> None:
         "course_limits": not args.no_course_limits,
         "overwrite": args.overwrite,
     }
+    # 正式分层模式单独核对原始缓存、难度、说明和 ID 清单，与历史准备流程分开。
     if args.stratified:
         if (
             args.overwrite or any(raw_paths.values())

@@ -1,3 +1,4 @@
+# 编排 B/C 独立真实数据试跑。两个数据集各执行四个子运行，共用一次模型服务，结果用于检查流程和证据是否完整。
 """Run the two frozen pilot datasets with one local model service."""
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ _CONDITIONS = ("no_skill", "initial_skill", "original", "selected_val")
 
 
 def load_pilot_configs(overrides: list[str] | None = None) -> dict[str, dict[str, Any]]:
+    # 接收可选命令行覆盖，核对两套真实分区及共享模型和测试禁用状态，返回两个数据集的配置。
     """Reject mismatched models, data boundaries or accidental test use before starting."""
     configs = {
         name: load_config(PROJECT_ROOT / f"configs/{name}.pilot.yaml", overrides or [])
@@ -39,6 +41,7 @@ def load_pilot_configs(overrides: list[str] | None = None) -> dict[str, dict[str
 
 
 def run_pilots(overrides: list[str] | None = None) -> Path:
+    # 接收可选覆盖，启动一次模型服务并依次运行八个子任务，写出验收范围、状态和账本，返回批次目录。
     configs = load_pilot_configs(overrides)
     report = RunStore(resolve_path(configs[_DATASETS[0]]["experiment"]["output_root"]) / "pilot-check")
     results: list[dict[str, Any]] = []
@@ -73,6 +76,7 @@ def run_pilots(overrides: list[str] | None = None) -> Path:
                             }
                         )
                         continue
+                    # 目录名区分独立复验，评估时使用的仍是已选原方法技能及其条件标签。
                     selected_condition = "original" if condition == "selected_val" else condition
                     output_root = report.path / "runs" / dataset / condition
                     config = load_config(
@@ -87,6 +91,7 @@ def run_pilots(overrides: list[str] | None = None) -> Path:
                     print(f"Starting {dataset}/{condition}", flush=True)
                     try:
                         if condition == "original":
+                            # 进化任务产生最终技能，其他任务直接在验证集上用指定条件答题。
                             path = run_evolution_experiment(config)
                         else:
                             path = run_baseline(

@@ -1,3 +1,4 @@
+# 验证已经保存的选择事件能按该次运行实际使用的策略恢复，并能发现被改动的反馈证据。
 """The recovered replay distinguishes lexical-only from coverage-only ablation."""
 
 import json
@@ -11,6 +12,7 @@ from scripts.replay_failure_selection import replay
 
 @pytest.mark.parametrize("selector", ["original", "ablation", "lexical_only", "improved"])
 def test_recovered_replay_checks_the_actual_selector(tmp_path, selector):
+    # 接收临时目录和待测策略，运行合成进化并回放，再修改记录来确认回放能拒绝不一致证据。
     condition = "ablation" if selector == "lexical_only" else selector
     config = load_config(
         "configs/offline.searchqa.yaml",

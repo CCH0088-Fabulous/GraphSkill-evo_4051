@@ -1,3 +1,4 @@
+# 封装 Hugging Face 数据浏览接口，按指定题目标识取题或按分区抽行，并为后续核验记录版本与取数方式。
 """Small public-dataset downloads through the documented Hugging Face Viewer API."""
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ def _response_json(
     cache_revision: str | None = None,
     **params: Any,
 ) -> dict[str, Any]:
+    # 接收客户端、接口路径、缓存版本和查询字段，处理暂时失败，返回接口的 JSON 响应对象。
     cache_path = None
     if cache_revision is not None:
         identity = json.dumps(
@@ -41,6 +43,7 @@ def _response_json(
 
 
 def dataset_revision(client: httpx.Client, dataset: str) -> str:
+    # 接收客户端和数据集名，查询并返回数据集当前的版本标识。
     revision = get_json(client, f"https://huggingface.co/api/datasets/{dataset}").get("sha")
     if not isinstance(revision, str) or not revision:
         raise ValueError(f"Could not resolve dataset revision for {dataset}")
@@ -48,6 +51,7 @@ def dataset_revision(client: httpx.Client, dataset: str) -> str:
 
 
 def _unpack_rows(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    # 接收数据浏览接口响应，取出每个封装条目的原始问答记录并返回列表。
     if payload.get("partial"):
         raise ValueError("Dataset Viewer returned a partial query; use revision-pinned streaming instead")
     records = []
@@ -68,6 +72,7 @@ def viewer_records_by_ids(
     id_column: str = "key",
     workers: int = 1,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    # 接收数据集、题目标识、标识列与并发设置，返回匹配的原始记录和取数元数据。
     """Retrieve only requested IDs; save exact payload hashes for reproducibility.
 
     The Viewer API exposes the current dataset, not a revision-pinned historical API.
@@ -82,6 +87,7 @@ def viewer_records_by_ids(
         jobs = [(split, batch) for split in splits for batch in batches]
 
         def fetch(job: tuple[dict[str, Any], list[str]]) -> list[dict[str, Any]]:
+            # 接收一个查询分组与待取的题目标识，发送筛选请求，返回该分组匹配到的记录。
             split, batch = job
             predicates = [f"\"{id_column}\"='{identity.replace(chr(39), chr(39) * 2)}'" for identity in batch]
             payload = _response_json(
@@ -126,6 +132,7 @@ def viewer_random_rows(
     seed: int,
     workers: int = 1,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    # 接收数据集配置、分区、目标行数、种子和并发数，返回确定性抽到的记录及取数元数据。
     """Fix row offsets before inspecting answers and fetch only those records."""
     if count < 0:
         raise ValueError("Row count must be non-negative")
@@ -147,6 +154,7 @@ def viewer_random_rows(
         offsets = sorted(random.Random(seed).sample(range(total), count))
 
         def fetch(offset: int) -> dict[str, Any]:
+            # 接收该分区的一个行偏移量，向数据接口取一行并返回其中的原始记录。
             payload = _response_json(
                 client,
                 "rows",

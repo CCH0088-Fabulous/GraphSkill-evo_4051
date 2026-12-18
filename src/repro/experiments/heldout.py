@@ -1,3 +1,4 @@
+# 从已完成开发批次冻结技能、模型和数据，再独立执行测试。保存各子运行和续跑资料，供 C 做事后描述性分析。
 """Evaluate three frozen member-A conditions on a fixed SearchQA or HotpotQA test split."""
 
 from __future__ import annotations
@@ -25,19 +26,23 @@ _DATASET_SIZES = {"searchqa": {"train": 100, "val": 30, "test": 50}, "hotpotqa":
 
 
 def _read(path: Path) -> Any:
+    # 接收 JSON 路径，按 UTF-8 加载并返回记录。
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _text(content: bytes) -> str:
+    # 接收源文件字节，解码并将 Windows 换行统一为 LF，返回用于核对的文本。
     return content.decode("utf-8").replace("\r\n", "\n")
 
 
 def _run_path(batch: Path, entry: dict[str, Any], dataset: str) -> Path:
+    # 接收批次、摘要项和数据集名，按种子、条件及运行名定位并返回当前目录内的子运行路径。
     name = Path(entry["path"].replace("\\", "/")).name
     return batch / "runs" / f"seed-{entry['seed']}" / dataset / entry["condition"] / name
 
 
 def load_heldout_plan(source_batch: str | Path) -> dict[str, Any]:
+    # 接收完整开发批次目录，核验三个种子的验证范围、结果和冻结身份，返回后续测试所需的计划数据。
     """Require completed validation-only evidence and exact skills/data/model before any request."""
     batch = resolve_path(source_batch)
     summary, scope, plan = (_read(batch / name) for name in ("summary.json", "scope.json", "plan.json"))
@@ -165,6 +170,7 @@ def load_heldout_plan(source_batch: str | Path) -> dict[str, Any]:
 
 
 def run_heldout(source_batch: str | Path) -> Path:
+    # 接收已经完成的开发批次，复制固定数据与技能、登记测试任务，执行后返回新的冻结测试目录。
     """Freeze all evaluation inputs before launching one service; never invoke optimization."""
     frozen = load_heldout_plan(source_batch)
     source = frozen["source_batch"]
@@ -233,6 +239,7 @@ def run_heldout(source_batch: str | Path) -> Path:
 
 
 def _unused(directory: Path, stem: str, suffix: str) -> Path:
+    # 接收目录、文件名前缀和后缀，递增编号并返回首个空闲路径，用于保留旧摘要。
     number = 1
     while (directory / f"{stem}-{number}{suffix}").exists():
         number += 1
@@ -240,6 +247,7 @@ def _unused(directory: Path, stem: str, suffix: str) -> Path:
 
 
 def resume_heldout(held_out_batch: str | Path) -> Path:
+    # 接收中断的冻结批次，重新核验冻结证据，从已有事件识别完成项并续跑其余子任务，返回批次目录。
     """Continue an interrupted held-out batch; keep finished subruns and rerun the rest in new dirs."""
     path = resolve_path(held_out_batch)
     freeze, plan, scope = (_read(path / name) for name in ("freeze.json", "plan.json", "scope.json"))
@@ -261,6 +269,7 @@ def resume_heldout(held_out_batch: str | Path) -> Path:
     done: dict[tuple[int, str], dict[str, Any]] = {}
     events = path / "events.jsonl"
     rows = [json.loads(line) for line in events.read_text(encoding="utf-8").splitlines() if line.strip()]
+    # 续跑从已落盘事件认领完成项，仍要核对计分分区和预测数量。
     for row in rows:
         if row.get("event") != "heldout_run_finished":
             continue
@@ -285,6 +294,7 @@ def _execute(
     report: RunStore, jobs: list[dict[str, Any]], files: dict[str, str], scope: dict[str, Any],
     frozen: dict[str, Any], *, done: dict[tuple[int, str], dict[str, Any]], attempt: int,
 ) -> Path:
+    # 接收运行存储、测试任务、指纹、冻结设置、已完成项和尝试号，逐项执行并汇总状态，返回批次路径。
     first = frozen["configs"][str(SEEDS[0])]
     results: list[dict[str, Any]] = []
     stopped, error = False, None
@@ -304,6 +314,7 @@ def _execute(
                 report.record_event("heldout_run_started", seed=job["seed"], condition=job["condition"])
                 result = {"seed": job["seed"], "condition": job["condition"]}
                 try:
+                    # 冻结子任务只加载已登记的技能答测试题，结束后由独立分析读取保存的预测。
                     path = run_baseline(deepcopy(job["config"]), split="test",
                                         saved_skill=Path(job["skill"]) if job["skill"] else None)
                     summary = _read(path / "run_summary.json")

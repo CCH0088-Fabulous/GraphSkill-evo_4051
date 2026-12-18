@@ -1,3 +1,4 @@
+# 把标准题目与当前技能传给模型，接收回复后用统一规则评分。保存逐题提示、响应、参考答案和状态，供 C 查证。
 """Run normalized QA records and expose an upstream-compatible environment adapter."""
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ from repro.integration.source import ensure_upstream
 
 
 def _safe_id(value: str) -> str:
+    # 接收原始样本标识，校验它能安全作为单题证据目录名，返回合法的标识。
     # 样本 ID 将用作目录名，同时拒绝路径字符和 Windows 保留设备名。
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", value) or value.endswith("."):
         raise ValueError(f"Example ID cannot be used safely as an artifact directory: {value!r}")
@@ -35,6 +37,7 @@ def _safe_id(value: str) -> str:
 
 
 def build_prompts(example: QAExample, skill_content: str) -> list[dict[str, str]]:
+    # 接收问答样本和当前技能正文，返回系统及用户消息。系统消息附带技能，用户消息放题目和上下文。
     """Keep the original SearchQA prompt/truncation; retain all HotpotQA passages."""
     ensure_upstream()
     from graphskillevo.envs.searchqa.rollout import _build_system, _build_user
@@ -62,6 +65,8 @@ def execute_examples(
     allow_test: bool = False,
     max_tokens: int | None = None,
 ) -> list[dict[str, Any]]:
+    # 接收同一分区的题目、技能、客户端、运行目录和评估条件，执行模型问答并保存逐题证据。
+    # 返回逐题评分和状态列表，调用方显式允许时才能访问测试分区。
     """Execute one evaluation with raw evidence and upstream reflection artifacts.
 
     Execution errors are kept as failed predictions. Authentication, model, and
@@ -155,6 +160,7 @@ def execute_examples(
             # 截断输出即使包含正确答案也记零分，原文仍保存在 raw_output 中供追溯。
             scores.update(em=0.0, f1=0.0)
         # em/f1 是本项目字段，hard/soft 是上游接口的同义字段，供同一份结果复用。
+        # 原始回复与用于计分的答案分开保存，便于回看异常时模型实际生成的内容。
         row = {
             "id": example.id,
             "sample_id": example.id,
@@ -243,19 +249,24 @@ class QAAdapter:
         condition: str,
         max_tokens: int,
     ) -> None:
+        # 接收批次加载器、客户端、证据存储、运行条件和输出上限，保存本次进化适配所需的依赖。
         self.dataloader, self.client, self.store = dataloader, client, store
         self.condition, self.max_tokens = condition, max_tokens
 
     def setup(self, cfg: dict[str, Any]) -> None:
+        # 接收上游配置并交由批次加载器初始化，无返回值。
         self.dataloader.setup(cfg)
 
     def get_dataloader(self):
+        # 返回本次进化使用的批次加载器。
         return self.dataloader
 
     def build_env_from_batch(self, batch, **kwargs):
+        # 接收上游批次对象，将其负载转换为可逐条评估的样本记录列表。
         return list(batch.payload or [])
 
     def rollout(self, env_manager, skill_content: str, out_dir: str, **kwargs) -> list[dict[str, Any]]:
+        # 接收一批样本、技能和输出目录，在禁止测试的前提下运行问答，返回逐题评估记录。
         from repro.datasets.io import example_from_record
 
         examples = [example_from_record(item) for item in env_manager]
@@ -278,9 +289,11 @@ class QAAdapter:
         return rows
 
     def build_reference_text(self, item: dict[str, Any]) -> str:
+        # 接收逐题记录。训练样本返回已有的参考说明，其他分区返回空字符串。
         if item["split"] != "train":
             return ""
         return str(item.get("reference_text") or "").strip()
 
     def get_task_types(self) -> list[str]:
+        # 返回适配器支持的任务类型列表，上游用它识别问答任务。
         return ["qa"]

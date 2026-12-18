@@ -1,3 +1,4 @@
+# 在已有开发失败分析中补充最终技能的原文证据和定向复核结果。直接运行本脚本会更新当前报告目录中的分析产物。
 """Append source-verified skill diagnosis and assistant sample review."""
 
 from collections import Counter
@@ -12,13 +13,16 @@ repo = next(parent for parent in report.parents if (parent / "pyproject.toml").i
 
 
 def read_json(path):
+    # 接收 JSON 路径，读取 UTF-8 文件并返回解析后的数据。
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def sha256(path):
+    # 接收文件路径，按原始字节计算并返回 SHA-256 指纹，用于确认技能与证据的身份。
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+# 先核对报告的草稿状态和所有已记录的来源指纹，再读取可追加的批注成果。
 inventory_path = report / "inventory.json"
 inventory = read_json(inventory_path)
 assert inventory["status"] == "model_assisted_draft"
@@ -42,6 +46,7 @@ markdown = [
     "|---|---|---:|---:|",
 ]
 source_inventory = read_json(repo / inventory["source_report"] / "inventory.json")
+# 逐个核对数据集与种子实际评估的技能，提取节点、工作流、原文和代表性错误。
 for spec in specs:
     dataset = spec["dataset"]
     seed = spec["seed"]
@@ -115,6 +120,7 @@ with (report / "skill-diagnosis.json").open("x", encoding="utf-8") as handle:
     handle.write("\n")
 review = read_json(report / "assistant-crosscheck.json")
 sample = read_json(report / "review-sample.json")
+# 用数据集、问题和种子共同识别抽查行，确保复核意见指向正确的预测记录。
 sample_keys = {(row["dataset"], row["id"], row["seed"]) for row in sample["rows"]}
 assert len(sample_keys) == review["sample_rows"] == 20
 adjusted_id = "5a747a1655429929fddd8442"

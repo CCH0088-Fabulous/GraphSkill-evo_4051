@@ -1,3 +1,4 @@
+# 离线重建训练反馈怎样进入真实变异的三个案例。用保存的评分、选择事件、模型调用和父子技能核对证据链。
 
 """Build evidence-linked mechanism cases from completed training/validation records."""
 
@@ -31,29 +32,36 @@ CASE_SPECS = (
 )
 
 def read_json(path):
+    # 接收 JSON 路径，读取原始字节，返回解析后的 JSON 数据。
     return json.loads(path.read_bytes())
 
 def read_rows(path):
+    # 接收 JSONL 路径，按原顺序返回非空行的记录列表。
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 def sha(path):
+    # 接收文件路径，返回原始字节的 SHA-256，用于核查输入和导出副本。
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def relative(path):
+    # 接收一个路径，优先返回仓库相对路径，仓库之外则返回原路径字符串。
     return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
 
 def write_json(path, value):
+    # 接收输出路径和数据，写入新 JSON 文件，拒绝覆盖已经存在的文件。
     with path.open("x", encoding="utf-8") as stream:
         json.dump(value, stream, ensure_ascii=False, indent=2)
         stream.write("\n")
 
 def copy_original(source, destination):
+    # 接收源文件和目标路径，逐字节复制到新文件，并在结束时校验两份指纹。
     with destination.open("xb") as stream:
         stream.write(source.read_bytes())
     if sha(source) != sha(destination):
         raise ValueError("Copied source differs: " + str(source))
 
 def run_path(recorded):
+    # 接收旧运行记录中的路径，把归档位置映射到当前探索目录，返回核过边界的路径。
     suffix = recorded.replace("\\", "/").split("/outputs/", 1)[1]
     path = ROOT / "outputs/exploration" / suffix
     if not path.resolve().is_relative_to((ROOT / "outputs/exploration").resolve()):
@@ -61,12 +69,15 @@ def run_path(recorded):
     return path
 
 def evaluation_id(recorded):
+    # 接收旧平台上的评估路径，取末尾六段组成与回放记录可对齐的标识。
     return "/".join(recorded.replace("\\", "/").split("/")[-6:])
 
 def nonempty_lines(text):
+    # 接收文本分行，过滤空白行并返回，便于描述技能段落的实际内容。
     return [line for line in text.splitlines() if line.strip()]
 
 def skill_sections(text):
+    # 接收技能正文，返回三类主要段落各自的指纹、小标题和非空行数。
     sections = {}
     for heading in ("Global Guidance", "Node Lists", "Task Graphs"):
         match = re.search(r"(?ms)^## " + re.escape(heading) + r"\s*\n(.*?)(?=^## |\Z)", text)
@@ -79,6 +90,7 @@ def skill_sections(text):
     return sections
 
 def pinned_graph_skill():
+    # 确认导入的技能操作模块来自指定上游目录，校验通过后返回模块对象。
     verify_upstream()
     from graphskillevo import graph_skill
 
@@ -89,6 +101,7 @@ def pinned_graph_skill():
 
 
 def main():
+    # 读取可选数据与输出位置，在同级临时目录重建案例，成功后发布并打印路径和统计。
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", type=Path, help="SearchQA split directory (default: searchqa.course)")
     parser.add_argument("--output", type=Path)
@@ -109,6 +122,7 @@ def main():
 
 
 def verify_development_splits(data_root, runs, before):
+    # 接收本地数据目录、原始运行和事前指纹。校验两套开发分区对所有运行均一致。
     local = read_json(data_root / "split_manifest.json")
     for run in runs:
         frozen = read_json(run / "data_manifest.json")
@@ -120,6 +134,7 @@ def verify_development_splits(data_root, runs, before):
 
 
 def case_operation(run, case_id, generation_number, child_id):
+    # 接收运行、案例名、代数和子技能标识，确认对应父子图都存在，返回代记录和具体操作。
     history = read_rows(run / "history.jsonl")
     generation = next(row for row in history if row["generation"] == generation_number)
     operation = next(row for row in generation["operator_records"] if row["child_id"] == child_id)
@@ -132,6 +147,8 @@ def case_operation(run, case_id, generation_number, child_id):
 
 
 def generate(output, data_root):
+    # 接收报告工作目录和可选数据根路径，核对开发原件、回放、评分和父子变化。
+    # 写出三例及逐批统计和证据清单，返回生成结果摘要。
     graph_skill = pinned_graph_skill()
     config = load_config(ROOT / "config.yaml", presets=["course", "searchqa.course"])
     data_root = (data_root or resolve_path(config["data"]["split_dir"])).resolve()
@@ -158,6 +175,7 @@ def generate(output, data_root):
     if missing:
         raise FileNotFoundError(f"Missing {len(missing)} source files; first missing: {missing[0]}")
     before = {relative(path): sha(path) for path in sorted(sources)}
+    # 所有运行应读取相同的开发题和上下文，再把选样变化与已有的训练评分连接。
     verify_development_splits(data_root, runs.values(), before)
     operations = {case: case_operation(runs[label], case, number, child)
                   for case, label, number, child in CASE_SPECS}
@@ -176,6 +194,7 @@ def generate(output, data_root):
             actual = batch["actual_selected_ids"]
             baseline = batch["selected_ids"]["original"]
             changed = set(actual) != set(baseline)
+            # 分别记录题目集合变化和仅顺序变化，并确认这批反馈是否真的用于已生成的变异。
             reordered = not changed and actual != baseline
             mode = "membership_change" if changed else "order_only" if reordered else "unchanged"
             used = bool(batch["observed_mutations"])
@@ -365,6 +384,7 @@ def generate(output, data_root):
     return {"cases": len(cases), "source_files": len(before), "source_preserved": True, "model_requests": 0}
 
 def build_readme(cases, counts):
+    # 接收案例记录和逐组统计，返回用于展示案例分数、反馈和解释边界的 Markdown 文本。
     rows = []
     names = {"beneficial-format": "\u6709\u76ca\u7684\u6307\u5bfc\u6587\u672c\u53d8\u5f02", "degraded-graph": "EM\u4e0b\u964d\u3001F1\u4e0a\u5347\u7684\u56fe\u7ed3\u6784\u53d8\u5f02",
              "beneficial-reorder": "\u7eaf\u91cd\u6392\u53cd\u9988\u7684\u6709\u76ca\u53d8\u5f02"}

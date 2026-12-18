@@ -1,3 +1,4 @@
+# 下载数据清单和原始 Parquet 分片，并保留版本、字节数和哈希。准备正式数据时用这些记录核对下载来源。
 """Resumable, revision-pinned downloads of public dataset Parquet files."""
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 
 
 def get_json(client: httpx.Client, url: str, *, attempts: int = 6, **params: Any) -> Any:
+    # 接收 HTTP 客户端、网址、重试次数及查询参数，按原查询发请求，返回服务端解析后的 JSON。
     """Retry transient transport/server errors without changing requested identities."""
     for attempt in range(attempts):
         try:
@@ -40,6 +42,7 @@ def download_file(
     *,
     attempts: int = 6,
 ) -> dict[str, Any]:
+    # 接收网址、目标路径与预期字节数，利用可验证的缓存或断点续传，返回下载收据及内容指纹。
     """Retain completed files; resume .part files and rename only after size validation."""
     target.parent.mkdir(parents=True, exist_ok=True)
     receipt_path = target.with_suffix(target.suffix + ".download.json")
@@ -107,6 +110,7 @@ def download_hf_parquet(
     prefix: str,
     revision: str | None = None,
 ) -> tuple[list[Path], dict[str, Any]]:
+    # 接收数据集、缓存目录、文件前缀和可选版本，返回选中分片的本地路径与来源记录。
     """Download only the named dataset configuration, never model repositories."""
     root = Path(cache_dir).resolve()
     with httpx.Client(timeout=httpx.Timeout(120, connect=30), follow_redirects=True) as client:

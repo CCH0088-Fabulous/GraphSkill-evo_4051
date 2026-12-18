@@ -1,3 +1,4 @@
+# 用指定技能或空技能对固定分区做一次独立问答，供基线、选定技能复验及冻结测试使用。
 """Evaluate one frozen skill or the no-skill baseline without optimization."""
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ def run_baseline(
     saved_skill: Path | None = None,
     offline: bool = False,
 ) -> Path:
+    # 接收运行配置、目标分区、可选技能与离线标志，生成逐题预测和总体成绩，返回运行目录。
     from repro.integration.qa_adapter import execute_examples
 
     require_allowed_split(config, split)
@@ -38,6 +40,7 @@ def run_baseline(
     if saved_skill is not None and condition == "initial_skill":
         if content != skill_path(config).read_text(encoding="utf-8"):
             raise ValueError("initial_skill must match the configured initial skill, not an evolved artifact")
+    # 先确认条件和技能身份符合约束，再开始保存预测和记录模型用量。
     labels = {"synthetic": config["experiment"]["profile"] == "synthetic", "backend_offline": offline}
     store, client = prepare_run(config, offline=offline)
     try:

@@ -1,3 +1,4 @@
+# 从现有冻结的训练和验证材料生成 B/C 独立试跑数据，不读取父切分中的测试题。
 """Create small pilots exclusively from previously frozen training/development IDs."""
 
 import argparse
@@ -8,6 +9,7 @@ from repro.datasets.manifests import file_sha256, freeze_splits, verify_manifest
 
 
 def main() -> None:
+    # 读取两个数据集的父分区和试跑抽样配置，写出各自的 10/5/0 默认试跑切分，并打印清单。
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default="config.yaml", help="Shared preparation settings")
     args = parser.parse_args()

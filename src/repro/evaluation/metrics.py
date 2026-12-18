@@ -1,3 +1,5 @@
+# 给单条问答的最终答案打分。复用上游 SearchQA 的抽取及评分规则，并保留 HotpotQA 的特殊答案规则。
+# 运行状态和截断的计零策略由调用它的问答适配器处理。
 """Answer-only EM/F1 with benchmark-specific HotpotQA categorical handling.
 
 SearchQA follows upstream GraphSkillEvo's SQuAD-style metrics. HotpotQA follows
@@ -15,6 +17,7 @@ from collections.abc import Sequence
 
 
 def normalize_answer(text: str) -> str:
+    # 接收一个答案字符串，返回去英文冠词和标点、统一大小写和空白后的字符串。
     # 按基准口径统一大小写、ASCII 标点、英文冠词和空白，而非进行语义等价判断。
     lowered = text.lower()
     without_punctuation = "".join(character for character in lowered if character not in string.punctuation)
@@ -23,6 +26,7 @@ def normalize_answer(text: str) -> str:
 
 
 def extract_answer(text: str) -> str:
+    # 接收模型完整回复，返回最后一个完整答案标签的正文，无完整标签时取最后一个非空行。
     """Match upstream SearchQA: last XML answer, otherwise last non-empty line."""
     # 只给抽取出的最终答案计分；多个 answer 标签时采用最后一个。
     matches = re.findall(r"<answer>(.*?)</answer>", text, flags=re.DOTALL | re.IGNORECASE)
@@ -33,11 +37,13 @@ def extract_answer(text: str) -> str:
 
 
 def _validate_answers(answers: Sequence[str]) -> None:
+    # 检查参考答案是否为非空的字符串序列。合法时直接返回，非法输入抛出异常。
     if isinstance(answers, str) or not answers or not all(isinstance(answer, str) for answer in answers):
         raise ValueError("Reference answers must be a non-empty sequence of strings")
 
 
 def exact_match(prediction: str, answers: Sequence[str]) -> float:
+    # 接收预测答案与参考别名列表。归一化后完全命中任一别名就返回 1.0，否则返回 0.0。
     _validate_answers(answers)
     normalized = normalize_answer(prediction)
     # 多个参考答案是可接受别名：规范化后命中任意一个，EM 即为 1。
@@ -45,6 +51,8 @@ def exact_match(prediction: str, answers: Sequence[str]) -> float:
 
 
 def f1_score(prediction: str, answers: Sequence[str], *, dataset: str = "searchqa") -> float:
+    # 接收预测答案、参考别名列表和数据集名，逐个比较词频重叠，返回最高的答案 F1。
+    # 这里的词按空白切分，与模型计费使用的文本单元有不同口径。
     _validate_answers(answers)
     if dataset not in {"searchqa", "hotpotqa"}:
         raise ValueError(f"Unsupported dataset {dataset!r}")
@@ -78,6 +86,7 @@ def f1_score(prediction: str, answers: Sequence[str], *, dataset: str = "searchq
 
 
 def evaluate(raw_output: str, answers: Sequence[str], *, dataset: str = "searchqa") -> dict[str, float | str]:
+    # 接收原始回复、参考答案和数据集名，依次抽取答案并评分，返回答案、EM 和 F1。
     answer = extract_answer(raw_output)
     return {
         "answer": answer,

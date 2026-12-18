@@ -1,3 +1,4 @@
+# 验证官方进化适配与本组评分、数据边界和证据存储能连通，同时覆盖请求失败和运行预算。
 """Exercise the actual upstream loop without downloading any model weights."""
 
 import json
@@ -20,6 +21,7 @@ from repro.integration.source import ensure_upstream
 
 
 def fixture_config(dataset="searchqa"):
+    # 接收数据集名，载入离线配置并指向对应的合成数据夹具，返回可用于进化测试的配置。
     config = load_config(PROJECT_ROOT / "configs" / "offline.searchqa.yaml")
     config["data"]["dataset"] = dataset
     config["data"]["split_dir"] = str(PROJECT_ROOT / "tests" / "fixtures" / dataset)
@@ -27,10 +29,12 @@ def fixture_config(dataset="searchqa"):
 
 
 def example(split="val", identifier="sample-1"):
+    # 接收分区和标识，返回含问题、上下文与参考答案的 SearchQA 样本。
     return QAExample(identifier, "searchqa", split, "Which city?", "The city is Paris.", ("Paris",))
 
 
 def offline_client(store, *, max_calls=100):
+    # 接收运行存储和可选调用上限，创建一个会落盘请求账本的离线客户端。
     return OfflineClient(UsageLedger(
         max_calls=max_calls, max_completion_tokens=100000,
         sink=lambda row: store.append_jsonl("calls.jsonl", row),
@@ -39,6 +43,7 @@ def offline_client(store, *, max_calls=100):
 
 @pytest.mark.parametrize("dataset", ["searchqa", "hotpotqa"])
 def test_actual_upstream_loop_exports_bounded_candidates_and_full_artifacts(tmp_path, dataset):
+    # 接收临时目录和数据集，在离线环境执行两轮上游进化，核对候选、评分分区、技能图和账本。
     config = fixture_config(dataset)
     config["evolution"]["generations"] = 2
     store = RunStore(tmp_path, dataset)
@@ -73,6 +78,7 @@ def test_actual_upstream_loop_exports_bounded_candidates_and_full_artifacts(tmp_
 
 
 def test_repeated_training_evaluations_remain_distinct_and_test_is_explicit(tmp_path):
+    # 重复评一条训练样本并尝试访问测试题，核对评估标识独立且测试必须显式允许。
     store = RunStore(tmp_path)
     client = offline_client(store)
     first = execute_examples([example("train")], "", client, store, "original")
@@ -87,6 +93,7 @@ def test_repeated_training_evaluations_remain_distinct_and_test_is_explicit(tmp_
 
 
 def test_budget_exhaustion_is_not_converted_into_a_wrong_answer(tmp_path):
+    # 在单次调用的预算下运行进化，断言用量超限会终止整个流程而不会记成一道错题。
     config = fixture_config()
     store = RunStore(tmp_path)
     client = offline_client(store, max_calls=1)
@@ -96,12 +103,14 @@ def test_budget_exhaustion_is_not_converted_into_a_wrong_answer(tmp_path):
 
 
 def test_invalid_optimizer_outputs_have_finite_attempts_and_scoped_patches_restore(tmp_path):
+    # 用不合法生成内容反复触发优化失败，核对尝试上限及退出后上游入口恢复。
     ensure_upstream()
     import graphskillevo.model as model
     import graphskillevo.trainer as trainer
 
     class InvalidClient(OfflineClient):
         def generate(self, messages, **kwargs):
+            # 接收任意模拟请求，沿用离线客户端的用量记录，但返回故意无效的技能内容。
             generated = super().generate(messages, **kwargs)
             return type(generated)("{}", generated.prompt_tokens, generated.completion_tokens, 0)
 
@@ -117,8 +126,10 @@ def test_invalid_optimizer_outputs_have_finite_attempts_and_scoped_patches_resto
 
 
 def test_failed_question_latency_covers_the_complete_client_call(tmp_path, monkeypatch):
+    # 模拟一次发生异常的完整请求，核对保存的单题耗时覆盖整个客户端调用。
     class FailingClient:
         def generate(self, *_args, **_kwargs):
+            # 接收模拟模型调用，抛出超时异常以触发问答失败的计时和记录流程。
             raise TimeoutError("both request attempts failed")
 
     ticks = iter([10.0, 12.5])
@@ -131,6 +142,7 @@ def test_failed_question_latency_covers_the_complete_client_call(tmp_path, monke
 
 
 def test_evolution_dataloader_never_exposes_test_and_unbounded_model_calls_are_rejected(tmp_path):
+    # 验证进化的批次接口拒绝测试分区，且进化必须有明确的模型调用上限。
     loader = QADataLoader([example("train", "training")], [example("val", "validation")], dataset="searchqa")
     with pytest.raises(ValueError, match="held out"):
         loader.build_eval_batch(0, "valid_unseen", 42)
@@ -140,6 +152,7 @@ def test_evolution_dataloader_never_exposes_test_and_unbounded_model_calls_are_r
 
 
 def test_innovation_labels_cannot_silently_run_the_original_selector(tmp_path):
+    # 构造使用原选择器的改进条件，断言发生条件冲突时在模型调用前明确失败。
     config = fixture_config()
     config["experiment"]["condition"] = "improved"
     store = RunStore(tmp_path)
@@ -150,6 +163,7 @@ def test_innovation_labels_cannot_silently_run_the_original_selector(tmp_path):
 
 
 def http_client(store, handler):
+    # 接收运行存储与模拟 HTTP 处理函数，返回带本地请求替身和预算账本的客户端。
     settings = deepcopy(DEFAULTS["model"])
     settings["max_retries"] = 0
     return ChatClient(
@@ -167,6 +181,7 @@ def http_client(store, handler):
     (400, {"error": "Malformed request"}),
 ])
 def test_fatal_http_errors_are_fully_recorded_and_stop_the_batch(tmp_path, status, body):
+    # 注入参数化的致命请求错误，核对账本、逐题原始证据和中止行为。
     store = RunStore(tmp_path)
     client = http_client(store, lambda _request: httpx.Response(status, json=body))
     try:
@@ -195,6 +210,7 @@ def test_fatal_http_errors_are_fully_recorded_and_stop_the_batch(tmp_path, statu
 
 
 def test_context_length_error_is_a_recorded_execution_failure_and_next_question_runs(tmp_path):
+    # 构造一道题的上下文超限，检查该题记执行失败且后续题仍可获得评分。
     store = RunStore(tmp_path)
     responses = iter([
         httpx.Response(400, json={"error": {"code": "context_length_exceeded"}}),
@@ -217,6 +233,7 @@ def test_context_length_error_is_a_recorded_execution_failure_and_next_question_
 
 
 def test_evolution_rejects_a_batch_with_only_service_failures_after_recording_each(tmp_path):
+    # 模拟整批模型服务异常，确认先保存每道失败证据，再拒绝把整批当成可选技能成绩。
     store = RunStore(tmp_path)
     client = http_client(
         store, lambda _request: httpx.Response(503, json={"error": "Temporarily unavailable"}),
@@ -237,6 +254,7 @@ def test_evolution_rejects_a_batch_with_only_service_failures_after_recording_ea
 
 
 def test_evolution_keeps_a_completed_zero_em_batch_as_a_valid_skill_score(tmp_path):
+    # 构造模型正常回答但全部未命中参考的样例，确认有效的零分批次仍保留。
     store = RunStore(tmp_path)
     client = offline_client(store)
     rows = QAAdapter(None, client, store, "original", 100).rollout(
@@ -247,6 +265,7 @@ def test_evolution_keeps_a_completed_zero_em_batch_as_a_valid_skill_score(tmp_pa
 
 @pytest.mark.parametrize("selector", ["improved", "ablation", "lexical_only"])
 def test_registered_selector_switches_condition_and_is_recorded(tmp_path, selector):
+    # 对已注册的策略运行离线进化，核对条件与训练失败选择事件记录的策略一致。
     condition = "ablation" if selector == "lexical_only" else selector
     config = fixture_config()
     config["experiment"]["condition"] = condition
@@ -266,6 +285,7 @@ def test_registered_selector_switches_condition_and_is_recorded(tmp_path, select
 
 
 def test_unregistered_selector_name_fails_before_any_model_call(tmp_path):
+    # 传入未注册的选择策略，确认报错发生在任何模型请求之前。
     config = fixture_config()
     config["experiment"]["condition"] = "improved"
     config["evolution"]["selector"] = "missing_policy"

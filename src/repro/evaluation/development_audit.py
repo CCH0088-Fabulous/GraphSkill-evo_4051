@@ -1,3 +1,4 @@
+# 逐题复核机制分析所引用的 SearchQA 开发预测。对齐冻结题目、参考答案和条件，再用统一规则复算评分。
 """Re-score the development predictions used in the archived mechanism cases."""
 
 import math
@@ -9,15 +10,18 @@ from repro.evaluation.metrics import evaluate
 
 
 def _require(condition: bool, message: str) -> None:
+    # 接收检查结果与错误说明。检查失败时终止审计，成功时直接返回。
     if not condition:
         raise ValueError(message)
 
 
 def _result(status: str, **evidence: Any) -> dict[str, Any]:
+    # 接收审计状态和证据字段，返回包含状态和证据的结果字典。
     return {"status": status, **evidence}
 
 
 def _same(actual: Any, expected: Any) -> bool:
+    # 接收实际值和期望值，递归比较字典，浮点数允许极小误差，返回是否一致。
     if isinstance(actual, dict) and isinstance(expected, dict):
         return actual.keys() == expected.keys() and all(_same(actual[key], expected[key]) for key in actual)
     if isinstance(actual, float) or isinstance(expected, float):
@@ -32,6 +36,8 @@ def _same(actual: Any, expected: Any) -> bool:
 def _audit_predictions(
     rows: list[dict], manifest: dict, examples: dict, config: dict, *, validation: bool
 ) -> dict:
+    # 接收逐题记录、冻结清单、标准样本索引、配置与验证标志。
+    # 返回重评分核验结果，包括评分均值、评估组数和独立验证答对的题目。
     groups = defaultdict(list)
     for row in rows:
         split = row["split"]
@@ -48,6 +54,7 @@ def _audit_predictions(
             row["dataset"] == "searchqa" and row["condition"] == config["experiment"]["condition"],
             "Prediction dataset/condition differs",
         )
+        # 结合结束原因和归档标志识别截断，复核时按原运行规则将失败或截断记为零。
         truncated = row.get("output_truncated", False) or row.get("finish_reason") == "length"
         scored = row["status"] == "ok" and not truncated
         score = evaluate(row["raw_output"] if scored else "", row["gold_answers"], dataset="searchqa")
@@ -60,6 +67,7 @@ def _audit_predictions(
         groups[split, row.get("evaluation_id", ""), row["skill_id"]].append(row)
     _require(bool(rows), "Empty predictions")
     for (split, _, _), group in groups.items():
+        # 分组检查重复和越界的题，再单独检查验证组是否正好覆盖冻结的 30 道题。
         identifiers = [row["id"] for row in group]
         _require(len(identifiers) == len(set(identifiers)), "Duplicate evaluation IDs")
         _require(set(identifiers) <= set(manifest["splits"][split]["ids"]), "IDs outside fixed split")

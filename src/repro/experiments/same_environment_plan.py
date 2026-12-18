@@ -1,3 +1,4 @@
+# 从已选技能和历史运行组装固定 50 题的 A30 比较计划。逐项核对环境和来源，写清哪些结果将新跑、哪些从归档复用。
 """Freeze a same-environment review from existing selected skills, without inference."""
 
 from __future__ import annotations
@@ -27,23 +28,28 @@ _EXPECTED = {
 
 
 def _hash(path):
+    # 接收文件路径，按原始字节计算并返回 SHA-256。
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def _read(path):
+    # 接收 JSON 文件路径，返回按 UTF-8 读取的解析内容。
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def _require(condition, message):
+    # 接收条件和错误说明，校验失败时抛出异常，否则直接返回。
     if not condition:
         raise ValueError(message)
 
 
 def _write(path, value):
+    # 接收路径与数据，以 UTF-8 写入可审查的 JSON。
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def decide_reuse(checks, missing_hardware):
+    # 接收可比性检查和缺失的历史硬件字段，返回能否严格复用、失败项及决策依据。
     """Unknown hardware state cannot satisfy a strict comparison gate."""
     failures = [name for name, passed in checks.items() if not passed]
     return {
@@ -57,6 +63,8 @@ def decide_reuse(checks, missing_hardware):
 
 
 def prepare_same_environment(config_path="config.yaml", *, accept_missing_historical_gpu=False):
+    # 接收主配置路径和是否接受历史 GPU 缺项的标志，冻结对照题目与技能，核验历史复用条件。
+    # 返回已写出计划、标识和核验收据的新批次目录。
     root = PROJECT_ROOT
     settings = load_config(config_path, presets=["exploration", "same-environment"])
     source_batch = next((root / "outputs/exploration/selector-heldout").glob("20261205*"))
@@ -80,6 +88,7 @@ def prepare_same_environment(config_path="config.yaml", *, accept_missing_histor
     source_files = {}
 
     def track(path):
+        # 接收来源路径，记录本次首次看到的摘要，再读时检查内容未变，返回该摘要。
         path = Path(path).resolve()
         checksum = _hash(path)
         _require(str(path) not in source_files or source_files[str(path)] == checksum, "Source changed")
@@ -148,6 +157,7 @@ def prepare_same_environment(config_path="config.yaml", *, accept_missing_histor
     archived_source = _read(source_batch / "source.json")
     track(source_batch / "source.json")
     core_mismatches = []
+    # 源码身份是逐文件字节指纹，注释也会影响指纹，复核历史结果应使用当时锁定的版本。
     for relative, checksum in archived_source["project_python_sha256"].items():
         path = root / relative
         actual = track(path)
@@ -214,6 +224,7 @@ def prepare_same_environment(config_path="config.yaml", *, accept_missing_histor
         explanation="Missing historical GPU configuration prevents proving exact reuse comparability.",
     )
     receipt["strict_match_proven"] = receipt["reuse_allowed"]
+    # 已知检查失败时拒绝复用，只有明确记录的历史硬件缺项可以进入有限复用分支。
     if not receipt["reuse_allowed"]:
         _require(not receipt["failed_checks"], "Known environment conditions do not match; cannot reuse")
         _require(

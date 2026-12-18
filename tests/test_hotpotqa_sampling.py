@@ -1,3 +1,4 @@
+# 测试当前 HotpotQA 分层抽样、缓存来源、说明修订和发布前对照冻结标识的规则。
 """Professor-guided sampling uses difficulty, fixed IDs, and immutable local receipts."""
 
 import json
@@ -13,10 +14,12 @@ from repro.datasets.manifests import file_sha256, verify_manifest
 
 
 def _index():
+    # 返回便于分层抽样测试的模拟原始题目难度索引。
     return {f"{level}-{number}": level for level in LEVELS for number in range(6)}
 
 
 def _select(training=None, development=None, **overrides):
+    # 接收可替换训练池、开发池与抽样参数，运行分层选择并返回三个分区的标识。
     options = {"train_per_level": 2, "val_per_level": 1, "test_count": 3, "seed": 42, **overrides}
     return select_stratified_ids(
         _index() if training is None else training,
@@ -26,6 +29,7 @@ def _select(training=None, development=None, **overrides):
 
 
 def test_stratification_is_disjoint_and_independent_of_source_order():
+    # 改变来源记录顺序，断言分层抽样结果固定且三个分区互斥。
     ids = _select()
     assert {split: len(rows) for split, rows in ids.items()} == {"train": 6, "val": 3, "test": 3}
     assert Counter(_index()[identity] for identity in ids["train"]) == dict.fromkeys(LEVELS, 2)
@@ -37,6 +41,7 @@ def test_stratification_is_disjoint_and_independent_of_source_order():
 
 
 def test_expanding_test_preserves_train_val_and_extends_existing_test_ids():
+    # 比较两种测试规模，确认训练验证不变并保留已有的测试题标识。
     """Synthetic ID pools isolate split selection from any model or research outputs."""
     training = {f"{level}-{number}": level for level in LEVELS for number in range(200)}
     development = [f"dev-{number}" for number in range(2000)]
@@ -62,11 +67,13 @@ def test_expanding_test_preserves_train_val_and_extends_existing_test_ids():
     ],
 )
 def test_invalid_source_pools_fail_without_substitution(training, development, message):
+    # 传入参数化的异常来源池与预期消息，断言异常题目或数量不足时直接失败。
     with pytest.raises(ValueError, match=message):
         _select(training, development)
 
 
 def _record(identity, level):
+    # 接收原始标识和难度，返回含上下文和参考答案的模拟 HotpotQA 记录。
     return {
         "id": identity, "level": level, "question": "Question?", "answer": "reference-only",
         "context": {"title": ["First", "Second"], "sentences": [["first paragraph"], ["second paragraph"]]},
@@ -76,6 +83,7 @@ def _record(identity, level):
 
 @pytest.fixture
 def cached_source(tmp_path):
+    # 在临时目录写入模拟 Parquet 分片、下载收据和协议说明，返回供抽样测试复用的缓存资料。
     revision = "a" * 40
     cache = tmp_path / "raw"
     base = cache / "hotpotqa--hotpot_qa" / revision / "distractor"
@@ -101,6 +109,7 @@ def cached_source(tmp_path):
 
 
 def test_materialization_preserves_context_and_original_ids_without_overwriting(tmp_path, cached_source):
+    # 用缓存夹具准备数据，核对题目标识与上下文完整，并检查跨协议重新准备不覆盖旧文件。
     output = tmp_path / "prepared"
     ids_path = tmp_path / "submitted/ids.json"
     manifest = prepare_stratified_hotpotqa(output, ids_output=ids_path, **cached_source)
@@ -126,6 +135,7 @@ def test_materialization_preserves_context_and_original_ids_without_overwriting(
 def test_cli_reuses_renamed_instruction_without_rewriting_frozen_files(
     tmp_path, cached_source, monkeypatch, changed_contents,
 ):
+    # 模拟说明迁移或改写，检查允许的换名复用原件，内容变化按协议校验拒绝。
     from scripts import prepare_hotpotqa as cli
 
     output = tmp_path / "prepared"
@@ -164,6 +174,7 @@ def test_cli_reuses_renamed_instruction_without_rewriting_frozen_files(
 
 
 def test_corrupted_raw_cache_is_rejected_before_any_prepared_output(tmp_path, cached_source):
+    # 篡改临时缓存分片，断言无法通过收据核验且不会生成准备结果。
     source = next(cached_source["cache_dir"].rglob("train-*.parquet"))
     source.write_bytes(source.read_bytes() + b"corruption")
     with pytest.raises(ValueError, match="receipt"):
@@ -172,6 +183,7 @@ def test_corrupted_raw_cache_is_rejected_before_any_prepared_output(tmp_path, ca
 
 
 def test_missing_official_shard_is_not_silently_sampled(tmp_path, cached_source):
+    # 从缓存缺少一个官方分片，断言流程报告来源不完整。
     source = next(cached_source["cache_dir"].rglob("train-*.parquet"))
     source.rename(source.with_name("train-00000-of-00002.parquet"))
     with pytest.raises(FileNotFoundError, match="shard set is incomplete"):
@@ -180,6 +192,7 @@ def test_missing_official_shard_is_not_silently_sampled(tmp_path, cached_source)
 
 @pytest.mark.parametrize("test_count", [200, 1000])
 def test_cli_uses_provisional_preset_and_archives_exact_manifest_bytes(tmp_path, monkeypatch, test_count):
+    # 模拟分层命令的配置和准备调用，核对预设、测试规模与发布清单字节。
     from scripts import prepare_hotpotqa as cli
 
     output = tmp_path / "prepared"
@@ -199,10 +212,12 @@ def test_cli_uses_provisional_preset_and_archives_exact_manifest_bytes(tmp_path,
     encoded = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
 
     def load(path, presets):
+        # 接收命令查询的配置路径和预设，记录所用预设并返回模拟配置。
         assert presets == ["course", "hotpotqa.provisional"]
         return {"preparation": settings, "data": {"split_dir": str(output), "manifest": str(archive)}}
 
     def prepare(path, **options):
+        # 接收目标路径和采样选项，记录参数并返回供命令打印的模拟清单。
         assert path == output
         assert options["seed"] == 42
         assert options["train_per_level"] == 100 and options["val_per_level"] == 50
@@ -220,6 +235,7 @@ def test_cli_uses_provisional_preset_and_archives_exact_manifest_bytes(tmp_path,
 
 @pytest.mark.parametrize("bad_options", [["--overwrite"], ["--train", "100"], ["--source", "course"]])
 def test_stratified_cli_rejects_incompatible_legacy_modes(monkeypatch, bad_options):
+    # 传入不兼容的历史模式选项，断言分层命令在取数前报告参数冲突。
     from scripts import prepare_hotpotqa as cli
 
     config = {
@@ -239,6 +255,7 @@ def test_stratified_cli_rejects_incompatible_legacy_modes(monkeypatch, bad_optio
 
 
 def test_rebuild_with_archived_ids_validates_before_publish(tmp_path, cached_source):
+    # 准备一个有旧题目档案的目标，检查不符的重建结果不会被发布为冻结数据。
     original = tmp_path / "original"
     ids = tmp_path / "ids.json"
     manifest = prepare_stratified_hotpotqa(original, ids_output=ids, **cached_source)
@@ -262,6 +279,7 @@ def test_rebuild_with_archived_ids_validates_before_publish(tmp_path, cached_sou
 
 
 def test_only_released_v2_accepts_the_exact_instruction_revision(tmp_path):
+    # 比较两份发布说明与未登记内容，断言仅锁定 v2 分区可接受说明修订。
     from repro.config import PROJECT_ROOT
     from repro.datasets.protocol import V2_REFERENCE, instruction_versions
 

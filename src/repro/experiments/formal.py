@@ -1,3 +1,4 @@
+# 编排基线和原方法的正式开发运行。每个种子单独产生选定技能，再保存验证结果供 C 离线分析。
 """Run member A's validation comparisons from one immutable in-memory plan."""
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ CONDITIONS = ("no_skill", "initial_skill", "original", "selected_val")
 def load_formal_configs(
     path: str | Path, overrides: list[str] | None = None, *, datasets: tuple[str, ...] = DATASETS,
 ) -> dict[str, dict[str, Any]]:
+    # 接收配置、可选覆盖项和数据集集合，验证正式开发设置与数据身份，返回各数据集的配置。
     """Require the agreed course sizes and reserve test inference for a later phase."""
     if not datasets or len(set(datasets)) != len(datasets) or set(datasets) - set(DATASETS):
         raise ValueError("Formal datasets must be distinct SearchQA/HotpotQA names")
@@ -50,6 +52,7 @@ def load_formal_configs(
 
 
 def validate_original_protocol(config: dict[str, Any]) -> None:
+    # 接收单份配置，核对三轮进化、种群及新候选数量、训练批量与原失败选择器，不符时抛出异常。
     """Keep the original optimizer identical across both dataset protocols."""
     evolution = config["evolution"]
     if (
@@ -67,12 +70,14 @@ def run_formal(
     path: str | Path = "config.yaml", overrides: list[str] | None = None, *,
     datasets: tuple[str, ...] = DATASETS, seeds: list[int] | None = None,
 ) -> Path:
+    # 接收配置、覆盖项、数据集和种子列表，完成预检并启动开发批次，返回批次目录。
     """Execute course comparisons and selected-skill validation for the requested datasets/seeds."""
     configs = load_formal_configs(path, overrides, datasets=datasets)
     return run_comparison_batch(configs, seeds=seeds)
 
 
 def _experiment_seeds(configs: dict[str, dict[str, Any]], seeds: list[int] | None) -> list[int]:
+    # 接收各数据集配置和可选种子列表，校验共同默认值及显式种子的合法性，返回有序种子。
     configured = [config["experiment"]["seed"] for config in configs.values()]
     if not configured or len(set(configured)) != 1:
         raise ValueError("Comparison datasets require the same configured experiment seed")
@@ -94,6 +99,7 @@ def run_comparison_batch(
     purpose: str = "member_a_formal_development_comparison",
     protocol: dict[str, Any] | None = None,
 ) -> Path:
+    # 接收已验证的配置、种子及批次说明，按数据集和种子执行开发比较与独立验证，返回批次目录。
     """Run an already validated plan using one service and isolated seed/condition outputs."""
     selected_seeds = _experiment_seeds(configs, seeds)
     datasets = tuple(configs)
@@ -135,6 +141,7 @@ def run_comparison_batch(
             for seed, dataset in ((seed, dataset) for seed in selected_seeds for dataset in datasets):
                 best_skill: Path | None = None
                 for condition in CONDITIONS:
+                    # 只有同一数据集和种子的进化成功保存技能后，才会做独立验证。
                     if condition == "selected_val" and best_skill is None:
                         result = {
                             "dataset": dataset, "seed": seed, "condition": condition, "status": "skipped",

@@ -1,3 +1,4 @@
+# 预检当前 HotpotQA 固定分层协议并编排正式开发。保持历史配置标识和来源，供 C 核对 300/150/1000 划分。
 """Validate the frozen 300/150/1000 HotpotQA protocol for development."""
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ _DIFFICULTIES = {
 def load_provisional_config(
     path: str | Path, overrides: list[str] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
+    # 接收配置路径和覆盖项，校验模型、正式分区、难度分布和抽样说明，返回配置与来源记录。
     """Verify fixed IDs, stratification, instruction provenance and disabled test inference."""
     config = load_config(path, overrides, presets=["course", "hotpotqa.provisional"])
     if config["experiment"]["profile"] != "custom" or config["experiment"]["allow_test"]:
@@ -56,6 +58,7 @@ def load_provisional_config(
         or manifest["seed"] != config["preparation"]["seed"]
     ):
         raise ValueError("HotpotQA sampling does not match the fixed stratified protocol")
+    # 分区清单中的难度声明还要用实际样本验证，防止只有总题数吻合。
     for split, expected in _DIFFICULTIES.items():
         examples = load_split(root, split, dataset="hotpotqa")
         counts = Counter(example.metadata.get("level") for example in examples)
@@ -78,6 +81,7 @@ def run_provisional(
     *,
     seeds: list[int] | None = None,
 ) -> Path:
+    # 接收配置路径、可选覆盖项和种子，组织只用训练和验证的正式 HotpotQA 开发，返回批次目录。
     """Run only validation comparisons; the 1000 held-out questions remain unqueried."""
     config, source = load_provisional_config(path, overrides)
     protocol = {

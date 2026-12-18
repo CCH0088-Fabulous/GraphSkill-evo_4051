@@ -1,3 +1,4 @@
+# 提供 A30 固定计划的预检或执行入口，生成用于 C 逐题复核的测试结果。
 """Execute or preflight a frozen fixed-50 same-environment review."""
 
 import argparse
@@ -8,6 +9,7 @@ from repro.experiments.same_environment import execute_plan, validate_plan
 
 
 def main() -> int:
+    # 读取计划路径和是否仅预检的标志，打印任务数量或执行状态，并返回对应的退出码。
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--preflight", action="store_true")

@@ -1,3 +1,4 @@
+# 将官方技能进化适配封装到单次可追溯运行中，统一记录运行状态和设备采样。
 """Run the adapted official optimizer inside a traceable experiment context."""
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ from repro.experiments.context import finish_run, prepare_run, verify_run_servic
 
 
 def run_evolution_experiment(config: dict[str, Any], *, offline: bool = False) -> Path:
+    # 接收实验配置和离线选项，建立运行上下文并调用进化适配，返回保存技能、预测和状态的目录。
     from repro.integration.graphskillevo import run_evolution
 
     if config["experiment"]["condition"] not in {"original", "improved", "ablation"}:

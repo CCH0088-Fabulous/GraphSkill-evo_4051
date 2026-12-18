@@ -1,3 +1,4 @@
+# 定义问答样本、模型生成和逐题预测的公共记录。数据准备、推理和评分都用这些字段对齐原始证据。
 """Shared records only; no data access, model calls, or scoring side effects."""
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ class QAExample:
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        # 把当前题目的标识、分区、问题、上下文、参考答案与元数据展开为字典。
         return asdict(self)
 
 
@@ -50,4 +52,5 @@ class Prediction:
     error: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
+        # 把当前预测的原始回答、抽取答案、分数和状态展开为可保存的字典。
         return asdict(self)

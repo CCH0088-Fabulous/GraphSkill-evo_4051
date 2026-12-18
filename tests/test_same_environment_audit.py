@@ -1,3 +1,4 @@
+# 验证按题配对、四格统计和按题重抽，检查账本的未知用量和历史复用边界。
 """Synthetic paired-statistic boundary tests, never model or research results."""
 
 import pytest
@@ -6,10 +7,12 @@ from repro.evaluation.same_environment import _ledger, paired_summary
 
 
 def _scores(seed, condition):
+    # 接收种子和比较条件，返回构造好的 50 道题评分，供配对与区间测试使用。
     return {f"q{i}": {"em": int(i < (30 if condition == "original" else 31)), "f1": 0.7} for i in range(50)}
 
 
 def test_exact_four_cells_and_question_cluster_interval():
+    # 计算一组已知配对样本，断言都对、得题、失题和都错的计数及按题区间正确。
     ids = [f"q{i}" for i in range(50)]
     runs = {
         (seed, condition): _scores(seed, condition)
@@ -33,6 +36,7 @@ def test_exact_four_cells_and_question_cluster_interval():
 
 
 def test_same_question_seeds_are_not_independent_bootstrap_units():
+    # 构造同一题在两个种子下相关的分数，检查重抽单位是题目而非分散的记录。
     ids = [f"q{i}" for i in range(50)]
     runs = {
         (seed, condition): {identifier: {"em": 0, "f1": 0} for identifier in ids}
@@ -47,6 +51,7 @@ def test_same_question_seeds_are_not_independent_bootstrap_units():
 
 @pytest.mark.parametrize("corruption", ["missing_seed", "foreign_id", "duplicate_ids", "nonbinary"])
 def test_bad_pairing_fails(corruption):
+    # 接收一种破坏配对的情形，断言缺题、错条件或无效分数会使统计失败。
     ids = [f"q{i}" for i in range(50)]
     runs = {
         (seed, condition): _scores(seed, condition)
@@ -66,6 +71,7 @@ def test_bad_pairing_fails(corruption):
 
 
 def test_ledger_unknown_usage_is_recorded_not_zeroed(monkeypatch, tmp_path):
+    # 接收临时目录和替换工具，构造有未知用量的账本，核对未知次数和已有计量分别保留。
     started = {
         "event": "call_started",
         "call_id": "call",
@@ -127,6 +133,7 @@ def test_ledger_unknown_usage_is_recorded_not_zeroed(monkeypatch, tmp_path):
 
 
 def test_explicit_reuse_authorization_cannot_override_hard_mismatch():
+    # 构造带授权但仍有硬性不一致的收据，断言审计不接受历史复用。
     from repro.evaluation.same_environment import _validate_reuse_receipt
 
     receipt = {

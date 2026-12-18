@@ -1,3 +1,4 @@
+# 检验正式开发批次的配置快照、按种子执行、选定技能复验和测试分区隔离。
 """Formal comparisons snapshot settings, preserve failures, and never infer on test."""
 
 import json
@@ -13,6 +14,7 @@ from repro.experiments import formal
 
 @pytest.mark.parametrize("failure", [False, True])
 def test_formal_batch_uses_snapshot_and_skips_selection_after_failure(tmp_path, monkeypatch, failure):
+    # 用临时目录和失败情形运行批次，检查保存配置与完整状态，确认失败后不会误评选定技能。
     configs = {
         name: load_config("config.yaml", presets=["course", f"{name}.course"])
         for name in formal.DATASETS
@@ -27,9 +29,11 @@ def test_formal_batch_uses_snapshot_and_skips_selection_after_failure(tmp_path, 
 
     @contextmanager
     def server(settings, directory):
+        # 接收模型设置和服务日志目录，提供该测试的模拟服务启动命令。
         yield ["fixture-server"]
 
     def execute(config, *, split="val", saved_skill=None):
+        # 接收运行配置、分区与技能，构造成功或失败的子运行，返回临时运行目录。
         assert split == "val" and not config["experiment"]["allow_test"]
         name = config["data"]["dataset"]
         condition = config["experiment"]["condition"]
@@ -62,6 +66,7 @@ def test_formal_batch_uses_snapshot_and_skips_selection_after_failure(tmp_path, 
 
 
 def test_formal_preflight_rejects_test_enabled_before_starting_server(monkeypatch):
+    # 把测试访问打开后尝试正式开发，断言在启动模型服务之前拒绝。
     config = load_config("config.yaml", presets=["course", "searchqa.course"])
     config["experiment"]["allow_test"] = True
     monkeypatch.setattr(formal, "load_config", lambda *args, **kwargs: deepcopy(config))
@@ -71,6 +76,7 @@ def test_formal_preflight_rejects_test_enabled_before_starting_server(monkeypatc
 
 @pytest.mark.parametrize("invalid", [None, "test_enabled", "wrong_size"])
 def test_searchqa_only_preflight_preserves_course_sizes_and_test_boundary(monkeypatch, invalid):
+    # 构造参数指定的正常或异常设置，验证 SearchQA 独立开发仍检查课程规模且关停测试访问。
     config = load_config("config.yaml", presets=["course", "searchqa.course"])
     manifest = {"dataset": "searchqa", "synthetic": False,
                 "splits": {name: {"count": n} for name, n in (("train", 100), ("val", 30), ("test", 50))}}
@@ -81,6 +87,7 @@ def test_searchqa_only_preflight_preserves_course_sizes_and_test_boundary(monkey
     requested = []
 
     def configuration(path, overrides, *, presets):
+        # 接收配置路径、覆盖与预设，返回可注入错误的模拟课程配置。
         requested.append(presets)
         return deepcopy(config)
 
@@ -96,6 +103,7 @@ def test_searchqa_only_preflight_preserves_course_sizes_and_test_boundary(monkey
 
 
 def test_searchqa_cli_dispatches_requested_seeds_without_hotpotqa(tmp_path, monkeypatch):
+    # 从命令行指定 SearchQA 和种子，核对只分派所请求的数据集与种子。
     from scripts import run_formal
 
     report = tmp_path / "report"
@@ -104,6 +112,7 @@ def test_searchqa_cli_dispatches_requested_seeds_without_hotpotqa(tmp_path, monk
     captured = []
 
     def run(path, overrides, *, datasets, seeds):
+        # 接收入口传来的实验配置和种子，记录实际分派参数并返回模拟批次位置。
         captured.append((path, overrides, datasets, seeds))
         return report
 
@@ -113,6 +122,7 @@ def test_searchqa_cli_dispatches_requested_seeds_without_hotpotqa(tmp_path, monk
 
 
 def test_searchqa_cli_rejects_mixed_protocols():
+    # 同时传入互斥的开发协议选项，断言 CLI 拒绝歧义。
     from scripts import run_formal
 
     with pytest.raises(SystemExit) as exc:

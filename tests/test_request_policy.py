@@ -1,3 +1,4 @@
+# 验证问答的截断计零与优化器的受限重试。用模拟响应核对原始内容、采样种子和请求账本。
 """Truncation and structural retries are explicit, metered and reproducible."""
 
 import json
@@ -17,6 +18,7 @@ from repro.integration.qa_adapter import execute_examples
 
 
 def client(store, respond):
+    # 接收运行存储和模拟响应函数，返回带预算账本及模拟 HTTP 传输的客户端。
     cfg = deepcopy(DEFAULTS["model"])
     cfg.update(temperature=0.6, top_p=1.0, top_k=50)
     return ChatClient(
@@ -29,6 +31,7 @@ def client(store, respond):
 
 
 def answer(reason, text="<answer>Paris</answer>"):
+    # 接收模型返回的结束原因与答复文字，返回含用量字段的模型接口响应样例。
     return httpx.Response(
         200,
         json={
@@ -39,9 +42,11 @@ def answer(reason, text="<answer>Paris</answer>"):
 
 
 def test_network_retry_preserves_payload_seed_and_logical_attempt(tmp_path):
+    # 模拟一次网络端失败与随后成功，检查重试保留同一请求参数与种子，并单独入账。
     seen = []
 
     def respond(request):
+        # 接收请求并保存请求体，第一次返回服务端故障，后续返回成功答复。
         seen.append(json.loads(request.content))
         return httpx.Response(503) if len(seen) == 1 else answer("stop")
 
@@ -58,11 +63,13 @@ def test_network_retry_preserves_payload_seed_and_logical_attempt(tmp_path):
 
 
 def test_optimizer_rejects_truncation_and_advances_reproducible_seed(tmp_path):
+    # 模拟优化器截断后重试，断言变更种子可复现且账本保留截断原件。
     sequences = []
     for repetition in range(2):
         seen = []
 
         def respond(request, seen=seen):
+            # 接收请求和本轮记录，把本次种子收进列表，构造首次截断和后续成功的优化器响应。
             seen.append(json.loads(request.content)["seed"])
             return answer("length" if len(seen) == 1 else "stop", text='{"new_skill":"fixture"}')
 
@@ -82,6 +89,7 @@ def test_optimizer_rejects_truncation_and_advances_reproducible_seed(tmp_path):
 
 
 def test_optimizer_truncation_cannot_bypass_attempt_bound(tmp_path):
+    # 模拟每次优化请求都截断，检查达到尝试上限即结束，所有用量照常计入。
     store = RunStore(tmp_path)
     chat = client(store, lambda request: answer("length"))
     bridge = OptimizerBridge(chat, store, seed_policy="optimizer_retry_v1")
@@ -93,6 +101,7 @@ def test_optimizer_truncation_cannot_bypass_attempt_bound(tmp_path):
 
 
 def test_truncated_qa_is_zero_even_if_partial_output_contains_correct_answer(tmp_path):
+    # 给问答适配器一个含正确答案的截断回复，断言计分答案为空、EM/F1 为零并保留原文。
     store = RunStore(tmp_path)
     chat = client(store, lambda request: answer("length"))
     example = QAExample("example", "searchqa", "train", "Which city?", "Paris is a city.", ("Paris",))
@@ -105,9 +114,11 @@ def test_truncated_qa_is_zero_even_if_partial_output_contains_correct_answer(tmp
 
 
 def test_each_optimizer_stage_starts_with_base_seed_then_retries_change_seed(tmp_path):
+    # 给两个算子阶段发送请求，核对每个阶段首次使用基础种子，后续尝试派生新种子。
     seen = []
 
     def respond(request):
+        # 接收算子请求，收集请求中的采样种子并返回成功答复。
         seen.append(json.loads(request.content)["seed"])
         return answer("stop")
 

@@ -1,3 +1,4 @@
+# 从固定版本的本地 HotpotQA 分片构造当前分层数据。训练与验证按难度从官方训练池互斥抽取，项目测试用官方开发池。
 """Build disjoint, difficulty-stratified HotpotQA splits from a pinned local cache."""
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ def select_stratified_ids(
     test_count: int,
     seed: int,
 ) -> dict[str, list[str]]:
+    # 接收训练题的难度索引、开发题标识、每层规模和种子，返回互斥的训练、验证、测试标识列表。
     """Select from IDs and difficulty alone, independently of input order or answers."""
     for value in (train_per_level, val_per_level, test_count, seed):
         if isinstance(value, bool) or not isinstance(value, int) or value < 0:
@@ -39,7 +41,9 @@ def select_stratified_ids(
         raise ValueError("Training records must use original easy, medium, or hard difficulty labels")
 
     def ranked(ids: Sequence[str], role: str, level: str = "") -> list[str]:
+        # 接收标识列表、抽样用途和难度层，返回由种子与内容决定的确定性排序。
         def rank(identity: str) -> tuple[bytes, str]:
+            # 接收一个原始标识，结合种子、用途和难度生成摘要，再用该标识作并列时的排序键。
             key = json.dumps([SAMPLER, seed, role, level, identity], separators=(",", ":"))
             return hashlib.sha256(key.encode("utf-8")).digest(), identity
 
@@ -61,6 +65,7 @@ def select_stratified_ids(
 
 
 def _cached_sources(cache_dir: Path, revision: str) -> tuple[dict[str, list[Path]], dict[str, Any]]:
+    # 接收缓存根目录和固定版本，检查分片编号与下载收据，返回分区路径及对应收据。
     if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("A full pinned Hugging Face dataset revision is required")
     root = cache_dir / "hotpotqa--hotpot_qa" / revision
@@ -96,6 +101,7 @@ def _cached_sources(cache_dir: Path, revision: str) -> tuple[dict[str, list[Path
 
 
 def _index(paths: list[Path], *, difficulty: bool) -> dict[str, str]:
+    # 接收原始 Parquet 分片与是否需要难度的标志，只读所需列，返回原始题目标识与难度索引。
     import pyarrow.parquet as parquet
 
     result = {}
@@ -113,6 +119,7 @@ def _index(paths: list[Path], *, difficulty: bool) -> dict[str, str]:
 
 
 def _materialize(paths: list[Path], ids: dict[str, list[str]]) -> dict[str, list[QAExample]]:
+    # 接收原始分片和按分区列出的入选标识，找齐对应题目并按指定顺序返回标准样本。
     wanted = {identity: split for split, identities in ids.items() for identity in identities}
     examples: dict[str, QAExample] = {}
     for path in paths:
@@ -126,6 +133,7 @@ def _materialize(paths: list[Path], ids: dict[str, list[str]]) -> dict[str, list
 
 
 def _export_ids(manifest: dict[str, Any], target: Path | None) -> None:
+    # 接收冻结清单和可选输出路径，导出各分区的原始题目标识，已有目标时验证内容一致。
     if target is None:
         return
     data = {f"{split}_ids": manifest["splits"][split]["ids"] for split in SPLITS}
@@ -152,6 +160,8 @@ def prepare_stratified_hotpotqa(
     ids_output: str | Path | None = None,
     reference: Path | None = None,
 ) -> dict[str, Any]:
+    # 接收输出位置、原始数据缓存、版本、说明和抽样参数，复用或构造经校验的固定分区。
+    # 返回冻结数据清单，并在指定时导出题目标识原件。
     """Prepare the provisional professor protocol without replacing prior splits or downloading."""
     output = Path(output_dir)
     ids_target = Path(ids_output) if ids_output is not None else None
@@ -185,6 +195,7 @@ def prepare_stratified_hotpotqa(
     }
     sizes = {"train": 3 * train_per_level, "val": 3 * val_per_level, "test": test_count}
     manifest_path = output / "split_manifest.json"
+    # 已有准备结果先核对版本、抽样协议和规模，再决定能否原样复用。
     if manifest_path.exists():
         manifest = verify_manifest(output)
         if (
@@ -200,6 +211,7 @@ def prepare_stratified_hotpotqa(
         return manifest
     if ids_target is not None and ids_target.exists() and not (reference and reference.is_file()):
         raise FileExistsError(f"ID archive exists without its prepared split manifest: {ids_target}")
+    # 先在只含标识和难度的索引上抽样，再读取入选题目的完整上下文与参考答案。
     training = _index(paths["train"], difficulty=True)
     development = _index(paths["test"], difficulty=False)
     ids = select_stratified_ids(

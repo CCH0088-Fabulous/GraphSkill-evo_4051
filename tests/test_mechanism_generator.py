@@ -1,3 +1,4 @@
+# 检查机制证据生成器对上游身份、固定开发题、原始上下文、父子图和失败原子发布的要求。
 """Exercise the published generator entry point and its prediction checks."""
 
 import hashlib
@@ -16,6 +17,7 @@ from repro.evaluation import development_audit as audit
 
 
 def test_generator_help():
+    # 运行生成器的帮助命令，检查入口可加载并公开必要参数。
     root = Path(__file__).resolve().parents[1]
     script = root / "outputs/exploration/summary/mechanism-analysis/generate.py"
     run = subprocess.run([sys.executable, str(script), "--help"], cwd=root,
@@ -25,6 +27,7 @@ def test_generator_help():
 
 
 def test_generator_rejects_shadowed_graph_skill(monkeypatch, tmp_path):
+    # 通过替身注入不同位置的上游模块，确认生成器拒绝使用非锁定来源。
     root = Path(__file__).resolve().parents[1]
     script = root / "outputs/exploration/summary/mechanism-analysis/generate.py"
     pinned = runpy.run_path(str(script))["pinned_graph_skill"]
@@ -37,6 +40,7 @@ def test_generator_rejects_shadowed_graph_skill(monkeypatch, tmp_path):
 
 @pytest.fixture
 def validation_inputs():
+    # 构造已固定的开发验证预测、样本和清单，供评分审计测试使用。
     validation = {
         f"val-{index}": QAExample(
             f"val-{index}", "searchqa", "val",
@@ -87,6 +91,7 @@ def validation_inputs():
 def test_validation_rejects_a_duplicate_even_with_the_expected_row_count(
     validation_inputs,
 ):
+    # 接收验证样本夹具，制造行数不变但题目重复的记录，断言审计拒绝。
     rows, manifest, examples, config = validation_inputs
     rows[-1] = deepcopy(rows[0])
     with pytest.raises(ValueError):
@@ -94,6 +99,7 @@ def test_validation_rejects_a_duplicate_even_with_the_expected_row_count(
 
 
 def test_development_validation_rejects_a_heldout_record(validation_inputs):
+    # 将夹具中一条记录改到留出测试分区，断言开发审计拒绝。
     rows, manifest, examples, config = validation_inputs
     example = examples["test"]["heldout"]
     rows[0].update(
@@ -108,6 +114,7 @@ def test_development_validation_rejects_a_heldout_record(validation_inputs):
 def test_failed_or_truncated_empty_answers_keep_zero_scores(
     validation_inputs, invalid_output,
 ):
+    # 接收验证夹具和失败情形，核对空参考也不会给请求失败或截断的预测加分。
     rows, manifest, examples, config = validation_inputs
     example = examples["val"]["val-0"]
     examples["val"]["val-0"] = QAExample(
@@ -132,6 +139,7 @@ def test_failed_or_truncated_empty_answers_keep_zero_scores(
 
 @pytest.mark.parametrize("split", ["train", "val"])
 def test_external_context_must_match_every_original_run(tmp_path, split):
+    # 以临时数据替换一个分区，验证上下文指纹须同时和每份原始运行一致。
     root = Path(__file__).resolve().parents[1]
     generator = runpy.run_path(str(root / "outputs/exploration/summary/mechanism-analysis/generate.py"))
     rows = {"id": "q", "question": "Q", "answers": ["A"], "context": "original"}
@@ -165,6 +173,7 @@ def test_external_context_must_match_every_original_run(tmp_path, split):
 
 @pytest.mark.parametrize("missing", ["parent", "child"])
 def test_case_requires_both_graphs_from_the_selected_operation(tmp_path, missing):
+    # 接收临时运行位置和待缺失的图类型，验证缺父图或子图都会中止案例生成。
     root = Path(__file__).resolve().parents[1]
     generator = runpy.run_path(str(root / "outputs/exploration/summary/mechanism-analysis/generate.py"))
     op = {"child_id": "chosen-child", "selected_parents": [{"id": "chosen-parent"}]}
@@ -184,6 +193,7 @@ def test_case_requires_both_graphs_from_the_selected_operation(tmp_path, missing
 
 @pytest.mark.parametrize("prepared", [False, True])
 def test_mechanism_failure_does_not_publish_and_same_name_can_retry(tmp_path, monkeypatch, prepared):
+    # 模拟临时输出生成失败，断言发布目录不残留半成品，并能在修复后用同一名称重试。
     root = Path(__file__).resolve().parents[1]
     script = root / "outputs/exploration/summary/mechanism-analysis/generate.py"
     main = runpy.run_path(str(script))["main"]
@@ -196,6 +206,7 @@ def test_mechanism_failure_does_not_publish_and_same_name_can_retry(tmp_path, mo
     skill = tmp_path / "child.md"
 
     def build(stage, _data_root):
+        # 接收临时输出与数据位置，作为替身生成器复现失败或成功发布场景。
         (stage / "failure-pool.json").write_bytes(b"[]")
         (stage / "child.md").write_bytes(skill.read_bytes())
         return {"cases": 1}

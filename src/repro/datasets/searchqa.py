@@ -1,3 +1,4 @@
+# 按锁定上游的题目标识与分区准备 SearchQA。取回原始搜索片段和参考答案后，统一成评分使用的问答格式。
 """Materialize SearchQA from official GraphSkillEvo ID manifests."""
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ HF_DATASET = "lucadiliello/searchqa"
 
 
 def _answer_list(raw: Any) -> tuple[str, ...]:
+    # 接收来源答案字段，处理字符串、字符串列表或封装字典，返回参考答案元组。
     if isinstance(raw, dict):
         raw = raw.get("text", raw.get("answers"))
     if isinstance(raw, str):
@@ -26,6 +28,7 @@ def _answer_list(raw: Any) -> tuple[str, ...]:
 
 
 def _search_context(record: Mapping[str, Any]) -> str:
+    # 接收来源题目，将原有上下文或搜索片段整理成按原顺序拼接的字符串。
     context = record.get("context")
     if isinstance(context, str):
         return context
@@ -48,6 +51,7 @@ def _search_context(record: Mapping[str, Any]) -> str:
 
 
 def searchqa_example(record: dict[str, Any], split: str) -> QAExample:
+    # 接收原始题记录与目标分区，返回保留原题目标识、片段和参考答案的标准样本。
     identity = record.get("key", record.get("id"))
     if not isinstance(identity, str) or not identity:
         raise ValueError("SearchQA source record requires a non-empty key or id")
@@ -68,6 +72,7 @@ def searchqa_example(record: dict[str, Any], split: str) -> QAExample:
 
 
 def _manifest_ids(manifest_dir: Path) -> dict[str, list[str]]:
+    # 接收上游清单目录，读取三套题目标识，校验重复或重叠后按分区返回。
     by_split = {}
     seen: set[str] = set()
     for split in SPLITS:
@@ -86,6 +91,7 @@ def _manifest_ids(manifest_dir: Path) -> dict[str, list[str]]:
 
 
 def _local_records(raw_path: Path) -> Iterable[dict[str, Any]]:
+    # 接收原始文件或目录，按确定顺序逐条产出题目记录，跳过下载元数据。
     if raw_path.is_file():
         yield from iter_records(raw_path)
         return
@@ -98,6 +104,7 @@ def _local_records(raw_path: Path) -> Iterable[dict[str, Any]]:
 
 
 def _hf_records(revision: str) -> Iterable[dict[str, Any]]:
+    # 接收 Hugging Face 数据集版本，流式读取各来源分区，逐条产出原始记录。
     try:
         from datasets import get_dataset_split_names, load_dataset
     except ImportError as exc:
@@ -119,6 +126,8 @@ def prepare_searchqa(
     course_limits: bool = True,
     overwrite: bool = False,
 ) -> dict[str, Any]:
+    # 接收上游固定标识清单、可选来源与输出和抽取设置，按上游边界找齐题目并写出标准化分区。
+    # 返回含固定标识、来源和每个分区字节摘要的清单。
     """Select fixed IDs first, then find those records locally or in the HF dataset.
 
     Passing raw_path=None explicitly opts into dataset download. No model is loaded.
@@ -133,6 +142,7 @@ def prepare_searchqa(
     identities = _manifest_ids(manifest_root)
     if set(sizes).difference(SPLITS):
         raise ValueError("Subset sizes accept only train, val, and test keys")
+    # 先确定每个标识应落在哪个分区，再从原始数据找相应记录，保持上游分区边界。
     wanted: dict[str, str] = {}
     for split in SPLITS:
         count = sizes.get(split, 0)
@@ -144,6 +154,7 @@ def prepare_searchqa(
             raise ValueError(f"{split}: requested size exceeds the course profile")
 
         def rank(identity: str, partition: str = split) -> tuple[str, str]:
+            # 接收原始标识及分区，返回该题在固定种子下的排序摘要和标识。
             key = f"{seed}\0searchqa\0{partition}\0{identity}".encode()
             return hashlib.sha256(key).hexdigest(), identity
 
@@ -221,6 +232,7 @@ def prepare_searchqa(
 
 
 def official_split_payload(split_dir: str | Path, output_dir: str | Path) -> None:
+    # 接收已冻结分区的目录和目标目录，把同一批样本导出为上游代码可读取的结构。
     """Export normalized records to the unmodified upstream directory layout."""
     from repro.datasets.io import load_split
 

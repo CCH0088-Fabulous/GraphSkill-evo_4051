@@ -1,3 +1,4 @@
+# 提供正式开发、分层 HotpotQA、冻结测试与续跑的命令行入口。不同分支的配置权限随实验阶段而定。
 """Dispatch member A's development comparisons or frozen held-out evaluation."""
 
 import argparse
@@ -9,6 +10,7 @@ from repro.experiments.provisional import run_provisional
 
 
 def main(argv: list[str] | None = None) -> int:
+    # 接收可选参数列表，按实验阶段分派开发、测试或续跑，依据最终批次状态返回退出码。
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config")
     parser.add_argument("--dataset", choices=DATASETS, help="Run course development for one dataset only")
@@ -29,6 +31,7 @@ def main(argv: list[str] | None = None) -> int:
         "--seeds", nargs="+", type=int, help="Distinct experiment seeds for the selected dataset/protocol",
     )
     args = parser.parse_args(argv)
+    # 续跑和首次冻结测试各自从已登记的资料取设置，命令行覆盖仅用于允许配置的开发入口。
     if args.resume_heldout:
         if (
             args.test_from_batch or args.config or args.set

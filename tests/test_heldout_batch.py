@@ -1,3 +1,4 @@
+# 测试冻结测试在三个种子上评固定技能、保留验证证据，以及安全续跑所需的输入一致性。
 """Frozen held-out evaluation accepts completed evidence and never invokes optimization."""
 
 import json
@@ -15,11 +16,13 @@ from repro.experiments import heldout
 
 
 def _json(path, value):
+    # 接收路径和可序列化数据，创建父目录后写入测试用的 JSON 文件。
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value), encoding="utf-8")
 
 
 def _development(tmp_path, monkeypatch, dataset="hotpotqa"):
+    # 接收临时目录、替换工具与数据集名，构造固定开发记录和模型、技能、分区证据供留出测试读取。
     batch = tmp_path / "development"
     batch.mkdir()
     runtime = tmp_path / "runtime.py"
@@ -90,6 +93,7 @@ def _development(tmp_path, monkeypatch, dataset="hotpotqa"):
 
 @pytest.mark.parametrize("dataset", ["hotpotqa", "searchqa"])
 def test_preflight_freezes_all_seeds_without_exposing_test_to_optimization(tmp_path, monkeypatch, dataset):
+    # 构造完整开发批次，检查三个种子都能被冻结并且测试题只在独立评估阶段使用。
     batch = _development(tmp_path, monkeypatch, dataset)
     plan = heldout.load_heldout_plan(batch)
     assert tuple(map(int, plan["configs"])) == heldout.SEEDS
@@ -105,6 +109,7 @@ def test_preflight_freezes_all_seeds_without_exposing_test_to_optimization(tmp_p
 )
 @pytest.mark.parametrize("dataset", ["hotpotqa", "searchqa"])
 def test_preflight_rejects_changed_or_incomplete_evidence(tmp_path, monkeypatch, change, dataset):
+    # 修改参数指定的一项证据，断言冻结前检查拒绝缺失或被改动的来源。
     batch = _development(tmp_path, monkeypatch, dataset)
     summary = json.loads((batch / "summary.json").read_text())
     if change == "incomplete":
@@ -141,6 +146,7 @@ def test_preflight_rejects_changed_or_incomplete_evidence(tmp_path, monkeypatch,
 
 
 def test_code_edits_after_development_do_not_block_preflight(tmp_path, monkeypatch):
+    # 模拟开发后代码状态变化，检查冻结开发证据按其规则独立核验。
     batch = _development(tmp_path, monkeypatch)
     (tmp_path / "runtime.py").write_bytes(b"edited after development\n")
     assert heldout.load_heldout_plan(batch)["data_manifest"]["splits"]["test"]["count"] == 1000
@@ -151,6 +157,7 @@ def test_code_edits_after_development_do_not_block_preflight(tmp_path, monkeypat
 def test_run_uses_one_server_test_only_frozen_skills_and_stops_after_failure(
     tmp_path, monkeypatch, state, dataset,
 ):
+    # 用替身服务执行冻结计划，检查只跑登记技能，发生故障后如实停止并记状态。
     batch = _development(tmp_path, monkeypatch, dataset)
     monkeypatch.setattr(heldout, "environment_snapshot", lambda **kwargs: {})
     monkeypatch.setattr(heldout, "source_snapshot", lambda: {})
@@ -158,11 +165,13 @@ def test_run_uses_one_server_test_only_frozen_skills_and_stops_after_failure(
 
     @contextmanager
     def server(settings, directory):
+        # 接收模型与服务目录，记录生命周期并提供模拟服务命令。
         server_calls.append("started")
         yield ["fixture-server"]
         server_calls.append("stopped")
 
     def evaluate(config, *, split, saved_skill):
+        # 接收任务配置、测试分区和已冻结技能，记录调用并生成模拟评估结果。
         assert split == "test" and config["experiment"]["allow_test"]
         assert "frozen/data" in config["data"]["split_dir"].replace("\\", "/")
         assert Path(config["data"]["manifest"]).is_file()
@@ -204,11 +213,14 @@ def test_run_uses_one_server_test_only_frozen_skills_and_stops_after_failure(
 
 
 def _fixture_runtime(monkeypatch, calls, *, fail_at=None):
+    # 接收替换工具、调用收集列表和可选失败位置，挂接服务与评估替身。
     @contextmanager
     def server(settings, directory):
+        # 接收本次模型设置和服务目录，提供测试续跑时使用的模拟服务上下文。
         yield ["fixture-server"]
 
     def evaluate(config, *, split, saved_skill):
+        # 接收任务配置、分区和技能，记录续跑调用并写入模拟子运行结果，在指定位置模拟失败。
         key = (config["experiment"]["seed"], config["experiment"]["condition"])
         calls.append(key)
         if key == fail_at:
@@ -227,6 +239,7 @@ def _fixture_runtime(monkeypatch, calls, *, fail_at=None):
 
 @pytest.mark.parametrize("dataset", ["hotpotqa", "searchqa"])
 def test_resume_keeps_finished_subruns_and_reruns_only_the_rest(tmp_path, monkeypatch, dataset):
+    # 构造中断的批次，验证续跑跳过已结束子任务，并为剩余任务保留新的输出。
     batch = _development(tmp_path, monkeypatch, dataset)
     monkeypatch.setattr(heldout, "environment_snapshot", lambda **kwargs: {})
     monkeypatch.setattr(heldout, "source_snapshot", lambda: {})
@@ -251,6 +264,7 @@ def test_resume_keeps_finished_subruns_and_reruns_only_the_rest(tmp_path, monkey
 
 
 def test_resume_rejects_changed_frozen_inputs(tmp_path, monkeypatch):
+    # 改动中断批次的一份冻结输入，检查续跑会发现指纹变化并拒绝。
     batch = _development(tmp_path, monkeypatch)
     monkeypatch.setattr(heldout, "environment_snapshot", lambda **kwargs: {})
     monkeypatch.setattr(heldout, "source_snapshot", lambda: {})
@@ -265,6 +279,7 @@ def test_resume_rejects_changed_frozen_inputs(tmp_path, monkeypatch):
                                        ["--config", "other.yaml"], ["--provisional-hotpotqa"],
                                        ["--dataset", "searchqa"]])
 def test_test_cli_rejects_reconfiguration_or_seed_selection(arguments):
+    # 传入参数化的测试或续跑选项，核对这些命令拒绝重新配置或重选种子。
     from scripts.run_formal import main
 
     with pytest.raises(SystemExit) as error:

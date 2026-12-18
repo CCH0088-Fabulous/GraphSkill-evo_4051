@@ -1,3 +1,4 @@
+# 从随仓库发布的固定逐题分数和账本复算报告表 4 与表 5。脚本运行时只读已有证据，适合面试现场演示。
 """Recompute the report's paired A30 results and token costs from published scores."""
 import csv
 import hashlib
@@ -22,6 +23,7 @@ DIGESTS = {
 
 
 def verified_text(path):
+    # 接收发布输入路径，核对支持的文件名与内容指纹，返回 UTF-8 文本。
     # 先核验发布时的原始字节摘要，再解码；文本解析不能替代文件身份校验。
     content = path.read_bytes()
     if hashlib.sha256(content).hexdigest() != DIGESTS[path.name]:
@@ -30,11 +32,13 @@ def verified_text(path):
 
 
 def read_csv(path):
+    # 接收发布 CSV 路径，在校验原始字节后返回由列名索引的逐行字典。
     # StringIO 将已校验的文本作为文件读取；DictReader 产出“列名 -> 字符串”的字典。
     return list(csv.DictReader(io.StringIO(verified_text(path), newline="")))
 
 
 def count(row, field):
+    # 接收账本行和字段名，把字段转成非负整数并返回，非法计数会报错。
     value = int(row[field])
     if value < 0:
         raise ValueError(f"Negative {field} for seed {row['seed']}")
@@ -42,6 +46,7 @@ def count(row, field):
 
 
 def main():
+    # 从固定发布目录读取冻结计划、逐题分数和两类账本，在终端打印指标区间和调用成本。
     # 读取实验前冻结的题目 ID 和 bootstrap 设置；这里只复算旧分数，不调用模型。
     protocol = json.loads(verified_text(BATCH / "protocol-freeze.json"))
     # runs[(seed, condition)][question_id] = {"em": 浮点数, "f1": 浮点数}。

@@ -1,3 +1,4 @@
+# 提供 SearchQA 固定分区的准备入口。可读本地原件，也可按配置取得指定版本的数据。
 """Prepare fixed SearchQA IDs from local data or the official public HF source."""
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from repro.datasets.searchqa import prepare_searchqa
 
 
 def main() -> None:
+    # 解析数据来源、上游标识清单、输出和抽样选项，执行准备并把结果清单打印到终端。
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default="config.yaml", help="Shared preparation settings")
     parser.add_argument(

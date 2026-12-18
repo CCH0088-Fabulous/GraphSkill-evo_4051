@@ -1,3 +1,4 @@
+# 冻结并核验实验实际使用的题目清单。清单固定分区、题目顺序、来源和文件指纹，供独立复算与检查数据边界。
 """Freeze reproducible subset IDs while preserving supplied partition boundaries."""
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ COURSE_LIMITS = {"train": 100, "val": 30, "test": 50}
 
 
 def file_sha256(path: str | Path) -> str:
+    # 接收文件路径，分块读取文件内容，返回十六进制 SHA-256。
     digest = hashlib.sha256()
     with Path(path).open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
@@ -24,6 +26,7 @@ def file_sha256(path: str | Path) -> str:
 
 
 def validate_partitions(by_split: Mapping[str, Sequence[QAExample]], *, dataset: str) -> None:
+    # 接收各分区的样本及预期数据集。通过时直接返回，遇到错分区、重复或重叠标识则抛出异常。
     unknown = set(by_split).difference(SPLITS)
     if unknown:
         raise ValueError(f"Unknown partitions: {sorted(unknown)}")
@@ -41,6 +44,7 @@ def validate_partitions(by_split: Mapping[str, Sequence[QAExample]], *, dataset:
 
 
 def select_fixed_ids(examples: Sequence[QAExample], count: int, *, seed: int = 42) -> list[QAExample]:
+    # 接收同一分区的样本、所需条数和种子，按可复现规则返回选中的题目。
     """Hash ranking is independent of source ordering and Python random versions."""
     if isinstance(count, bool) or not isinstance(count, int) or count < 0:
         raise ValueError("Subset size must be a non-negative integer")
@@ -51,6 +55,7 @@ def select_fixed_ids(examples: Sequence[QAExample], count: int, *, seed: int = 4
 
     # 按种子、数据集、分区和已有 ID 的 SHA-256 排名选取；不生成新 ID，也不依赖原始行顺序。
     def rank(example: QAExample) -> tuple[str, str]:
+        # 接收一个样本，返回种子、数据集、分区与题目标识的联合摘要，以及用于打破并列的标识。
         key = f"{seed}\0{example.dataset}\0{example.split}\0{example.id}".encode()
         # ID 作为摘要相同情况下的第二排序键，使最终顺序仍确定。
         return hashlib.sha256(key).hexdigest(), example.id
@@ -69,6 +74,8 @@ def freeze_splits(
     source: Mapping[str, Any] | None = None,
     overwrite: bool = False,
 ) -> dict[str, Any]:
+    # 接收数据集、原分区样本、目标条数、目录与来源设置，选择并保存固定的标准题目。
+    # 返回包含顺序、条数和文件指纹的分区清单。
     """Write normalized JSONL and an immutable-by-default manifest of fixed IDs."""
     validate_partitions(by_split, dataset=dataset)
     if set(sizes).difference(SPLITS):
@@ -119,6 +126,7 @@ def freeze_splits(
 
 
 def verify_manifest(split_dir: str | Path) -> dict[str, Any]:
+    # 接收准备好的分区目录，核对文件字节、题目顺序、计数和互斥，返回核验通过的清单。
     """Verify file bytes, exact ID order, schema, and split isolation."""
     from repro.datasets.io import load_split
 
@@ -144,6 +152,7 @@ def verify_manifest(split_dir: str | Path) -> dict[str, Any]:
 
 
 def verify_manifest_reference(manifest: dict[str, Any], reference_path: str | Path) -> None:
+    # 接收当前分区清单与发布清单路径，比较数据身份，仅兼容已核实的上游清单迁移与换行差异。
     """Compare fixed data identities while allowing a relocated source checkout."""
     reference = json.loads(Path(reference_path).read_text(encoding="utf-8"))
     # 只调整副本中的可迁移信息；最终仍完整比较固定 ID、分区、来源版本和来源摘要。

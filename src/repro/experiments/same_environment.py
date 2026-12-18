@@ -1,3 +1,4 @@
+# 预检并执行固定 50 题的对照计划。执行前确认题目、模型和技能身份，运行时仅评估登记的冻结技能。
 """Run only preregistered frozen SearchQA same-environment evaluations."""
 
 from __future__ import annotations
@@ -24,20 +25,24 @@ _IDENTITY_FIELDS = ("fingerprint_sha256", "precision", "attention_implementation
 
 
 def _read(path: Path) -> Any:
+    # 接收 JSON 路径，读出并返回解析后的记录。
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _require(condition: bool, message: str) -> None:
+    # 接收检查结果及错误说明，失败时抛出异常，通过时直接结束。
     if not condition:
         raise ValueError(message)
 
 
 def _path(value: str, batch: Path) -> Path:
+    # 接收记录路径和批次根目录，相对路径以批次目录为基准，返回解析后的绝对路径。
     path = Path(value)
     return (path if path.is_absolute() else batch / path).resolve()
 
 
 def _verify_files(plan: dict, batch: Path) -> None:
+    # 接收冻结计划与批次目录，逐一核验冻结副本、来源文件和各自的指纹，无返回值。
     frozen = plan["files_sha256"]
     _require(bool(frozen), "A nonempty frozen-file checksum map is required")
     for relative, checksum in frozen.items():
@@ -54,6 +59,7 @@ def _verify_files(plan: dict, batch: Path) -> None:
 
 
 def capture_hardware(query: str) -> dict:
+    # 接收 GPU 查询字段，采集 nvidia-smi 输出及运行映射，返回本次可核对的设备信息。
     """Capture static device/driver configuration, excluding utilization."""
     completed = subprocess.run(
         ["nvidia-smi", f"--query-gpu={query}", "--format=csv,noheader,nounits"],
@@ -66,6 +72,7 @@ def capture_hardware(query: str) -> dict:
 
 
 def _verify_runtime(plan: dict) -> None:
+    # 接收冻结计划，核对当前设备环境和软件版本，失败时抛出异常。
     expected = plan["hardware_snapshot"]
     _require(capture_hardware(expected["query"]) == expected, "GPU configuration changed since preflight")
     _require(environment_snapshot(offline=False) == plan["software_snapshot"],
@@ -79,6 +86,8 @@ def _verify_runtime(plan: dict) -> None:
 
 
 def validate_plan(plan_path: Path) -> dict:
+    # 接收计划文件路径，核验冻结输入、应评估的方法和种子及当前模型身份。
+    # 校验通过返回计划，预检本身只读本机的已有设置和证据。
     """Check existing files and model identity; never start a model service."""
     plan_path = Path(plan_path).resolve()
     batch = plan_path.parent
@@ -92,6 +101,7 @@ def validate_plan(plan_path: Path) -> dict:
     expected = {(seed, condition) for seed in (1, 2) for condition in ("original", "improved")}
     actual = {(job["seed"], job["condition"]) for job in jobs}
     _require(len(actual) == len(jobs), "Duplicate new evaluation jobs")
+    # 复用模式要求两份改进结果都有记录，新增任务只评两个种子的原方法。
     if reused:
         _require(len(reused) == 2, "Reuse must cover both preregistered combined runs")
         reused_keys = {(item["seed"], item["condition"]) for item in reused}
@@ -165,6 +175,7 @@ def validate_plan(plan_path: Path) -> dict:
 
 
 def _save(path: Path, value: Any) -> None:
+    # 接收目标路径和可序列化数据，先写临时 JSON 再替换目标，避免读到半写入的状态。
     temporary = path.with_suffix(path.suffix + ".pending")
     with temporary.open("w", encoding="utf-8") as stream:
         json.dump(value, stream, ensure_ascii=False, indent=2, allow_nan=False)
@@ -173,12 +184,14 @@ def _save(path: Path, value: Any) -> None:
 
 
 def _event(batch: Path, event: str, **details: Any) -> None:
+    # 接收批次目录、事件名和附加信息，向事件文件补写一行带时间戳的记录。
     record = {"timestamp": datetime.now(UTC).isoformat(), "event": event, **details}
     with (batch / "events.jsonl").open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
 
 
 def _verify_result(path: Path, job: dict, plan: dict) -> dict:
+    # 接收一次运行路径、任务和计划，检查固定题、技能、模型和重试边界，返回验证后的摘要。
     summary = _read(path / "run_summary.json")
     _require(summary["status"] in {"completed", "completed_with_errors"}, "QA evaluation did not finish")
     _require(summary["n"] == 50 and summary["dataset"] == "searchqa" and summary["split"] == "test",
@@ -198,12 +211,14 @@ def _verify_result(path: Path, job: dict, plan: dict) -> dict:
     manifest = _read(path / "data_manifest.json")
     _require(manifest["splits"]["test"]["ids"] == plan["test_ids"], "Evaluated test IDs changed")
     calls = summary["usage"]["calls"]
+    # 对单任务核查总调用下限及含重试的上限，区分 50 道题与可能更多的请求。
     maximum = 50 * (job["config"]["model"]["max_retries"] + 1)
     _require(50 <= calls <= maximum, "Metered QA calls exceed the explicit per-question retry bound")
     return summary
 
 
 def execute_plan(plan_path: Path) -> Path:
+    # 接收冻结计划路径，使用一份模型服务按任务评估并记录停止及失败状态，返回批次目录。
     """Run two original jobs or all four jobs; failures never trigger another run."""
     plan_path = Path(plan_path).resolve()
     batch = plan_path.parent

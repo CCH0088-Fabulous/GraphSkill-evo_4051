@@ -1,3 +1,5 @@
+# 审计固定 50 题的原方法与改进方法对照。检查冻结资料、逐题预测、请求与账本，然后生成配对结果和成本表。
+# 评分源码按原始字节核验，复核历史批次需使用与该批次匹配的源码版本。
 """Audit a frozen original/combined fixed-subset recheck without model requests."""
 
 from __future__ import annotations
@@ -28,16 +30,19 @@ _MODEL_FIELDS = ("fingerprint_sha256", "precision", "attention_implementation", 
 
 
 def _require(condition, message):
+    # 接收校验条件和错误说明。条件失败就抛出异常，条件成立则直接返回。
     if not condition:
         raise ValueError(message)
 
 
 def _hash(path):
+    # 接收文件路径，按文件原始字节计算并返回 SHA-256 指纹。
     with Path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def _read(path, evidence):
+    # 接收 JSON 路径与证据索引，记录该文件的指纹，返回解析后的数据。
     path = Path(path).resolve()
     checksum = _hash(path)
     _require(str(path) not in evidence or evidence[str(path)] == checksum, f"Source changed: {path}")
@@ -46,6 +51,7 @@ def _read(path, evidence):
 
 
 def _rows(path, evidence):
+    # 接收 JSONL 路径与证据索引，记录文件指纹，返回所有非空行的记录列表。
     path = Path(path).resolve()
     checksum = _hash(path)
     _require(str(path) not in evidence or evidence[str(path)] == checksum, f"Source changed: {path}")
@@ -54,10 +60,12 @@ def _rows(path, evidence):
 
 
 def _close(left, right, message):
+    # 接收两个数值和错误说明，以容差比较两数，超出容差时抛出异常。
     _require(math.isclose(left, right, abs_tol=1e-10), message)
 
 
 def _percentile(values, fraction):
+    # 接收样本值和分位比例，排序后用相邻样本线性插值，返回该分位值。
     ordered = sorted(values)
     # 分位点落在相邻下标之间时，用两侧样本值做线性插值。
     index = (len(ordered) - 1) * fraction
@@ -66,6 +74,8 @@ def _percentile(values, fraction):
 
 
 def paired_summary(runs, identifiers, *, resamples=5000, random_seed=4051):
+    # 接收按种子、条件和题目索引的分数与 50 个冻结题目，另可指定重抽次数和种子。
+    # 返回逐种子及平均主表、逐题配对行，以及按题重抽得到的 EM 差值区间。
     """Join actual predictions on seed/ID; bootstrap unique questions with both seeds."""
     # runs[(seed, condition)][question_id] = {em, f1}；四组必须对齐同一批 50 个 ID。
     _require(len(identifiers) == len(set(identifiers)) == 50, "Expected 50 unique fixed IDs")
@@ -159,7 +169,10 @@ def paired_summary(runs, identifiers, *, resamples=5000, random_seed=4051):
 
 
 def _ledger(path, summary, expected_ids, config, skill_sha, evidence):
+    # 接收运行路径、摘要、预期题目、配置和技能指纹，校验每笔调用的身份、请求参数和用量。
+    # 返回核对后的调用统计，以及成功请求按样本索引的消息。
     rows = _rows(path / "calls.jsonl", evidence)
+    # 按调用编号配对开始和结束事件，先排除重复、遗漏和仍未完成的请求。
     started = {row["call_id"]: row for row in rows if row["event"] == "call_started"}
     finished = {row["call_id"]: row for row in rows if row["event"] == "call_finished"}
     _require(len(started) == sum(row["event"] == "call_started" for row in rows), "Duplicate call starts")
@@ -202,6 +215,7 @@ def _ledger(path, summary, expected_ids, config, skill_sha, evidence):
     unknown = sum(
         row.get("prompt_tokens") is None or row.get("completion_tokens") is None for row in finished.values()
     )
+    # 与摘要对账时既核计量数字，也单列未知用量次数，才能识别部分用量缺失。
     for key in ("prompt_tokens", "completion_tokens", "charged_completion_tokens"):
         total = sum(row.get(key) or 0 for row in finished.values())
         _require(total == usage[key], f"Ledger {key} differs")
@@ -224,6 +238,8 @@ def _ledger(path, summary, expected_ids, config, skill_sha, evidence):
 
 
 def _run(path, spec, plan, data, manifest, evidence):
+    # 接收一条运行规格、冻结计划和数据，以及共用证据索引，复核原件身份、逐题答案及请求。
+    # 返回同题 EM/F1、运行审计记录、模型设置和运行环境。
     summary = _read(path / "run_summary.json", evidence)
     config = _read(path / "config.json", evidence)
     identity = _read(path / "model_identity.json", evidence)
@@ -250,6 +266,7 @@ def _run(path, spec, plan, data, manifest, evidence):
     skill = path / "skills/evaluated.md"
     _require(_hash(skill) == spec["skill_sha256"], "Evaluated skill hash differs")
     evidence[str(skill.resolve())] = _hash(skill)
+    # 检查评分、提示和推理代码是否与运行归档记录的文件一致，然后使用原回答复评分。
     for filename in _EXECUTION_FILES:
         _require(
             source["project_python_sha256"].get(filename) == _hash(PROJECT_ROOT / filename),
@@ -322,6 +339,7 @@ def _run(path, spec, plan, data, manifest, evidence):
 
 
 def _write_csv(path, rows):
+    # 接收目标 CSV 路径及记录列表，用首行字段确定表头，写入后不返回数据。
     with path.open("x", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
@@ -329,6 +347,7 @@ def _write_csv(path, rows):
 
 
 def _validate_reuse_receipt(receipt):
+    # 接收历史运行复用收据，核查可比性和授权。严格匹配时返回 False，有已披露硬件缺项时返回 True。
     """Unknown historical GPU details need explicit authorization, never false matches."""
     _require(receipt.get("reuse_allowed") is True, "Reuse was not authorized")
     checks = receipt.get("checks", {})
@@ -354,6 +373,8 @@ def _validate_reuse_receipt(receipt):
 
 
 def audit_same_environment(batch: Path) -> Path:
+    # 接收一次完成的冻结批次目录，校验原件与账本，按题配对、汇总成本并写入新目录。
+    # 返回审计目录路径，证据不匹配或目标已存在时抛出异常。
     """Write a new small audit report without overwriting any completed evidence."""
     batch = Path(batch).resolve()
     destination = PROJECT_ROOT / "outputs/exploration/summary/same-environment" / batch.name
@@ -385,6 +406,7 @@ def audit_same_environment(batch: Path) -> Path:
         _hash(batch / "frozen/data/test.jsonl") == manifest["splits"]["test"]["sha256"],
         "Frozen test data checksum differs",
     )
+    # 冻结规格列出四组比较对象，批次摘要只记录新跑的部分，两者按种子和条件对齐。
     specs = plan["compared_runs"]
     _require(
         len(specs) == 4 and len({(row["seed"], row["condition"]) for row in specs}) == 4,
@@ -445,6 +467,7 @@ def audit_same_environment(batch: Path) -> Path:
         log = (batch / "server" / name).resolve()
         evidence[str(log)] = _hash(log)
         server_text += log.read_text(encoding="utf-8")
+    # 服务器记录独立复核新请求数，网络失败可以没有对应的服务端记录。
     server_posts = len(re.findall(r'"POST /v1/chat/completions HTTP/[^" ]+"', server_text))
     new_calls = sum(row["calls"] for row in audits if row["origin"] == "new")
     new_failed = sum(row["failed_calls"] for row in audits if row["origin"] == "new")

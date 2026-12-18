@@ -1,3 +1,5 @@
+# 离线重建开发失败分析。把原始验证失败及逐题证据与按题批注连接，生成分类表、题级统计和复核样本。
+# 输入来自最终技能的验证运行，原始参考答案与分数在输出中保留。
 """Generate an AI-assisted development failure analysis draft.
 
 Pass a fresh report name with --output-dir. Reports go under outputs/reproduction/reports/development-failure-analysis/.
@@ -21,17 +23,20 @@ SOURCE_REPORT = "outputs/reproduction/reports/development-failures/20261205T1511
 
 
 def sha256(path: Path) -> str:
+    # 接收路径，分块读取原始文件，返回十六进制 SHA-256 指纹。
     with path.open("rb") as handle:
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
 def write_json(path: Path, data) -> None:
+    # 接收路径和可序列化数据，以新文件写入可读 JSON，文件已存在时抛出异常。
     with path.open("x", encoding="utf-8") as handle:
         json.dump(data, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
 
 
 def response_excerpt(response: str, terms: list[str]) -> str:
+    # 接收原始回复与关键字，返回匹配词附近的短段，找不到时取回复开头。
     for term in terms:
         position = response.lower().find(term.lower())
         if position >= 0:
@@ -40,6 +45,7 @@ def response_excerpt(response: str, terms: list[str]) -> str:
 
 
 def context_excerpt(context: str, decision: dict) -> str:
+    # 接收题目上下文和批注指定的段落与关键词，返回供人工核查的上下文片段。
     excerpts = []
     requested = {title.lower() for title in decision.get("context_sections", [])}
     for section in re.split(r"\n\n(?=\[)", context):
@@ -54,6 +60,7 @@ def context_excerpt(context: str, decision: dict) -> str:
 
 
 def main() -> None:
+    # 读取新报告目录参数，验证目标与原件位置，在临时目录生成证据并打印发布路径和统计。
     script = Path(__file__).resolve()
     repo = next(parent for parent in script.parents if (parent / "pyproject.toml").is_file())
     parser = argparse.ArgumentParser(description=__doc__)
@@ -91,6 +98,8 @@ def main() -> None:
 
 
 def generate(repo: Path, source_report: Path, report: Path) -> dict:
+    # 接收仓库根目录、原始开发失败清单目录与工作报告目录。
+    # 核对逐题证据后写出批注表、分组和来源清单，返回报告状态与分类统计。
     receipt = repo / "outputs/reproduction/summary/development-failure-analysis/source-sha256.json"
     archived_sources = json.loads(receipt.read_bytes())["files"]
     output_names = (
@@ -117,10 +126,12 @@ def generate(repo: Path, source_report: Path, report: Path) -> dict:
                     evidence = repo / original[field]
                     assert "selected_val" in evidence.parts and "heldout" not in evidence.as_posix()
                     source_paths.add(evidence)
+    # 清点原始失败行后记录来源文件的指纹，供逐题核验及生成后的复查。
     assert len(all_rows) == 159
     before = {path.relative_to(repo).as_posix(): sha256(path) for path in sorted(source_paths)}
     annotated = []
     groups = defaultdict(list)
+    # 同一题可跨随机种子重复出现。先应用按题的判断，再合并该种子的单独修订。
     for original in all_rows:
         decision = dict(payload["annotations"][original["id"]])
         decision.update(decision.pop("overrides", {}).get(original["seed"], {}))
@@ -163,6 +174,7 @@ def generate(repo: Path, source_report: Path, report: Path) -> dict:
     assert set(payload["annotations"]) == {row["id"] for row in all_rows}
     after = {path.relative_to(repo).as_posix(): sha256(path) for path in sorted(source_paths)}
     assert before == after
+    # 分别计算预测记录和不同问题的分母，保留同一问题在多次运行中失败的事实。
     dataset_stats = {}
     category_stats = []
     for dataset in ("searchqa", "hotpotqa"):

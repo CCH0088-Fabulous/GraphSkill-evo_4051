@@ -1,3 +1,4 @@
+# 统一读取原始 JSON、逐行 JSON 或 Parquet，把题目转换为问答记录，并校验已标准化文件的分区和样本标识。
 """Read and validate normalized QA records and local source files."""
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ SPLITS = ("train", "val", "test")
 
 
 def read_records(path: str | Path) -> list[dict[str, Any]]:
+    # 接收本地 JSON 或逐行 JSON 文件路径，解析并校验记录类型，返回对象列表。
     """Read a JSON array, a {data: [...]} object, or a JSONL source file."""
     source = Path(path)
     text = source.read_text(encoding="utf-8-sig").strip()
@@ -46,6 +48,7 @@ def read_records(path: str | Path) -> list[dict[str, Any]]:
 
 
 def iter_records(path: str | Path) -> Iterable[dict[str, Any]]:
+    # 接收原始数据路径，分批读取 Parquet 或逐条读取 JSON 记录，依次产出原始记录。
     """Stream Parquet in small batches, or read a local JSON/JSONL source."""
     source = Path(path)
     if source.suffix.lower() == ".parquet":
@@ -65,6 +68,7 @@ def select_parquet_rows(
     *,
     seed: int,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    # 接收有序分片、目标行数及种子，按全局行偏移抽出记录，返回题目列表和取数信息。
     """Retrieve predetermined row offsets from ordered local Parquet shards."""
     import pyarrow.parquet as parquet
 
@@ -92,6 +96,7 @@ def select_parquet_rows(
 
 
 def example_from_record(record: dict[str, Any], *, source: str = "record") -> QAExample:
+    # 接收标准化记录和可选的错误定位标签，验证必要字段，返回内部问答样本。
     """Validate the normalized on-disk contract without silently coercing bad fields."""
     required = ("id", "dataset", "split", "question", "context", "answers")
     missing = [name for name in required if name not in record]
@@ -126,6 +131,7 @@ def example_from_record(record: dict[str, Any], *, source: str = "record") -> QA
 
 
 def load_examples(path: str | Path) -> list[QAExample]:
+    # 接收标准化题目文件路径，检查记录和标识重复，返回该文件的问答样本列表。
     examples = [
         example_from_record(record, source=f"{path}:record {index}")
         for index, record in enumerate(read_records(path), 1)
@@ -140,6 +146,7 @@ def load_examples(path: str | Path) -> list[QAExample]:
 
 
 def load_split(split_dir: str | Path, split: str, dataset: str | None = None) -> list[QAExample]:
+    # 接收数据目录、分区名和可选数据集名，读取对应文件，核对每条记录的身份后返回样本。
     if split not in SPLITS:
         raise ValueError(f"Unknown split {split!r}")
     root = Path(split_dir)
@@ -157,6 +164,7 @@ def load_split(split_dir: str | Path, split: str, dataset: str | None = None) ->
 
 
 def write_examples(path: str | Path, examples: Iterable[QAExample]) -> None:
+    # 接收输出路径与问答样本序列，按原顺序写成每行一道题的 JSON 文件，无返回值。
     target = Path(path)
     records = list(examples)
     for index, example in enumerate(records, 1):

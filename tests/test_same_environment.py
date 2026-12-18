@@ -1,3 +1,4 @@
+# 测试固定 50 题计划的执行与预检。用替身服务覆盖复用、冻结输入变化、失败状态和请求预算。
 """Synthetic fixtures verify orchestration boundaries, never research inference."""
 
 import json
@@ -15,11 +16,13 @@ from repro.experiments import same_environment as runner
 
 
 def _json(path, value):
+    # 接收路径和夹具数据，确保父目录存在并写出 JSON 文件。
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value), encoding="utf-8")
 
 
 def _fixture(tmp_path, monkeypatch, reuse=True):
+    # 接收临时目录、替换工具和复用标志，构造完整冻结夹具，返回计划路径、计划和模型身份。
     batch = tmp_path / "batch"
     batch.mkdir()
     data = batch / "frozen/data"
@@ -76,10 +79,12 @@ def _fixture(tmp_path, monkeypatch, reuse=True):
 
 
 def _stub_execution(monkeypatch, plan, identity, *, fail=False, calls=50):
+    # 接收计划、模型身份和可选故障设置，挂接服务与基线替身，返回生命周期及评估调用列表。
     lifecycle, evaluations = [], []
 
     @contextmanager
     def server(*args):
+        # 模拟服务生命周期，产出启动命令样例，退出时记录服务停止。
         lifecycle.append("start")
         try:
             yield ["fixture-server"]
@@ -87,6 +92,7 @@ def _stub_execution(monkeypatch, plan, identity, *, fail=False, calls=50):
             lifecycle.append("stop")
 
     def baseline(config, *, split, saved_skill):
+        # 接收评估配置、分区和冻结技能，记录本次调用，模拟正常时返回保存的运行目录。
         evaluations.append((deepcopy(config), split, saved_skill.read_bytes()))
         if fail:
             raise RuntimeError("bounded fixture failure")
@@ -110,6 +116,7 @@ def _stub_execution(monkeypatch, plan, identity, *, fail=False, calls=50):
 
 
 def test_preflight_locks_two_jobs_and_never_starts_service(tmp_path, monkeypatch):
+    # 在复用计划上执行预检，核对只有两个新任务，并断言预检不启动模型服务。
     path, plan, _ = _fixture(tmp_path, monkeypatch)
     monkeypatch.setattr(runner, "managed_transformers_server",
                         lambda *args: pytest.fail("Preflight must not start a server"))
@@ -124,6 +131,7 @@ def test_preflight_locks_two_jobs_and_never_starts_service(tmp_path, monkeypatch
     "changed", ["skill", "source", "model", "reuse", "retries", "duplicate", "hardware", "software"]
 )
 def test_preflight_rejects_changed_frozen_inputs(tmp_path, monkeypatch, changed):
+    # 按参数修改计划或冻结原件，断言发生不一致时预检拒绝执行。
     path, plan, identity = _fixture(tmp_path, monkeypatch)
     if changed == "skill":
         Path(plan["jobs"][0]["skill"]).write_bytes(b"changed")
@@ -150,6 +158,7 @@ def test_preflight_rejects_changed_frozen_inputs(tmp_path, monkeypatch, changed)
 
 @pytest.mark.parametrize("reuse,count", [(True, 2), (False, 4)])
 def test_one_owned_service_runs_only_registered_jobs(tmp_path, monkeypatch, reuse, count):
+    # 按配置分别构造复用或完整重跑计划，核对执行次数、任务范围和唯一服务的生命周期。
     path, plan, identity = _fixture(tmp_path, monkeypatch, reuse)
     lifecycle, evaluations = _stub_execution(monkeypatch, plan, identity)
     batch = runner.execute_plan(path)
@@ -165,6 +174,7 @@ def test_one_owned_service_runs_only_registered_jobs(tmp_path, monkeypatch, reus
 
 
 def test_failure_stops_without_auto_rerun_and_unknown_calls_stay_unknown(tmp_path, monkeypatch):
+    # 让替身子运行失败并核对批次停止，检查未知请求数不会被填成零。
     path, plan, identity = _fixture(tmp_path, monkeypatch)
     lifecycle, evaluations = _stub_execution(monkeypatch, plan, identity, fail=True)
     result_path = runner.execute_plan(path)
@@ -181,6 +191,7 @@ def test_failure_stops_without_auto_rerun_and_unknown_calls_stay_unknown(tmp_pat
 
 
 def test_explicit_retry_bound_violation_is_preserved_as_failure(tmp_path, monkeypatch):
+    # 构造超出每题重试上限的账本，断言该运行的违规结果以失败状态记录。
     path, plan, identity = _fixture(tmp_path, monkeypatch)
     lifecycle, evaluations = _stub_execution(monkeypatch, plan, identity, calls=101)
     batch = runner.execute_plan(path)
@@ -205,6 +216,7 @@ def test_explicit_retry_bound_violation_is_preserved_as_failure(tmp_path, monkey
 def test_limited_reuse_requires_explicit_user_authorization_and_no_hard_mismatch(
     tmp_path, monkeypatch, override, allowed
 ):
+    # 按参数改变授权和匹配状态，核对历史 GPU 缺项可接受的具体条件。
     path, plan, identity = _fixture(tmp_path, monkeypatch)
     receipt = {
         "reuse_allowed": True, "status": "passed_with_limitations", "strict_match_proven": False,

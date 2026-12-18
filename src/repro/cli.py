@@ -1,3 +1,4 @@
+# 集中处理命令行参数和分派。C 可以从这里进入数据身份检查、已选技能的独立评估和预测汇总。
 """CLI argument parsing and dispatch only; work lives in dedicated modules."""
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ from repro.config import CONDITIONS, PROJECT_ROOT, load_config, resolve_path
 
 
 def build_parser() -> argparse.ArgumentParser:
+    # 定义配置、运行、数据校验、预测汇总及画图的命令行参数，返回解析器。
     parser = argparse.ArgumentParser(description="GraphSkillEvo reproduction infrastructure")
     sub = parser.add_subparsers(dest="command", required=True)
     doctor = sub.add_parser("doctor", help="Inspect installed infrastructure without downloading weights")
@@ -51,6 +53,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # 接收可选参数列表，加载环境配置并分派命令。向调用方返回子命令或错误的退出码。
     load_dotenv(PROJECT_ROOT / ".env", override=False)
     args = build_parser().parse_args(argv)
     try:
@@ -61,6 +64,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _dispatch(args: argparse.Namespace) -> int:
+    # 接收解析后的参数，把每个子命令交给对应模块，输出结果并返回执行状态。
     if args.command == "show-config":
         config = load_config(args.config, args.set, presets=args.preset)
         print(json.dumps(config, ensure_ascii=False, indent=2))
@@ -93,6 +97,7 @@ def _dispatch(args: argparse.Namespace) -> int:
             )
         )
         return 0
+    # 汇总只读运行目录里的既有预测，适合核对试跑或独立评估结果。
     if args.command == "summarize":
         from repro.evaluation.summary import summarize_run
 
@@ -136,6 +141,7 @@ def _dispatch(args: argparse.Namespace) -> int:
 
 
 def _smoke(dataset: str) -> int:
+    # 接收数据集名，用合成数据和离线客户端检查三个条件的接线，打印运行目录并返回成功状态。
     from repro.experiments.baselines import run_baseline
     from repro.experiments.evolution import run_evolution_experiment
 

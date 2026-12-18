@@ -1,3 +1,4 @@
+# 覆盖规范化数据的读取、固定抽样、分区互斥、来源清单检查和原始下载行为。
 """Data leakage, provenance, integrity, and source adaptation checks."""
 
 from __future__ import annotations
@@ -32,16 +33,19 @@ from repro.datasets.searchqa import prepare_searchqa
 
 
 def example(identity: str, split: str = "train", dataset: str = "searchqa") -> QAExample:
+    # 接收题目标识及可选分区和数据集，创建一个用于测试的标准问答样本。
     return QAExample(identity, dataset, split, "A question?", "Some evidence.", ("answer",))
 
 
 def write_json(path: Path, records: list[dict]) -> Path:
+    # 接收目标路径和源记录列表，写入测试用 JSON 数据文件。
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(records), encoding="utf-8")
     return path
 
 
 def test_subset_selection_is_order_independent_and_partition_aware() -> None:
+    # 调整输入记录顺序，断言固定种子选出的题保持一致，并保留各自分区。
     items = [example(str(index)) for index in range(20)]
     selected = select_fixed_ids(items, 5, seed=7)
     assert selected == select_fixed_ids(list(reversed(items)), 5, seed=7)
@@ -51,11 +55,13 @@ def test_subset_selection_is_order_independent_and_partition_aware() -> None:
 
 @pytest.mark.parametrize("count", [-1, True, 1.5, 3])
 def test_invalid_subset_sizes_fail(count: int) -> None:
+    # 传入参数化的非法抽样大小，检查问题在选择题目之前被拒绝。
     with pytest.raises(ValueError):
         select_fixed_ids([example("a"), example("b")], count)
 
 
 def test_partition_overlap_rejected_before_sampling(tmp_path: Path) -> None:
+    # 在临时目录构造分区重叠，断言即使最终抽样可能没有选中重叠题也会拒绝。
     with pytest.raises(ValueError, match="overlapping"):
         freeze_splits(
             "searchqa",
@@ -67,6 +73,7 @@ def test_partition_overlap_rejected_before_sampling(tmp_path: Path) -> None:
 
 
 def test_manifest_roundtrip_and_tamper_detection(tmp_path: Path) -> None:
+    # 在临时目录冻结并重读切分，改动原始字节后检查校验失败。
     freeze_splits("searchqa", {"train": [example("a")]}, tmp_path, {"train": 1})
     manifest = verify_manifest(tmp_path)
     assert manifest["splits"]["train"]["ids"] == ["a"]
@@ -79,6 +86,7 @@ def test_manifest_roundtrip_and_tamper_detection(tmp_path: Path) -> None:
 
 
 def test_recorded_data_identity_allows_source_relocation_but_rejects_drift(tmp_path: Path) -> None:
+    # 对比迁移后的清单身份，检查路径变化允许，而原始数据或固定记录变化会被拒绝。
     source = {
         "official_manifest_dir": "E:/old/checkout",
         "revision": "revision-1",
@@ -101,6 +109,7 @@ def test_recorded_data_identity_allows_source_relocation_but_rejects_drift(tmp_p
 
 
 def test_official_id_manifest_accepts_only_equivalent_line_endings(tmp_path: Path) -> None:
+    # 在临时版本中修改上游清单的换行，核对等价换行可复用而题目标识变化会失败。
     source_dir = tmp_path / "upstream"
     identity_file = source_dir / "train" / "items.json"
     identity_file.parent.mkdir(parents=True)
@@ -128,6 +137,7 @@ def test_official_id_manifest_accepts_only_equivalent_line_endings(tmp_path: Pat
 
 
 def test_course_profile_is_explicitly_optional(tmp_path: Path) -> None:
+    # 构造课程上限内外的分区规模，验证关闭课程规格时的行为不同。
     items = [example(str(index)) for index in range(101)]
     with pytest.raises(ValueError, match="Course profile"):
         freeze_splits("searchqa", {"train": items}, tmp_path, {"train": 101})
@@ -143,6 +153,7 @@ def test_course_profile_is_explicitly_optional(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize("field,value", [("id", ""), ("context", []), ("answers", []), ("split", "dev")])
 def test_normalized_records_are_strict(field: str, value: object) -> None:
+    # 将指定字段替换成异常值，检查标准记录转换明确拒绝不合格字段。
     record = example("a").to_dict()
     record[field] = value
     with pytest.raises(ValueError):
@@ -150,6 +161,7 @@ def test_normalized_records_are_strict(field: str, value: object) -> None:
 
 
 def test_io_roundtrip_detects_duplicates_and_wrong_partition(tmp_path: Path) -> None:
+    # 写入并读回测试分区，断言重复标识和分区不一致会使读取失败。
     path = tmp_path / "train.jsonl"
     write_examples(path, [example("a")])
     assert load_examples(path) == [example("a")]
@@ -162,6 +174,7 @@ def test_io_roundtrip_detects_duplicates_and_wrong_partition(tmp_path: Path) -> 
 
 
 def test_searchqa_restores_manifest_boundaries_not_raw_source_split(tmp_path: Path) -> None:
+    # 模拟来源文件的原始分区与上游固定分区不同，核对输出题目遵循上游清单。
     manifests = tmp_path / "ids"
     for split, identity in (("train", "a"), ("val", "b"), ("test", "c")):
         write_json(manifests / split / "items.json", [{"id": identity}])
@@ -186,6 +199,7 @@ def test_searchqa_restores_manifest_boundaries_not_raw_source_split(tmp_path: Pa
 
 
 def test_searchqa_missing_requested_manifest_id_fails(tmp_path: Path) -> None:
+    # 从来源文件删去一个需要的标识，断言准备过程报错而不会补入其他题目。
     manifests = tmp_path / "ids"
     for split, records in (("train", [{"id": "missing"}]), ("val", []), ("test", [])):
         write_json(manifests / split / "items.json", records)
@@ -194,6 +208,7 @@ def test_searchqa_missing_requested_manifest_id_fails(tmp_path: Path) -> None:
 
 
 def hotpot_record(identity: str) -> dict:
+    # 接收题目标识，返回用于 HotpotQA 准备和上下文解析的来源记录样例。
     return {
         "_id": identity,
         "question": "Who?",
@@ -204,6 +219,7 @@ def hotpot_record(identity: str) -> dict:
 
 
 def test_hotpot_context_formats_are_equivalent() -> None:
+    # 用两种原始段落结构表示同一内容，检查标准化上下文一致。
     expected = "[Book]\nFirst. Second."
     assert format_context([["Book", ["First.", "Second."]]]) == expected
     assert format_context({"title": ["Book"], "sentences": [["First.", "Second."]]}) == expected
@@ -212,6 +228,7 @@ def test_hotpot_context_formats_are_equivalent() -> None:
 
 
 def test_public_hotpot_is_disclosed_and_disjoint(tmp_path: Path) -> None:
+    # 从临时公开来源准备分区，检查原始来源披露和训练、验证、测试互斥。
     train = write_json(tmp_path / "train.json", [hotpot_record(str(index)) for index in range(8)])
     dev = write_json(tmp_path / "dev.json", [hotpot_record("dev-only")])
     output = tmp_path / "out"
@@ -233,6 +250,7 @@ def test_public_hotpot_is_disclosed_and_disjoint(tmp_path: Path) -> None:
 
 
 def test_course_hotpot_requires_supplied_partition_and_detects_overlap(tmp_path: Path) -> None:
+    # 模拟给定分区文件不完整或数据重叠，断言课程来源的准备流程拒绝异常输入。
     path = write_json(tmp_path / "data.json", [hotpot_record("same")])
     with pytest.raises(ValueError, match="file is required"):
         prepare_hotpotqa({"train": path}, tmp_path / "out", {"train": 1, "val": 1})
@@ -244,10 +262,12 @@ def test_viewer_retrieval_limits_queries_and_records_revision(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ) -> None:
+    # 替换数据浏览服务并请求指定题目，核对查询范围、返回记录以及版本元数据。
     monkeypatch.chdir(tmp_path)
     requests = []
 
     def handler(request: httpx.Request) -> httpx.Response:
+        # 接收模拟 HTTP 请求，记录参数并返回该接口的固定 JSON 响应。
         requests.append(request)
         if request.url.path.startswith("/api/datasets/"):
             return httpx.Response(200, json={"sha": "fixed-revision"})
@@ -277,6 +297,7 @@ def test_viewer_retrieval_limits_queries_and_records_revision(
 
 
 def test_fixture_data_is_marked_synthetic_and_has_no_heldout_results() -> None:
+    # 读取仓库离线夹具的清单，检查合成标志与留出数据边界。
     for dataset in ("searchqa", "hotpotqa"):
         root = Path("tests/fixtures") / dataset
         manifest = verify_manifest(root)
@@ -286,15 +307,18 @@ def test_fixture_data_is_marked_synthetic_and_has_no_heldout_results() -> None:
 
 
 def test_partition_dataset_mismatch_is_rejected() -> None:
+    # 构造数据集标签与预期不同的题，断言分区校验失败。
     with pytest.raises(ValueError, match="inconsistent"):
         validate_partitions({"train": [replace(example("a"), dataset="hotpotqa")]}, dataset="searchqa")
 
 
 def test_download_resumes_partial_file_and_verifies_cached_bytes(tmp_path: Path) -> None:
+    # 准备不完整的临时下载文件，通过模拟端点验证断点续传和缓存字节校验。
     target = tmp_path / "source.parquet"
     target.with_suffix(".parquet.part").write_bytes(b"abc")
 
     def handler(request: httpx.Request) -> httpx.Response:
+        # 接收模拟下载请求，按范围参数返回相应字节，便于验证续传行为。
         assert request.headers["range"] == "bytes=3-"
         return httpx.Response(206, content=b"def", headers={"content-range": "bytes 3-5/6"})
 
@@ -310,10 +334,12 @@ def test_download_resumes_partial_file_and_verifies_cached_bytes(tmp_path: Path)
 
 
 def test_metadata_retries_without_changing_query(monkeypatch: pytest.MonkeyPatch) -> None:
+    # 让元数据服务先失败再成功，检查每次重试保留同一查询参数。
     calls = []
     sleeps = []
 
     def handler(request: httpx.Request) -> httpx.Response:
+        # 接收元数据请求，记录查询并按调用顺序返回临时失败或成功响应。
         calls.append(str(request.url))
         return httpx.Response(429 if len(calls) == 1 else 200, json={"result": "ok"})
 
@@ -325,6 +351,7 @@ def test_metadata_retries_without_changing_query(monkeypatch: pytest.MonkeyPatch
 
 
 def test_parquet_row_offsets_preserve_viewer_selection(tmp_path: Path) -> None:
+    # 构造小型 Parquet 分片，断言按全局偏移取回的样本与预期选行相同。
     import random
 
     arrow = pytest.importorskip("pyarrow")

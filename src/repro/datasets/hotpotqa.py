@@ -1,3 +1,4 @@
+# 适配 HotpotQA 原始问题、参考答案和带标题的上下文。支持课程给定分区及公开数据的历史准备方式。
 """Adapt course-provided HotpotQA files without inventing new split boundaries."""
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ from repro.datasets.manifests import file_sha256, freeze_splits
 
 
 def format_context(context: Any) -> str:
+    # 接收原始上下文结构，将标题和句子组成供问答模型阅读的字符串，保留段落内容。
     if isinstance(context, str):
         return context
     if isinstance(context, dict):
@@ -43,6 +45,7 @@ def format_context(context: Any) -> str:
 
 
 def hotpotqa_example(record: dict[str, Any], split: str) -> QAExample:
+    # 接收原始题记录与目标分区，返回保留原始标识和难度等元数据的标准问答样本。
     identity = record.get("_id", record.get("id"))
     if not isinstance(identity, str) or not identity:
         raise ValueError("HotpotQA record requires a non-empty _id or id")
@@ -84,6 +87,7 @@ def prepare_hotpotqa(
     course_limits: bool = True,
     overwrite: bool = False,
 ) -> dict[str, Any]:
+    # 接收各课程分区的原始文件、输出位置和抽样设置，生成标准分区文件并返回冻结清单。
     """Each path must already belong to its declared course train/val/test split.
 
     This function deliberately offers no automatic split or public-data substitution.
@@ -129,6 +133,8 @@ def prepare_public_hotpotqa(
     course_limits: bool = True,
     overwrite: bool = False,
 ) -> dict[str, Any]:
+    # 接收输出位置、规模、数据源及版本设置，从公开训练和开发材料准备历史问答切分。
+    # 返回包含本次样本、来源、抽样和文件校验信息的冻结清单。
     """Prepare a disclosed custom subset from the official public distractor data.
 
     Official train supplies disjoint optimization and validation subsets. Official dev
@@ -220,12 +226,14 @@ def prepare_public_hotpotqa(
         test_records = []
 
     def rank(record: dict[str, Any]) -> tuple[str, str]:
+        # 接收训练候选记录，返回由种子与原始题目标识确定的排序键。
         identity = record.get("_id", record.get("id"))
         if not isinstance(identity, str) or not identity:
             raise ValueError("HotpotQA source record requires a non-empty id")
         return hashlib.sha256(f"{seed}\0public-hotpotqa\0{identity}".encode()).hexdigest(), identity
 
     ranked_train = sorted(train_records, key=rank)
+    # 训练和验证要从同一个排序后的官方训练池切出互斥的部分，先校验总规模是否够用。
     if len(ranked_train) < train_count + val_count:
         raise ValueError("Official train source has too few records for disjoint local train/val subsets")
     selected_train = ranked_train[:train_count]

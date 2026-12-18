@@ -1,3 +1,4 @@
+# 检验开发失败报告的命令行和发布过程。覆盖缺原件、证据被修改、失败不发布以及修复后的同名重试。
 """Check the published recomputation command in a checkout without the external A handoff."""
 
 import csv
@@ -18,6 +19,7 @@ import pytest
     ("outputs/reproduction/summary/review-01", "Output must be a direct child"),
 ])
 def test_published_command_checks_destination_and_inputs_before_writing(tmp_path, target, error):
+    # 接收临时目录、输出参数和预期错误，执行命令并核对失败原因及没有生成报告目录。
     root = Path(__file__).resolve().parents[1]
     script = Path("outputs/reproduction/summary/development-failure-analysis/generate.py")
     (tmp_path / script.parent).mkdir(parents=True)
@@ -32,6 +34,7 @@ def test_published_command_checks_destination_and_inputs_before_writing(tmp_path
 
 @pytest.fixture
 def synthetic_failure_archive(tmp_path):
+    # 在临时目录构造符合 159 行分组的合成证据，返回脚本、来源收据、样本和技能的路径。
     """Keep the 159-row grouping required by the entry point; all evidence files are synthetic."""
     root = Path(__file__).resolve().parents[1]
     base = Path("outputs/reproduction/summary/development-failure-analysis")
@@ -83,6 +86,7 @@ def synthetic_failure_archive(tmp_path):
 def test_failure_analysis_refuses_bad_evidence_and_can_retry_same_name(
     tmp_path, synthetic_failure_archive, problem,
 ):
+    # 接收合成归档和待模拟的证据问题，验证第一次失败不发布，恢复证据后同名重试可成功。
     script, receipt, example, skill = synthetic_failure_archive
     dest = tmp_path / "outputs/reproduction/reports/development-failure-analysis/retry"
     target = {"context": example, "missing_receipt": receipt, "late_skill": skill}[problem]
@@ -97,6 +101,7 @@ def test_failure_analysis_refuses_bad_evidence_and_can_retry_same_name(
         skill.unlink()
 
     def run():
+        # 在临时仓库调用失败分析生成器，返回含退出码及输出的子进程结果。
         return subprocess.run([sys.executable, str(script), "--output-dir", "retry"], cwd=tmp_path,
                               text=True, capture_output=True)
 
