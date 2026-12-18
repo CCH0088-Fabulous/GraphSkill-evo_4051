@@ -1,4 +1,4 @@
-# 从随仓库发布的固定逐题分数和账本复算报告表 4 与表 5。脚本运行时只读已有证据，适合面试现场演示。
+# 从随仓库发布的固定逐题分数和账本复算报告表 4 与表 5。脚本运行时只读已有证据。
 """Recompute the report's paired A30 results and token costs from published scores."""
 import csv
 import hashlib
